@@ -17,7 +17,10 @@ namespace QuanLyQuanCaPhe.Functions
         // Kiểm tra đã đăng nhập chưa
         public static bool IsLoggedIn
         {
-            get { return !string.IsNullOrEmpty(MaNhanVien); }
+            get 
+            { 
+                return !string.IsNullOrEmpty(MaNhanVien); 
+            }
         }
 
         // Xóa thông tin khi đăng xuất
