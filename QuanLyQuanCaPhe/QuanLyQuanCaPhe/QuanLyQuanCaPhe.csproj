@@ -77,7 +77,9 @@
       <DependentUpon>FrmMain.cs</DependentUpon>
     </Compile>
     <Compile Include="Functions\AuthorizationService.cs" />
+    <Compile Include="Functions\CancellationService.cs" />
     <Compile Include="Functions\InvoiceService.cs" />
+    <Compile Include="Functions\OrderService.cs" />
     <Compile Include="Functions\PasswordHelper.cs" />
     <Compile Include="Functions\UserSession.cs" />
     <Compile Include="Program.cs" />
@@ -87,6 +89,12 @@
     </Compile>
     <Compile Include="UserControls\UcBan.Designer.cs">
       <DependentUpon>UcBan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UcPhieuGoiMon.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\UcPhieuGoiMon.Designer.cs">
+      <DependentUpon>UcPhieuGoiMon.cs</DependentUpon>
     </Compile>
     <Compile Include="UserControls\UcQuanLyMon.cs">
       <SubType>UserControl</SubType>
