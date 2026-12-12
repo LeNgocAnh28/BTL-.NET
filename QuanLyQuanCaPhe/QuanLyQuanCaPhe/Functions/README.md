@@ -1,0 +1,1 @@
+﻿Chứa các hàm dùng chung hoặc hàm riêng của từng form
