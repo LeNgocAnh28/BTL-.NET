@@ -8,9 +8,13 @@ namespace QuanLyQuanCaPhe.Functions
 {
     internal class PasswordHelper
     {
-        // Băm mật khẩu
+        // Băm mật khẩu trước khi lưu vào CSDL
         public static string HashPassword(string password)
         {
+            if (string.IsNullOrEmpty(password))
+            {
+                throw new ArgumentException("Mật khẩu không được để trống!");
+            }
             return BCrypt.Net.BCrypt.HashPassword(password);
         }
 

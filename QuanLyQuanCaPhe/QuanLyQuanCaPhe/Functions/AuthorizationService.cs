@@ -43,10 +43,12 @@ namespace QuanLyQuanCaPhe.Functions
         ViewBestSellingItems,
         ViewIngredientReports,
         OpenCloseShift,
-        ViewInventoryWasteReports
+        ViewInventoryWasteReports,
+        ManageStocktaking,
+        ViewStocktakingHistory
     }
 
-    internal class AuthorizationService
+    public static class AuthorizationService
     {
         // Danh sách quyền của Thu ngân
         private static readonly HashSet<Permission> CashierPermissions =
@@ -80,7 +82,9 @@ namespace QuanLyQuanCaPhe.Functions
                 Permission.LookupRecipes,
                 Permission.ManageUnconfirmedReceipts,
                 Permission.ViewIngredientReports,
-                Permission.ViewInventoryWasteReports
+                Permission.ViewInventoryWasteReports,
+                Permission.ManageStocktaking,
+                Permission.ViewStocktakingHistory
             };
 
         // Chuẩn hóa tên vai trò
@@ -122,18 +126,22 @@ namespace QuanLyQuanCaPhe.Functions
             switch (roleName)
             {
                 case "admin":
+                case "quantrivien":
                     role = UserRole.Admin;
                     return true;
 
                 case "thungan":
+                case "nhanvienthungan":
                     role = UserRole.ThuNgan;
                     return true;
 
                 case "phucvu":
+                case "nhanvienphucvu":
                     role = UserRole.PhucVu;
                     return true;
 
                 case "quanlykho":
+                case "nhanvienquanlykho":
                     role = UserRole.QuanLyKho;
                     return true;
 
@@ -173,6 +181,17 @@ namespace QuanLyQuanCaPhe.Functions
 
                 default:
                     return false;
+            }
+        }
+
+        // Bắt buộc phải có quyền mới được thực hiện
+        public static void RequirePermission(Permission permission)
+        {
+            if (!HasPermission(permission))
+            {
+                throw new UnauthorizedAccessException(
+                    "Bạn không có quyền thực hiện chức năng này!"
+                );
             }
         }
 

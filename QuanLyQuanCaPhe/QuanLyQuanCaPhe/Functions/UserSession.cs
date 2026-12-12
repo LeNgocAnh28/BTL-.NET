@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace QuanLyQuanCaPhe.Functions
 {
-    internal class UserSession
+    public static class UserSession
     {
         public static string MaNhanVien { get; set; }
         public static string TenNhanVien { get; set; }
@@ -19,7 +19,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             get 
             { 
-                return !string.IsNullOrEmpty(MaNhanVien); 
+                return !string.IsNullOrWhiteSpace(MaNhanVien); 
             }
         }
 
