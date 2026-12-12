@@ -219,10 +219,12 @@ namespace QuanLyQuanCaPhe.Functions
         }
 
         private static void CheckPassword(string password)
-        {
+        {S
             string msg;
-            if (!PasswordHelper.IsStrongPassword(password, out msg))
-                throw new BusinessException(msg);
+            if (string.IsNullOrWhiteSpace(password) || password.Length < 6)
+            {
+                throw new BusinessException("Mật khẩu phải có ít nhất 6 ký tự.");
+            }
         }
 
         private static DataRow GetAccountRow(string maTaiKhoan)
