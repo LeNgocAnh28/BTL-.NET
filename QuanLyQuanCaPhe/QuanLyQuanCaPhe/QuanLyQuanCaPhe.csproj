@@ -89,23 +89,17 @@
     <Compile Include="Functions\UserSession.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UserControls\NhanVien.cs">
+    <Compile Include="UserControls\NhanVien&amp;TaiKhoan.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControls\NhanVien.Designer.cs">
-      <DependentUpon>NhanVien.cs</DependentUpon>
+    <Compile Include="UserControls\NhanVien&amp;TaiKhoan.Designer.cs">
+      <DependentUpon>NhanVien&amp;TaiKhoan.cs</DependentUpon>
     </Compile>
     <Compile Include="UserControls\QuanLyCa.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="UserControls\QuanLyCa.Designer.cs">
       <DependentUpon>QuanLyCa.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\TaiKhoan.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\TaiKhoan.Designer.cs">
-      <DependentUpon>TaiKhoan.cs</DependentUpon>
     </Compile>
     <Compile Include="UserControls\UcBan.cs">
       <SubType>UserControl</SubType>
@@ -141,14 +135,11 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UserControls\NhanVien.resx">
-      <DependentUpon>NhanVien.cs</DependentUpon>
+    <EmbeddedResource Include="UserControls\NhanVien&amp;TaiKhoan.resx">
+      <DependentUpon>NhanVien&amp;TaiKhoan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\QuanLyCa.resx">
       <DependentUpon>QuanLyCa.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\TaiKhoan.resx">
-      <DependentUpon>TaiKhoan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\UcBan.resx">
       <DependentUpon>UcBan.cs</DependentUpon>

@@ -219,7 +219,7 @@ namespace QuanLyQuanCaPhe.Functions
         }
 
         private static void CheckPassword(string password)
-        {S
+        {
             string msg;
             if (string.IsNullOrWhiteSpace(password) || password.Length < 6)
             {

@@ -24,6 +24,10 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (this.DesignMode) return;
 
+            // Đưa DateTimePicker về định dạng 24h cho đồng bộ với bảng SQL
+            dtpGioBatDau.CustomFormat = "HH:mm";
+            dtpGioKetThuc.CustomFormat = "HH:mm";
+
             PhanQuyenGiaoDien();
             LoadComboBoxLoaiCa();
             LoadDanhSachPhienCa();
@@ -47,16 +51,13 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void PhanQuyenGiaoDien()
         {
-            if (!AuthorizationService.HasPermission(Permission.ManageShiftTypes))
-            {
-                if (tabCaLamViec.TabPages.Contains(tabLoaiCa))
-                    tabCaLamViec.TabPages.Remove(tabLoaiCa);
-            }
+            bool laAdmin = string.Equals(UserSession.TenVaiTro, "Admin", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(UserSession.MaVaiTro, "VT01", StringComparison.OrdinalIgnoreCase);
 
-            bool coQuyenMoDongCa = AuthorizationService.HasPermission(Permission.OpenCloseShift);
-            btnMoCa.Visible = coQuyenMoDongCa;
-            btnDongCa.Visible = coQuyenMoDongCa;
-            cboLoaiCa.Enabled = coQuyenMoDongCa;
+            if (!laAdmin && tabCaLamViec.TabPages.Contains(tabLoaiCa))
+            {
+                tabCaLamViec.TabPages.Remove(tabLoaiCa);
+            }
         }
 
         #region TAB 1: QUẢN LÝ PHIÊN CA (MỞ / ĐÓNG CA)
@@ -64,89 +65,152 @@ namespace QuanLyQuanCaPhe.UserControls
         private void LoadComboBoxLoaiCa()
         {
             string sql = @"
-                SELECT MaCa,
-                       TenCa + ' (' + LEFT(CONVERT(VARCHAR(8), GioBatDau), 5) + ' - ' + LEFT(CONVERT(VARCHAR(8), GioKetThuc), 5) + ')' AS HienThi
-                FROM dbo.CaLamViec
-                ORDER BY GioBatDau";
+                SELECT MaCa, 
+                       TenCa + N' (' + LEFT(CONVERT(VARCHAR(8), GioBatDau, 108), 5) + N' - ' + LEFT(CONVERT(VARCHAR(8), GioKetThuc, 108), 5) + N')' AS HienThi
+                FROM dbo.LoaiCa
+                ORDER BY MaCa";
             DataTable dt = DatabaseHelper.GetData(sql);
             cboLoaiCa.DataSource = dt;
             cboLoaiCa.DisplayMember = "HienThi";
             cboLoaiCa.ValueMember = "MaCa";
         }
 
-        public void LoadDanhSachPhienCa()
+        private void LoadDanhSachPhienCa()
         {
             string sql = @"
                 SELECT 
-                    p.MaPhienCa,
-                    c.TenCa,
+                    pc.MaPhienCa,
+                    lc.TenCa,
                     nvMo.HoTen AS MoCa,
-                    FORMAT(p.ThoiGianMo, 'dd/MM/yyyy HH:mm') AS ThoiGianMo,
-                    ISNULL(nvDong.HoTen, '-') AS DongCa,
-                    ISNULL(FORMAT(p.ThoiGianDong, 'dd/MM/yyyy HH:mm'), '-') AS ThoiGianDong,
-                    p.TrangThaiPhien,
-                    COUNT(h.MaHoaDon) AS SoHD,
-                    ISNULL(SUM(h.TongTien), 0) AS DoanhThu
-                FROM dbo.PhienCa p
-                JOIN dbo.CaLamViec c ON p.MaCa = c.MaCa
-                JOIN dbo.NhanVien nvMo ON p.MaNhanVienMoCa = nvMo.MaNhanVien
-                LEFT JOIN dbo.NhanVien nvDong ON p.MaNhanVienDongCa = nvDong.MaNhanVien
-                LEFT JOIN dbo.HoaDon h ON h.MaPhienCa = p.MaPhienCa AND h.TrangThaiThanhToan = 'DA_THANH_TOAN'
-                GROUP BY p.MaPhienCa, c.TenCa, nvMo.HoTen, p.ThoiGianMo, nvDong.HoTen, p.ThoiGianDong, p.TrangThaiPhien
-                ORDER BY p.ThoiGianMo DESC";
+                    pc.ThoiGianMo,
+                    ISNULL(nvDong.HoTen, N'-') AS DongCa,
+                    pc.ThoiGianDong,
+                    pc.TrangThaiPhien,
+                    COUNT(DISTINCT hd.MaHoaDon) AS SoHD,
+                    ISNULL(SUM(CASE WHEN hd.TrangThaiHoaDon = 'DA_THANH_TOAN' THEN hd.TongThanhToan ELSE 0 END), 0) AS DoanhThu
+                FROM dbo.PhienCa pc
+                JOIN dbo.LoaiCa lc ON pc.MaCa = lc.MaCa
+                JOIN dbo.NhanVien nvMo ON pc.MaNhanVienMo = nvMo.MaNhanVien
+                LEFT JOIN dbo.NhanVien nvDong ON pc.MaNhanVienDong = nvDong.MaNhanVien
+                LEFT JOIN dbo.HoaDon hd ON pc.MaPhienCa = hd.MaPhienCa
+                GROUP BY pc.MaPhienCa, lc.TenCa, nvMo.HoTen, pc.ThoiGianMo, nvDong.HoTen, pc.ThoiGianDong, pc.TrangThaiPhien
+                ORDER BY pc.ThoiGianMo DESC, pc.MaPhienCa DESC";
 
             DataTable dt = DatabaseHelper.GetData(sql);
             dgvPhienCa.DataSource = dt;
 
             if (dgvPhienCa.Columns["MaPhienCa"] != null)
-            {
                 dgvPhienCa.Columns["MaPhienCa"].DefaultCellStyle.ForeColor = Color.FromArgb(21, 101, 192);
-            }
+            if (dgvPhienCa.Columns["ThoiGianMo"] != null)
+                dgvPhienCa.Columns["ThoiGianMo"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+            if (dgvPhienCa.Columns["ThoiGianDong"] != null)
+                dgvPhienCa.Columns["ThoiGianDong"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
             if (dgvPhienCa.Columns["DoanhThu"] != null)
             {
                 dgvPhienCa.Columns["DoanhThu"].DefaultCellStyle.Format = "N0";
                 dgvPhienCa.Columns["DoanhThu"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             }
-            if (dgvPhienCa.Columns["SoHD"] != null)
+
+            CapNhatThanhTrangThaiCaMo(dt);
+        }
+
+        private void CapNhatThanhTrangThaiCaMo(DataTable dt)
+        {
+            _maPhienDangMo = null;
+            foreach (DataRow row in dt.Rows)
             {
-                dgvPhienCa.Columns["SoHD"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                if (row["TrangThaiPhien"].ToString() == "DANG_MO")
+                {
+                    _maPhienDangMo = row["MaPhienCa"].ToString();
+                    string tenCa = row["TenCa"].ToString();
+                    DateTime tgMo = Convert.ToDateTime(row["ThoiGianMo"]);
+                    string nguoiMo = row["MoCa"].ToString();
+                    int soHD = Convert.ToInt32(row["SoHD"]);
+                    decimal doanhThu = Convert.ToDecimal(row["DoanhThu"]);
+
+                    lblTrangThaiCaMo.ForeColor = Color.FromArgb(46, 125, 50);
+                    lblTrangThaiCaMo.Text = string.Format(
+                        "Đang mở: {0} ({1}) | Mở lúc {2:HH:mm dd/MM} bởi {3} | {4} HĐ ({5:N0} đ)",
+                        _maPhienDangMo, tenCa, tgMo, nguoiMo, soHD, doanhThu);
+                    break;
+                }
             }
 
-            DataRow[] rowsMo = dt.Select("TrangThaiPhien = 'DANG_MO'");
-            bool coQuyenMoDongCa = AuthorizationService.HasPermission(Permission.OpenCloseShift);
-
-            if (rowsMo.Length > 0)
+            if (string.IsNullOrEmpty(_maPhienDangMo))
             {
-                DataRow r = rowsMo[0];
-                _maPhienDangMo = r["MaPhienCa"].ToString();
-                decimal doanhThuHienTai = Convert.ToDecimal(r["DoanhThu"]);
-
-                lblTrangThaiCa.ForeColor = Color.FromArgb(46, 125, 50);
-                lblTrangThaiCa.Text = string.Format(
-                    "Đang mở: {0} ({1}) | Mở lúc {2} bởi {3} | {4} HĐ ({5:N0} đ)",
-                    _maPhienDangMo, r["TenCa"], r["ThoiGianMo"], r["MoCa"], r["SoHD"], doanhThuHienTai);
-
-                btnMoCa.Enabled = false;
-                cboLoaiCa.Enabled = false;
-                btnDongCa.Enabled = coQuyenMoDongCa;
+                lblTrangThaiCaMo.ForeColor = Color.FromArgb(198, 40, 40);
+                lblTrangThaiCaMo.Text = "Hiện chưa có phiên ca nào đang mở";
+                cboLoaiCa.Enabled = true;
+                btnMoCa.Enabled = true;
+                btnDongCa.Enabled = false;
             }
             else
             {
-                _maPhienDangMo = null;
-                lblTrangThaiCa.ForeColor = Color.FromArgb(198, 40, 40);
-                lblTrangThaiCa.Text = "Chưa có phiên ca nào đang mở. Vui lòng chọn loại ca để mở ca làm việc.";
-
-                btnMoCa.Enabled = coQuyenMoDongCa;
-                cboLoaiCa.Enabled = coQuyenMoDongCa;
-                btnDongCa.Enabled = false;
+                cboLoaiCa.Enabled = false;
+                btnMoCa.Enabled = false;
+                btnDongCa.Enabled = true;
             }
+        }
+
+        private void dgvPhienCa_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow row = dgvPhienCa.Rows[e.RowIndex];
+            if (row.Cells["MaPhienCa"].Value == null || row.Cells["MaPhienCa"].Value == DBNull.Value) return;
+
+            string maPhien = row.Cells["MaPhienCa"].Value.ToString();
+            string tenCa = row.Cells["TenCa"].Value?.ToString() ?? "";
+            DateTime tgMo = Convert.ToDateTime(row.Cells["ThoiGianMo"].Value);
+            string nguoiMo = row.Cells["MoCa"].Value?.ToString() ?? "";
+            string trangThai = row.Cells["TrangThaiPhien"].Value?.ToString() ?? "";
+            int soHD = row.Cells["SoHD"].Value != DBNull.Value ? Convert.ToInt32(row.Cells["SoHD"].Value) : 0;
+            decimal doanhThu = row.Cells["DoanhThu"].Value != DBNull.Value ? Convert.ToDecimal(row.Cells["DoanhThu"].Value) : 0;
+
+            if (trangThai == "DANG_MO")
+            {
+                lblTrangThaiCaMo.ForeColor = Color.FromArgb(46, 125, 50);
+                lblTrangThaiCaMo.Text = string.Format(
+                    "Đang mở: {0} ({1}) | Mở lúc {2:HH:mm dd/MM} bởi {3} | {4} HĐ ({5:N0} đ)",
+                    maPhien, tenCa, tgMo, nguoiMo, soHD, doanhThu);
+            }
+            else
+            {
+                string nguoiDong = row.Cells["DongCa"].Value?.ToString() ?? "-";
+                string tgDongStr = row.Cells["ThoiGianDong"].Value != null && row.Cells["ThoiGianDong"].Value != DBNull.Value
+                    ? Convert.ToDateTime(row.Cells["ThoiGianDong"].Value).ToString("HH:mm dd/MM")
+                    : "-";
+
+                lblTrangThaiCaMo.ForeColor = Color.FromArgb(62, 39, 35);
+                lblTrangThaiCaMo.Text = string.Format(
+                    "[Xem lịch sử] {0} ({1}) | Mở: {2:HH:mm dd/MM} ({3}) - Đóng: {4} ({5}) | {6} HĐ ({7:N0} đ)",
+                    maPhien, tenCa, tgMo, nguoiMo, tgDongStr, nguoiDong, soHD, doanhThu);
+            }
+        }
+
+        private string TaoMaPhienCaMoi()
+        {
+            string prefix = "PC" + DateTime.Now.ToString("yyyyMMdd");
+            string sql = "SELECT COUNT(*) FROM dbo.PhienCa WHERE MaPhienCa LIKE @Prefix + '%'";
+            object countObj = DatabaseHelper.ExecuteScalar(sql, new SqlParameter("@Prefix", prefix));
+            int stt = (countObj != null ? Convert.ToInt32(countObj) : 0) + 1;
+            return prefix + stt.ToString("D2");
+        }
+
+        private string LayMaNhanVienHopLe()
+        {
+            if (!string.IsNullOrEmpty(UserSession.MaNhanVien))
+                return UserSession.MaNhanVien;
+
+            object fallback = DatabaseHelper.ExecuteScalar("SELECT TOP 1 MaNhanVien FROM dbo.NhanVien ORDER BY MaNhanVien");
+            return fallback?.ToString();
         }
 
         private void btnMoCa_Click(object sender, EventArgs e)
         {
-            if (!AuthorizationService.HasPermission(Permission.OpenCloseShift))
+            if (!string.IsNullOrEmpty(_maPhienDangMo))
             {
-                MessageBox.Show("Bạn không có quyền mở ca làm việc!", "Phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Đang có phiên ca mở (" + _maPhienDangMo + "). Vui lòng đóng ca hiện tại trước!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -156,28 +220,28 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
+            string maNV = LayMaNhanVienHopLe();
+            if (string.IsNullOrEmpty(maNV))
+            {
+                MessageBox.Show("Không tìm thấy thông tin nhân viên hợp lệ trong hệ thống!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string maCa = cboLoaiCa.SelectedValue.ToString();
+            string maPhienMoi = TaoMaPhienCaMoi();
+
             try
             {
-                string maCa = cboLoaiCa.SelectedValue.ToString();
-                string prefix = "PC" + DateTime.Now.ToString("yyyyMMdd");
+                string sql = @"
+                    INSERT INTO dbo.PhienCa (MaPhienCa, MaCa, MaNhanVienMo, ThoiGianMo, TrangThaiPhien)
+                    VALUES (@MaPhien, @MaCa, @MaNV, GETDATE(), 'DANG_MO')";
 
-                object countObj = DatabaseHelper.ExecuteScalar(
-                    "SELECT COUNT(*) FROM dbo.PhienCa WHERE MaPhienCa LIKE @Prefix + '%'",
-                    new SqlParameter("@Prefix", prefix));
-
-                int stt = Convert.ToInt32(countObj) + 1;
-                string maPhienMoi = prefix + stt.ToString("D2");
-
-                string sqlInsert = @"
-                    INSERT INTO dbo.PhienCa (MaPhienCa, MaCa, MaNhanVienMoCa, ThoiGianMo, TrangThaiPhien)
-                    VALUES (@MaPhienCa, @MaCa, @MaNV, GETDATE(), 'DANG_MO')";
-
-                DatabaseHelper.ExecuteNonQuery(sqlInsert,
-                    new SqlParameter("@MaPhienCa", maPhienMoi),
+                DatabaseHelper.ExecuteNonQuery(sql,
+                    new SqlParameter("@MaPhien", maPhienMoi),
                     new SqlParameter("@MaCa", maCa),
-                    new SqlParameter("@MaNV", UserSession.MaNhanVien));
+                    new SqlParameter("@MaNV", maNV));
 
-                MessageBox.Show("Mở ca làm việc thành công (" + maPhienMoi + ")!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Mở ca làm việc thành công! Mã phiên: " + maPhienMoi, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadDanhSachPhienCa();
             }
             catch (Exception ex)
@@ -188,13 +252,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnDongCa_Click(object sender, EventArgs e)
         {
-            if (!AuthorizationService.HasPermission(Permission.OpenCloseShift))
+            if (string.IsNullOrEmpty(_maPhienDangMo))
             {
-                MessageBox.Show("Bạn không có quyền đóng ca làm việc!", "Phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Hiện không có phiên ca nào đang mở!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            if (string.IsNullOrEmpty(_maPhienDangMo)) return;
 
             DialogResult dr = MessageBox.Show(
                 "Xác nhận đóng phiên ca " + _maPhienDangMo + "?",
@@ -204,20 +266,27 @@ namespace QuanLyQuanCaPhe.UserControls
 
             if (dr != DialogResult.Yes) return;
 
+            string maNVDong = LayMaNhanVienHopLe();
+            if (string.IsNullOrEmpty(maNVDong))
+            {
+                MessageBox.Show("Không tìm thấy thông tin nhân viên hợp lệ!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             try
             {
-                string sqlUpdate = @"
+                string sql = @"
                     UPDATE dbo.PhienCa
-                    SET TrangThaiPhien = 'DA_DONG',
+                    SET MaNhanVienDong = @MaNV,
                         ThoiGianDong = GETDATE(),
-                        MaNhanVienDongCa = @MaNV
-                    WHERE MaPhienCa = @MaPhienCa AND TrangThaiPhien = 'DANG_MO'";
+                        TrangThaiPhien = 'DA_DONG'
+                    WHERE MaPhienCa = @MaPhien";
 
-                DatabaseHelper.ExecuteNonQuery(sqlUpdate,
-                    new SqlParameter("@MaNV", UserSession.MaNhanVien),
-                    new SqlParameter("@MaPhienCa", _maPhienDangMo));
+                DatabaseHelper.ExecuteNonQuery(sql,
+                    new SqlParameter("@MaNV", maNVDong),
+                    new SqlParameter("@MaPhien", _maPhienDangMo));
 
-                MessageBox.Show("Đã đóng phiên ca thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Đã đóng phiên ca " + _maPhienDangMo + "!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadDanhSachPhienCa();
             }
             catch (Exception ex)
@@ -226,7 +295,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        private void btnLamMoi_Click(object sender, EventArgs e)
+        private void btnLamMoiPhienCa_Click(object sender, EventArgs e)
         {
             LoadComboBoxLoaiCa();
             LoadDanhSachPhienCa();
@@ -238,17 +307,8 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void LoadDanhMucLoaiCa()
         {
-            string sql = "SELECT MaCa, TenCa, GioBatDau, GioKetThuc FROM dbo.CaLamViec ORDER BY GioBatDau";
+            string sql = "SELECT MaCa, TenCa, GioBatDau, GioKetThuc FROM dbo.LoaiCa ORDER BY MaCa";
             dgvLoaiCa.DataSource = DatabaseHelper.GetData(sql);
-
-            if (dgvLoaiCa.Columns["MaCa"] != null)
-            {
-                dgvLoaiCa.Columns["MaCa"].HeaderText = "MaCa";
-                dgvLoaiCa.Columns["MaCa"].DefaultCellStyle.ForeColor = Color.FromArgb(21, 101, 192);
-            }
-            if (dgvLoaiCa.Columns["TenCa"] != null) dgvLoaiCa.Columns["TenCa"].HeaderText = "TenCa";
-            if (dgvLoaiCa.Columns["GioBatDau"] != null) dgvLoaiCa.Columns["GioBatDau"].HeaderText = "GioBatDau";
-            if (dgvLoaiCa.Columns["GioKetThuc"] != null) dgvLoaiCa.Columns["GioKetThuc"].HeaderText = "GioKetThuc";
         }
 
         private void ResetFormLoaiCa()
@@ -268,24 +328,27 @@ namespace QuanLyQuanCaPhe.UserControls
             if (e.RowIndex < 0) return;
 
             DataGridViewRow row = dgvLoaiCa.Rows[e.RowIndex];
+            if (row.Cells["MaCa"].Value == null || row.Cells["MaCa"].Value == DBNull.Value) return;
+
             _dangSuaLoaiCa = true;
+
             txtMaCa.Text = row.Cells["MaCa"].Value.ToString();
             txtMaCa.Enabled = false;
             txtMaCa.BackColor = Color.FromArgb(238, 238, 238);
-            txtTenCa.Text = row.Cells["TenCa"].Value.ToString();
+            txtTenCa.Text = row.Cells["TenCa"].Value?.ToString() ?? "";
 
-            TimeSpan gioBD = (TimeSpan)row.Cells["GioBatDau"].Value;
-            TimeSpan gioKT = (TimeSpan)row.Cells["GioKetThuc"].Value;
-            dtpGioBatDau.Value = DateTime.Today.Add(gioBD);
-            dtpGioKetThuc.Value = DateTime.Today.Add(gioKT);
+            if (row.Cells["GioBatDau"].Value != DBNull.Value && TimeSpan.TryParse(row.Cells["GioBatDau"].Value.ToString(), out TimeSpan tsBD))
+                dtpGioBatDau.Value = DateTime.Today.Add(tsBD);
+            if (row.Cells["GioKetThuc"].Value != DBNull.Value && TimeSpan.TryParse(row.Cells["GioKetThuc"].Value.ToString(), out TimeSpan tsKT))
+                dtpGioKetThuc.Value = DateTime.Today.Add(tsKT);
         }
 
-        private void btnNhapMoiCa_Click(object sender, EventArgs e)
+        private void btnNhapMoiLoaiCa_Click(object sender, EventArgs e)
         {
             ResetFormLoaiCa();
         }
 
-        private void btnLuuCa_Click(object sender, EventArgs e)
+        private void btnLuuLoaiCa_Click(object sender, EventArgs e)
         {
             string maCa = txtMaCa.Text.Trim();
             string tenCa = txtTenCa.Text.Trim();
@@ -298,9 +361,9 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
-            if (gioBD >= gioKT)
+            if (gioKT <= gioBD)
             {
-                MessageBox.Show("Giờ bắt đầu phải nhỏ hơn Giờ kết thúc!", "Sai khung giờ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Giờ kết thúc phải lớn hơn giờ bắt đầu!", "Thời gian không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -309,7 +372,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 if (!_dangSuaLoaiCa)
                 {
                     object exists = DatabaseHelper.ExecuteScalar(
-                        "SELECT COUNT(*) FROM dbo.CaLamViec WHERE MaCa = @MaCa",
+                        "SELECT COUNT(*) FROM dbo.LoaiCa WHERE MaCa = @MaCa",
                         new SqlParameter("@MaCa", maCa));
 
                     if (Convert.ToInt32(exists) > 0)
@@ -318,7 +381,10 @@ namespace QuanLyQuanCaPhe.UserControls
                         return;
                     }
 
-                    string sqlInsert = "INSERT INTO dbo.CaLamViec (MaCa, TenCa, GioBatDau, GioKetThuc) VALUES (@MaCa, @TenCa, @GioBD, @GioKT)";
+                    string sqlInsert = @"
+                        INSERT INTO dbo.LoaiCa (MaCa, TenCa, GioBatDau, GioKetThuc)
+                        VALUES (@MaCa, @TenCa, @GioBD, @GioKT)";
+
                     DatabaseHelper.ExecuteNonQuery(sqlInsert,
                         new SqlParameter("@MaCa", maCa),
                         new SqlParameter("@TenCa", tenCa),
@@ -329,7 +395,11 @@ namespace QuanLyQuanCaPhe.UserControls
                 }
                 else
                 {
-                    string sqlUpdate = "UPDATE dbo.CaLamViec SET TenCa = @TenCa, GioBatDau = @GioBD, GioKetThuc = @GioKT WHERE MaCa = @MaCa";
+                    string sqlUpdate = @"
+                        UPDATE dbo.LoaiCa
+                        SET TenCa = @TenCa, GioBatDau = @GioBD, GioKetThuc = @GioKT
+                        WHERE MaCa = @MaCa";
+
                     DatabaseHelper.ExecuteNonQuery(sqlUpdate,
                         new SqlParameter("@MaCa", maCa),
                         new SqlParameter("@TenCa", tenCa),
@@ -350,5 +420,10 @@ namespace QuanLyQuanCaPhe.UserControls
         }
 
         #endregion
+
+        private void dtpGioKetThuc_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
