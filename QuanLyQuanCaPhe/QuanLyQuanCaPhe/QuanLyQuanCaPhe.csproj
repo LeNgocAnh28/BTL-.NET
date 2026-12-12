@@ -125,6 +125,12 @@
     <Compile Include="UserControls\UcQuanLyMon.Designer.cs">
       <DependentUpon>UcQuanLyMon.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\UcThongKeBaoCao.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\UcThongKeBaoCao.Designer.cs">
+      <DependentUpon>UcThongKeBaoCao.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -149,6 +155,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\UcQuanLyMon.resx">
       <DependentUpon>UcQuanLyMon.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\UcThongKeBaoCao.resx">
+      <DependentUpon>UcThongKeBaoCao.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />
     <None Include="App.config.example" />
