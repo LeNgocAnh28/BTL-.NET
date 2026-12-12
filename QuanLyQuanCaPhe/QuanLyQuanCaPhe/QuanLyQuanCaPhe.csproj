@@ -98,6 +98,10 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="UserControls\UcQuanLyMon.resx">
+      <DependentUpon>UcQuanLyMon.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="App.config" />
     <None Include="App.config.example" />
     <None Include="Data\README.md" />
     <None Include="Forms\README.md" />
