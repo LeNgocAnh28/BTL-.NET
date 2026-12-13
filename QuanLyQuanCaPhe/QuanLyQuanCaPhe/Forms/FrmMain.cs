@@ -198,17 +198,20 @@ namespace QuanLyQuanCaPhe.Forms
 
         private void btnNhanSu_Click(object sender, EventArgs e)
         {
-
+            ChonMenu(btnNhanSu);
+            HienThiNoiDung("NhanSu");
         }
 
         private void btnCaLamViec_Click(object sender, EventArgs e)
         {
-
+            ChonMenu(btnCaLamViec);
+            HienThiNoiDung("CaLamViec");
         }
 
         private void btnQuanLyKho_Click(object sender, EventArgs e)
         {
-            
+            ChonMenu(btnQuanLyKho);
+            HienThiNoiDung("QuanLyKho");
         }
 
         private void btnThongKe_Click(object sender, EventArgs e)
