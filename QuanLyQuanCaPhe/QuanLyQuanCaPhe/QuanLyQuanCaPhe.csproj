@@ -84,6 +84,7 @@
     <Compile Include="Functions\InvoiceService.cs" />
     <Compile Include="Functions\OrderService.cs" />
     <Compile Include="Functions\PasswordHelper.cs" />
+    <Compile Include="Functions\RecipeService.cs" />
     <Compile Include="Functions\ShiftService.cs" />
     <Compile Include="Functions\UiTheme.cs" />
     <Compile Include="Functions\UserSession.cs" />
