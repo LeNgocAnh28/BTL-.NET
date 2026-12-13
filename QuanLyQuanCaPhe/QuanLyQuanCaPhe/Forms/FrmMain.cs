@@ -139,8 +139,8 @@ namespace QuanLyQuanCaPhe.Forms
                 case "CaLamViec":
                     return new QuanLyCa();
 
-                //case "QuanLyKho":
-                //    return new UCKho();
+                case "QuanLyKho":
+                    return new UcQuanLyKho();
 
                 case "ThongKe":
                     return new UcThongKeBaoCao();
