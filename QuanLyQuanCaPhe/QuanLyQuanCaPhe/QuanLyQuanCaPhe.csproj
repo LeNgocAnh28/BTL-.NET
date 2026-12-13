@@ -64,6 +64,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Data\DatabaseHelper.cs" />
+    <Compile Include="Data\NguyenLieuDAL.cs" />
     <Compile Include="Forms\FrmDangNhap.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -84,6 +85,7 @@
     <Compile Include="Functions\InvoiceService.cs" />
     <Compile Include="Functions\OrderService.cs" />
     <Compile Include="Functions\PasswordHelper.cs" />
+    <Compile Include="Functions\RecipeService.cs" />
     <Compile Include="Functions\ShiftService.cs" />
     <Compile Include="Functions\UiTheme.cs" />
     <Compile Include="Functions\UserSession.cs" />
@@ -125,6 +127,12 @@
     <Compile Include="UserControls\UcThongKeBaoCao.Designer.cs">
       <DependentUpon>UcThongKeBaoCao.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\UcQuanLyKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\UcQuanLyKho.Designer.cs">
+      <DependentUpon>UcQuanLyKho.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Forms\FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </EmbeddedResource>
@@ -153,8 +161,12 @@
     <EmbeddedResource Include="UserControls\UcThongKeBaoCao.resx">
       <DependentUpon>UcThongKeBaoCao.cs</DependentUpon>
     </EmbeddedResource>
+    
+    <EmbeddedResource Include="UserControls\UcQuanLyKho.resx">
+      <DependentUpon>UcQuanLyKho.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="App.config" />
-    <None Include="App.config.example" />
+	<None Include="App.config.example" />
     <None Include="Data\README.md" />
     <None Include="Forms\README.md" />
     <None Include="Functions\README.md" />
