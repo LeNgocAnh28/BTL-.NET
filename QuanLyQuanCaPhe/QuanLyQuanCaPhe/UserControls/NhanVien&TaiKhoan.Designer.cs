@@ -193,7 +193,6 @@ namespace QuanLyQuanCaPhe.UserControls
             this.dgvNhanVien.Size = new System.Drawing.Size(598, 406);
             this.dgvNhanVien.TabIndex = 0;
             this.dgvNhanVien.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNhanVien_CellClick);
-            this.dgvNhanVien.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNhanVien_CellContentClick);
             // 
             // pnlFilterNV
             // 
@@ -395,7 +394,6 @@ namespace QuanLyQuanCaPhe.UserControls
             this.txtMaNV.Name = "txtMaNV";
             this.txtMaNV.Size = new System.Drawing.Size(252, 29);
             this.txtMaNV.TabIndex = 12;
-            this.txtMaNV.TextChanged += new System.EventHandler(this.txtMaNV_TextChanged);
             // 
             // lblMaNV
             // 
@@ -405,7 +403,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.lblMaNV.Name = "lblMaNV";
             this.lblMaNV.Size = new System.Drawing.Size(79, 23);
             this.lblMaNV.TabIndex = 13;
-            this.lblMaNV.Text = "Mã NV *:";
+            this.lblMaNV.Text = "Mã NV:";
             // 
             // lblTieuDeNV
             // 
@@ -650,7 +648,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.lblMatKhau.Name = "lblMatKhau";
             this.lblMatKhau.Size = new System.Drawing.Size(134, 23);
             this.lblMatKhau.TabIndex = 9;
-            this.lblMatKhau.Text = "Mật khẩu (>=6):";
+            this.lblMatKhau.Text = "Mật khẩu *:";
             // 
             // txtTenDN
             // 
@@ -688,7 +686,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.lblMaTK.Name = "lblMaTK";
             this.lblMaTK.Size = new System.Drawing.Size(74, 23);
             this.lblMaTK.TabIndex = 13;
-            this.lblMaTK.Text = "Mã TK *:";
+            this.lblMaTK.Text = "Mã TK:";
             // 
             // lblTieuDeTK
             // 
