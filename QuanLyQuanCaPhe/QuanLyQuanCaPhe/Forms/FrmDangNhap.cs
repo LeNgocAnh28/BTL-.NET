@@ -137,14 +137,22 @@ namespace QuanLyQuanCaPhe.Forms
                 // Thông báo đăng nhập thành công
                 MessageBox.Show("Đăng nhập thành công!\n" + "Nhân viên: " + UserSession.TenNhanVien + "\nVai trò: " + UserSession.TenVaiTro, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Mở Form chính
-                FrmMain frmMain = new FrmMain();
-
-                // Đóng chương trình khi FrmMain đóng
-                frmMain.FormClosed += (s, args) => this.Close();
-
                 this.Hide();
-                frmMain.Show();
+                using (FrmMain FrmMain = new FrmMain())
+                {
+                    FrmMain.ShowDialog();
+                }
+
+                // Khi FrmMain đóng, quay lại màn hình đăng nhập
+                UserSession.Clear();
+
+                txtTenDangNhap.Clear();
+                txtMatKhau.Clear();
+
+                this.Show();
+                this.Activate();
+
+                txtTenDangNhap.Focus();
             }
             catch (Exception ex)
             {
@@ -160,6 +168,7 @@ namespace QuanLyQuanCaPhe.Forms
         private void chkHienMatKhau_CheckedChanged(object sender, EventArgs e)
         {
             txtMatKhau.UseSystemPasswordChar = !chkHienMatKhau.Checked;
+            txtMatKhau.Focus();
         }
     }
 }
