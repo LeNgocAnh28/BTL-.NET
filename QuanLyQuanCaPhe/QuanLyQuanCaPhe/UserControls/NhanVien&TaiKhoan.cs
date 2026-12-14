@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using QuanLyQuanCaPhe.Data;
 using QuanLyQuanCaPhe.Functions;
@@ -24,7 +25,6 @@ namespace QuanLyQuanCaPhe.UserControls
             InitializeComponent();
             DinhDangBang(dgvNhanVien);
             DinhDangBang(dgvTaiKhoan);
-            DinhDangBang(dgvMaTranQuyen);
         }
 
         private void NhanVien_Load(object sender, EventArgs e)
@@ -45,8 +45,6 @@ namespace QuanLyQuanCaPhe.UserControls
 
             Load_DataGridViewTK();
             ResetValuesTK();
-
-            Load_MaTranQuyen();
         }
 
         // Ẩn tab / tắt nút theo quyền (việc kiểm tra quyền thật nằm trong EmployeeService, AccountService)
@@ -62,8 +60,6 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 if (tabNhanVienTaiKhoan.TabPages.Contains(tabTaiKhoan))
                     tabNhanVienTaiKhoan.TabPages.Remove(tabTaiKhoan);
-                if (tabNhanVienTaiKhoan.TabPages.Contains(tabMaTranQuyen))
-                    tabNhanVienTaiKhoan.TabPages.Remove(tabMaTranQuyen);
             }
         }
 
@@ -83,6 +79,96 @@ namespace QuanLyQuanCaPhe.UserControls
             dgv.ReadOnly = true;
         }
 
+        private void DatTieuDeCotNV()
+        {
+            if (dgvNhanVien.Columns["MaNhanVien"] != null)
+                dgvNhanVien.Columns["MaNhanVien"].HeaderText = "Mã nhân viên";
+            if (dgvNhanVien.Columns["HoTen"] != null)
+                dgvNhanVien.Columns["HoTen"].HeaderText = "Họ và tên";
+            if (dgvNhanVien.Columns["SoDienThoai"] != null)
+                dgvNhanVien.Columns["SoDienThoai"].HeaderText = "Số điện thoại";
+            if (dgvNhanVien.Columns["NgaySinh"] != null)
+            {
+                dgvNhanVien.Columns["NgaySinh"].HeaderText = "Ngày sinh";
+                dgvNhanVien.Columns["NgaySinh"].DefaultCellStyle.Format = "dd/MM/yyyy";
+            }
+            if (dgvNhanVien.Columns["NgayVaoLam"] != null)
+            {
+                dgvNhanVien.Columns["NgayVaoLam"].HeaderText = "Ngày vào làm";
+                dgvNhanVien.Columns["NgayVaoLam"].DefaultCellStyle.Format = "dd/MM/yyyy";
+            }
+            if (dgvNhanVien.Columns["TrangThaiLamViec"] != null)
+                dgvNhanVien.Columns["TrangThaiLamViec"].HeaderText = "Trạng thái làm việc";
+        }
+
+        private void DatTieuDeCotTK()
+        {
+            if (dgvTaiKhoan.Columns["MaTaiKhoan"] != null)
+                dgvTaiKhoan.Columns["MaTaiKhoan"].HeaderText = "Mã tài khoản";
+            if (dgvTaiKhoan.Columns["TenDangNhap"] != null)
+                dgvTaiKhoan.Columns["TenDangNhap"].HeaderText = "Tên đăng nhập";
+            if (dgvTaiKhoan.Columns["MaNhanVien"] != null)
+                dgvTaiKhoan.Columns["MaNhanVien"].HeaderText = "Mã nhân viên";
+            if (dgvTaiKhoan.Columns["HoTen"] != null)
+                dgvTaiKhoan.Columns["HoTen"].HeaderText = "Họ và tên";
+            if (dgvTaiKhoan.Columns["TenVaiTro"] != null)
+                dgvTaiKhoan.Columns["TenVaiTro"].HeaderText = "Vai trò";
+            if (dgvTaiKhoan.Columns["TrangThai"] != null)
+                dgvTaiKhoan.Columns["TrangThai"].HeaderText = "Trạng thái";
+            if (dgvTaiKhoan.Columns["TrangThaiTaiKhoan"] != null)
+                dgvTaiKhoan.Columns["TrangThaiTaiKhoan"].HeaderText = "Trạng thái tài khoản";
+        }
+
+        // Tự động sinh mã tiếp theo dạng TK013 khi mã cao nhất hiện có là TK012
+        private string TaoMaTaiKhoanKeTiep()
+        {
+            int maxSo = 0;
+
+            if (tblTaiKhoan != null && tblTaiKhoan.Columns.Contains("MaTaiKhoan"))
+            {
+                foreach (DataRow row in tblTaiKhoan.Rows)
+                {
+                    string ma = row["MaTaiKhoan"]?.ToString().Trim() ?? "";
+                    if (ma.StartsWith("TK", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string phanSo = ma.Substring(2);
+                        if (int.TryParse(phanSo, out int so) && so > maxSo)
+                            maxSo = so;
+                    }
+                }
+            }
+
+            if (maxSo == 0)
+            {
+                DataTable dtAll = DatabaseHelper.GetData("SELECT MaTaiKhoan FROM dbo.TaiKhoan");
+                if (dtAll != null)
+                {
+                    foreach (DataRow row in dtAll.Rows)
+                    {
+                        string ma = row["MaTaiKhoan"]?.ToString().Trim() ?? "";
+                        if (ma.StartsWith("TK", StringComparison.OrdinalIgnoreCase))
+                        {
+                            string phanSo = ma.Substring(2);
+                            if (int.TryParse(phanSo, out int so) && so > maxSo)
+                                maxSo = so;
+                        }
+                    }
+                }
+            }
+
+            int soTiepTheo = maxSo + 1;
+            int doRongSo = Math.Max(3, (maxSo > 0 ? maxSo.ToString().Length : 3));
+            return "TK" + soTiepTheo.ToString().PadLeft(doRongSo, '0');
+        }
+
+        private void KhoaOThongTinMaTK()
+        {
+            txtMaTK.ReadOnly = true;
+            txtMaTK.TabStop = false;
+            txtMaTK.BackColor = Color.FromArgb(238, 238, 238);
+            txtMaTK.ForeColor = Color.FromArgb(90, 90, 90);
+        }
+
         #region TAB 1: QUẢN LÝ NHÂN VIÊN
 
         private void Load_DataGridViewNV()
@@ -91,9 +177,7 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 tblNhanVien = EmployeeService.Search("", "");
                 dgvNhanVien.DataSource = tblNhanVien;
-
-                dgvNhanVien.Columns["NgaySinh"].DefaultCellStyle.Format = "dd/MM/yyyy";
-                dgvNhanVien.Columns["NgayVaoLam"].DefaultCellStyle.Format = "dd/MM/yyyy";
+                DatTieuDeCotNV();
 
                 txtTimNV_TextChanged(null, null);   // giữ nguyên bộ lọc đang gõ
             }
@@ -248,6 +332,17 @@ namespace QuanLyQuanCaPhe.UserControls
             cboNhanVienTK.DisplayMember = "HienThi";
             cboNhanVienTK.ValueMember = "MaNhanVien";
             cboNhanVienTK.DataSource = dt;
+
+            if (chiChuaCoTaiKhoan && (dt == null || dt.Rows.Count == 0))
+            {
+                cboNhanVienTK.SelectedIndex = -1;
+                cboNhanVienTK.Enabled = false;
+            }
+            else if (chiChuaCoTaiKhoan)
+            {
+                cboNhanVienTK.Enabled = true;
+                cboNhanVienTK.SelectedIndex = 0;
+            }
         }
 
         private void Load_DataGridViewTK()
@@ -257,9 +352,12 @@ namespace QuanLyQuanCaPhe.UserControls
                 tblTaiKhoan = AccountService.GetAccounts("", "");
                 dgvTaiKhoan.DataSource = tblTaiKhoan;
 
-                dgvTaiKhoan.Columns["MaVaiTro"].Visible = false;
-                dgvTaiKhoan.Columns["TrangThaiTaiKhoan"].Visible = false;
+                if (dgvTaiKhoan.Columns["MaVaiTro"] != null)
+                    dgvTaiKhoan.Columns["MaVaiTro"].Visible = false;
+                if (dgvTaiKhoan.Columns["TrangThaiTaiKhoan"] != null)
+                    dgvTaiKhoan.Columns["TrangThaiTaiKhoan"].Visible = false;
 
+                DatTieuDeCotTK();
                 LocTaiKhoan();
             }
             catch (Exception ex)
@@ -274,9 +372,8 @@ namespace QuanLyQuanCaPhe.UserControls
             maVaiTroCu = "";
             hoatDongCu = true;
 
-            txtMaTK.ReadOnly = true;
-            txtMaTK.BackColor = Color.FromArgb(238, 238, 238);
-            txtMaTK.Text = "(tự sinh)";
+            KhoaOThongTinMaTK();
+            txtMaTK.Text = TaoMaTaiKhoanKeTiep();
 
             txtTenDN.ReadOnly = false;
             txtTenDN.BackColor = Color.White;
@@ -285,7 +382,6 @@ namespace QuanLyQuanCaPhe.UserControls
             txtMatKhau.Text = "";
 
             FillComboNhanVienTK(true);
-            cboNhanVienTK.Enabled = true;
             if (cboVaiTroTK.Items.Count > 0) cboVaiTroTK.SelectedIndex = 0;
             chkHoatDong.Checked = true;
 
@@ -328,7 +424,9 @@ namespace QuanLyQuanCaPhe.UserControls
             DataGridViewRow row = dgvTaiKhoan.Rows[e.RowIndex];
 
             dangSuaTK = true;
+            KhoaOThongTinMaTK();
             txtMaTK.Text = row.Cells["MaTaiKhoan"].Value.ToString();
+
             txtTenDN.Text = row.Cells["TenDangNhap"].Value.ToString();
             txtTenDN.ReadOnly = true;
             txtTenDN.BackColor = Color.FromArgb(238, 238, 238);
@@ -364,8 +462,7 @@ namespace QuanLyQuanCaPhe.UserControls
                     string maNV = cboNhanVienTK.SelectedValue == null ? "" : cboNhanVienTK.SelectedValue.ToString();
                     if (maNV == "")
                     {
-                        MessageBox.Show("Bạn phải chọn nhân viên cần cấp tài khoản", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        cboNhanVienTK.Focus();
+                        MessageBox.Show("Hiện không còn nhân viên nào đủ điều kiện cấp tài khoản mới", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
                     if (txtTenDN.Text.Trim().Length == 0)
@@ -430,61 +527,6 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 UiTheme.ShowException(this, ex);
             }
-        }
-
-        #endregion
-
-        #region TAB 3: MA TRẬN PHÂN QUYỀN
-
-        // Bảng này khớp với các danh sách quyền trong AuthorizationService (Admin có tất cả quyền).
-        // Nếu AuthorizationService thay đổi thì sửa lại bảng này.
-        private void Load_MaTranQuyen()
-        {
-            DataTable dt = new DataTable();
-            dt.Columns.Add("Quyen", typeof(string));
-            dt.Columns.Add("Admin", typeof(string));
-            dt.Columns.Add("ThuNgan", typeof(string));
-            dt.Columns.Add("PhucVu", typeof(string));
-            dt.Columns.Add("QuanLyKho", typeof(string));
-
-            string[,] matrix = new string[,]
-            {
-                { "Quản lý nhân viên", "Có", "-", "-", "-" },
-                { "Quản lý tài khoản & phân quyền", "Có", "-", "-", "-" },
-                { "Quản lý nhóm món & món", "Có", "-", "-", "-" },
-                { "Quản lý danh mục loại ca", "Có", "-", "-", "-" },
-                { "Xem / tra cứu phiên ca", "Có", "Có", "-", "-" },
-                { "Quản lý bàn", "Có", "-", "-", "-" },
-                { "Xem trạng thái bàn", "Có", "Có", "Có", "-" },
-                { "Quản lý nguyên liệu", "Có", "-", "-", "Có" },
-                { "Quản lý công thức", "Có", "-", "-", "-" },
-                { "Tra cứu công thức", "Có", "-", "-", "Có" },
-                { "Lập / sửa phiếu nhập chưa xác nhận", "Có", "-", "-", "Có" },
-                { "Lập / cập nhật phiếu gọi món", "Có", "-", "Có", "-" },
-                { "Tra cứu phiếu gọi món", "Có", "Có", "Có", "-" },
-                { "Xác nhận chế biến", "Có", "-", "Có", "-" },
-                { "Hủy món chưa chế biến", "Có", "-", "Có", "-" },
-                { "Hủy món đã chế biến", "Có", "-", "-", "-" },
-                { "Hủy phiếu có món đã chế biến", "Có", "-", "-", "-" },
-                { "Thanh toán hóa đơn", "Có", "Có", "-", "-" },
-                { "Tra cứu hóa đơn", "Có", "Có", "-", "-" },
-                { "Xem doanh thu theo thu ngân / ca", "Có", "Có", "-", "-" },
-                { "Xem doanh thu toàn quán", "Có", "-", "-", "-" },
-                { "Xem món bán chạy", "Có", "-", "-", "-" },
-                { "Xem báo cáo nguyên liệu", "Có", "-", "-", "Có" },
-                { "Mở / đóng ca", "Có", "Có", "-", "-" },
-                { "Xem báo cáo hao hụt kho", "Có", "-", "-", "Có" },
-                { "Kiểm kê kho", "Có", "-", "-", "Có" },
-                { "Xem lịch sử kiểm kê", "Có", "-", "-", "Có" }
-            };
-
-            for (int i = 0; i < matrix.GetLength(0); i++)
-                dt.Rows.Add(matrix[i, 0], matrix[i, 1], matrix[i, 2], matrix[i, 3], matrix[i, 4]);
-
-            dgvMaTranQuyen.DataSource = dt;
-            dgvMaTranQuyen.Columns["Quyen"].FillWeight = 220;
-            foreach (string cot in new string[] { "Admin", "ThuNgan", "PhucVu", "QuanLyKho" })
-                dgvMaTranQuyen.Columns[cot].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
         }
 
         #endregion
