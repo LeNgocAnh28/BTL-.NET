@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -11,280 +10,351 @@ namespace QuanLyQuanCaPhe.UserControls
 {
     public partial class UcBan : UserControl
     {
-        private string _maBanDangChon;
-        private bool _dangSuDungBanChon;
-        private bool _dangTaiDuLieu;
-
-        public event Action<string> OnChonBanGoiMon;
-        public event Action<string> OnChonBanThanhToan;
+        // Biến dùng chung trong UcBan (giống DataTable toàn cục trong giáo trình)
+        private DataTable tblBan;
+        private string maBanDangChon = "";
+        private bool dangSuDungBanChon = false;
+        private bool dangTaiDuLieu = false;
 
         public UcBan()
         {
             InitializeComponent();
-            GanSuKienNut();
-        }
-
-        private void GanSuKienNut()
-        {
-            btnLamMoi.Click += btnLamMoi_Click;
-            btnThem.Click += btnThem_Click;
-            btnSua.Click += btnSua_Click;
-            btnNhapMoi.Click += btnNhapMoi_Click;
-            btnGoiMon.Click += btnGoiMon_Click;
-            btnThanhToan.Click += btnThanhToan_Click;
         }
 
         private void UcBan_Load(object sender, EventArgs e)
         {
-            if (this.DesignMode)
+            if (this.DesignMode == true)
                 return;
 
-            _dangTaiDuLieu = true;
-            if (cboLoc.Items.Count > 0 && cboLoc.SelectedIndex < 0)
+            dangTaiDuLieu = true;
+            if (cboLoc.Items.Count > 0)
                 cboLoc.SelectedIndex = 0;
-            _dangTaiDuLieu = false;
+            dangTaiDuLieu = false;
 
-            ResetForm();
+            ResetValues();
             LoadSoDoBan();
         }
 
-        // Cho phép FrmMain gọi làm mới dữ liệu khi chuyển trang
-        public void RefreshData()
+        // Xóa trắng ô nhập và đặt lại trạng thái ban đầu
+        private void ResetValues()
         {
-            LoadSoDoBan();
-        }
+            maBanDangChon = "";
+            dangSuDungBanChon = false;
 
-        private void ApDungPhanQuyen(bool dangChonBan, bool hoatDong, bool dangSuDung)
-        {
-            bool coQuyenQuanLy = AuthorizationService.HasPermission(Permission.ManageTables);
-            bool coQuyenTaoSuaOrder = AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders);
-            bool coQuyenXemOrder = AuthorizationService.HasPermission(Permission.LookupOrders);
-            bool coQuyenThanhToan = AuthorizationService.HasPermission(Permission.PayInvoices);
-
-            txtMaBan.ReadOnly = dangChonBan || !coQuyenQuanLy;
-            txtTenBan.ReadOnly = !coQuyenQuanLy;
-            chkHoatDong.Enabled = coQuyenQuanLy;
-
-            btnThem.Enabled = !dangChonBan && coQuyenQuanLy;
-            btnSua.Enabled = dangChonBan && coQuyenQuanLy;
-            btnNhapMoi.Enabled = coQuyenQuanLy;
-
-            btnGoiMon.Enabled = dangChonBan && hoatDong &&
-                (dangSuDung ? (coQuyenTaoSuaOrder || coQuyenXemOrder) : coQuyenTaoSuaOrder);
-            btnThanhToan.Enabled = dangChonBan && hoatDong && dangSuDung && coQuyenThanhToan;
-        }
-
-        private void ResetForm()
-        {
-            _maBanDangChon = null;
-            _dangSuDungBanChon = false;
-
-            txtMaBan.Clear();
-            txtTenBan.Clear();
-            chkHoatDong.Checked = true;
+            label2.Text = "THÔNG TIN BÀN";
+            txtMaBan.Text = "";
+            txtTenBan.Text = "";
             lblTrangThai.Text = "—";
             lblPhieuDangMo.Text = "—";
 
-            ApDungPhanQuyen(false, true, false);
+            dgvPhieuTam.DataSource = null;
+            lblTongTamTinh.Text = "Chưa có phiếu đang mở";
+            btnGoiMon.Text = "Gọi món / Xử lý";
+
+            PhanQuyenNut(false, false);
         }
 
-        private void HienThiChiTietBan(DataRow row)
+        // Bật / tắt nút theo quyền của người đang đăng nhập
+        private void PhanQuyenNut(bool dangChonBan, bool dangSuDung)
         {
-            _maBanDangChon = row["MaBan"].ToString();
-            _dangSuDungBanChon = Convert.ToBoolean(row["TrangThaiSuDung"]);
-            bool hoatDong = Convert.ToBoolean(row["TrangThaiHoatDong"]);
-            string maPhieu = row["MaPhieuDangMo"] == DBNull.Value
-                ? "Chưa có"
-                : row["MaPhieuDangMo"].ToString();
+            bool coQuyenQuanLy = AuthorizationService.HasPermission(Permission.ManageTables);
+            bool coQuyenGoiMon = AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders);
+            bool coQuyenXemPhieu = AuthorizationService.HasPermission(Permission.LookupOrders);
+            bool coQuyenThanhToan = AuthorizationService.HasPermission(Permission.PayInvoices);
 
-            txtMaBan.Text = _maBanDangChon;
-            txtTenBan.Text = row["TenBan"].ToString();
-            chkHoatDong.Checked = hoatDong;
-            lblTrangThai.Text = !hoatDong
-                ? "Ngừng hoạt động"
-                : (_dangSuDungBanChon ? "Đang phục vụ" : "Trống");
-            lblPhieuDangMo.Text = maPhieu;
+            // Quyền quản lý danh mục bàn (Admin)
+            if (coQuyenQuanLy == true)
+            {
+                txtTenBan.ReadOnly = false;
+                btnNhapMoi.Enabled = true;
 
-            ApDungPhanQuyen(true, hoatDong, _dangSuDungBanChon);
+                if (dangChonBan == true)
+                {
+                    txtMaBan.ReadOnly = true; // Đang chọn bàn cũ thì không cho sửa mã bàn
+                    btnThem.Enabled = false;
+                    btnSua.Enabled = true;
+
+                    // Bàn đang sử dụng thì khóa luôn nút Xóa cho dễ nhìn
+                    if (dangSuDung == true)
+                        btnXoa.Enabled = false;
+                    else
+                        btnXoa.Enabled = true;
+                }
+                else
+                {
+                    txtMaBan.ReadOnly = false; // Chưa chọn bàn thì cho nhập mã để thêm mới
+                    btnThem.Enabled = true;
+                    btnSua.Enabled = false;
+                    btnXoa.Enabled = false;
+                }
+            }
+            else
+            {
+                txtMaBan.ReadOnly = true;
+                txtTenBan.ReadOnly = true;
+                btnThem.Enabled = false;
+                btnSua.Enabled = false;
+                btnXoa.Enabled = false;
+                btnNhapMoi.Enabled = false;
+            }
+
+            // Nút Gọi món: bật khi đã chọn bàn
+            btnGoiMon.Enabled = false;
+            if (dangChonBan == true)
+            {
+                if (dangSuDung == true)
+                {
+                    if (coQuyenGoiMon == true || coQuyenXemPhieu == true)
+                        btnGoiMon.Enabled = true;
+                }
+                else
+                {
+                    if (coQuyenGoiMon == true)
+                        btnGoiMon.Enabled = true;
+                }
+            }
+
+            // Nút Thanh toán: chỉ bật khi bàn đang sử dụng và người dùng có quyền thanh toán
+            if (dangChonBan == true && dangSuDung == true && coQuyenThanhToan == true)
+                btnThanhToan.Enabled = true;
+            else
+                btnThanhToan.Enabled = false;
         }
 
-        private void XoaCacNutBanCu()
-        {
-            List<Control> oldControls = new List<Control>();
-            foreach (Control ctrl in flpSoDoBan.Controls)
-                oldControls.Add(ctrl);
-
-            flpSoDoBan.Controls.Clear();
-
-            foreach (Control ctrl in oldControls)
-                ctrl.Dispose();
-        }
-
+        // Lấy danh sách bàn từ SQL Server và vẽ các nút bàn lên FlowLayoutPanel
         private void LoadSoDoBan()
         {
-            if (!AuthorizationService.HasPermission(Permission.ViewTableStatus))
+            if (AuthorizationService.HasPermission(Permission.ViewTableStatus) == false)
             {
-                flpSoDoBan.SuspendLayout();
-                XoaCacNutBanCu();
-                flpSoDoBan.ResumeLayout();
-                lblChuThichTrong.Text = "Trống (0)";
-                lblChuThichDangPhucVu.Text = "Đang phục vụ (0)";
-                lblChuThichNgung.Text = "Ngừng HĐ (0)";
-                ResetForm();
+                flpSoDoBan.Controls.Clear();
+                ResetValues();
                 return;
             }
 
             try
             {
-                const string sql = @"
-                    SELECT b.MaBan, b.TenBan, b.TrangThaiSuDung, b.TrangThaiHoatDong,
-                           p.MaPhieu AS MaPhieuDangMo
-                    FROM dbo.Ban b
-                    LEFT JOIN dbo.PhieuGoiMon p
-                        ON p.MaBan = b.MaBan AND p.TrangThaiPhieu = 'DANG_MO'
-                    ORDER BY b.MaBan";
+                string sql = @"SELECT b.MaBan, b.TenBan, b.TrangThaiSuDung,
+                                      p.MaPhieu AS MaPhieuDangMo
+                               FROM dbo.Ban b
+                               LEFT JOIN dbo.PhieuGoiMon p
+                                   ON p.MaBan = b.MaBan AND p.TrangThaiPhieu = 'DANG_MO'
+                               ORDER BY b.MaBan";
 
-                DataTable dt = DatabaseHelper.GetData(sql);
+                tblBan = DatabaseHelper.GetData(sql);
+                flpSoDoBan.Controls.Clear();
 
-                int demTrong = 0;
-                int demDangPhucVu = 0;
-                int demNgung = 0;
                 string tuKhoa = txtTimKiem.Text.Trim().ToLower();
-                string boLoc = cboLoc.SelectedItem != null ? cboLoc.SelectedItem.ToString() : "Tất cả";
+                string boLoc = "Tất cả";
+                if (cboLoc.SelectedItem != null)
+                    boLoc = cboLoc.SelectedItem.ToString();
 
                 DataRow dongDangChon = null;
 
-                flpSoDoBan.SuspendLayout();
-                XoaCacNutBanCu();
-
-                foreach (DataRow row in dt.Rows)
+                for (int i = 0; i < tblBan.Rows.Count; i++)
                 {
+                    DataRow row = tblBan.Rows[i];
                     string maBan = row["MaBan"].ToString();
                     string tenBan = row["TenBan"].ToString();
                     bool dangSuDung = Convert.ToBoolean(row["TrangThaiSuDung"]);
-                    bool hoatDong = Convert.ToBoolean(row["TrangThaiHoatDong"]);
-                    string maPhieu = row["MaPhieuDangMo"] == DBNull.Value
-                        ? string.Empty
-                        : row["MaPhieuDangMo"].ToString();
+                    string maPhieu = "";
+                    if (row["MaPhieuDangMo"] != DBNull.Value)
+                        maPhieu = row["MaPhieuDangMo"].ToString();
 
-                    if (maBan == _maBanDangChon)
+                    if (maBan == maBanDangChon)
                         dongDangChon = row;
 
-                    if (!hoatDong)
-                        demNgung++;
-                    else if (dangSuDung)
-                        demDangPhucVu++;
-                    else
-                        demTrong++;
-
-                    if (!string.IsNullOrEmpty(tuKhoa) &&
-                        !maBan.ToLower().Contains(tuKhoa) &&
-                        !tenBan.ToLower().Contains(tuKhoa))
+                    // Lọc theo ô tìm kiếm
+                    if (tuKhoa != "")
                     {
-                        continue;
+                        if (!maBan.ToLower().Contains(tuKhoa) && !tenBan.ToLower().Contains(tuKhoa))
+                            continue;
                     }
 
-                    if (boLoc == "Bàn trống" && (!hoatDong || dangSuDung))
+                    // Lọc theo ComboBox
+                    if (boLoc == "Bàn trống" && dangSuDung == true)
                         continue;
-                    if (boLoc == "Đang phục vụ" && (!hoatDong || !dangSuDung))
-                        continue;
-                    if (boLoc == "Ngừng hoạt động" && hoatDong)
+                    if (boLoc == "Đang sử dụng" && dangSuDung == false)
                         continue;
 
-                    Button btn = TaoNutBan(row, maBan, tenBan, dangSuDung, hoatDong, maPhieu);
+                    // Tạo nút cho từng bàn
+                    Button btn = new Button();
+                    btn.Size = new Size(145, 95);
+                    btn.Margin = new Padding(8);
+                    btn.FlatStyle = FlatStyle.Flat;
+                    btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                    btn.Cursor = Cursors.Hand;
+                    btn.Tag = row;
+
+                    if (maBan == maBanDangChon)
+                    {
+                        btn.FlatAppearance.BorderSize = 2;
+                        btn.FlatAppearance.BorderColor = Color.FromArgb(62, 39, 35);
+                    }
+                    else
+                    {
+                        btn.FlatAppearance.BorderSize = 1;
+                        btn.FlatAppearance.BorderColor = Color.Silver;
+                    }
+
+                    if (dangSuDung == true)
+                    {
+                        btn.BackColor = Color.FromArgb(255, 224, 178);
+                        btn.ForeColor = Color.FromArgb(230, 81, 0);
+                        if (maPhieu == "")
+                            btn.Text = tenBan + "\n(" + maBan + ")\nĐang sử dụng";
+                        else
+                            btn.Text = tenBan + " (" + maBan + ")\nĐang sử dụng\n" + maPhieu;
+                    }
+                    else
+                    {
+                        btn.BackColor = Color.FromArgb(200, 230, 201);
+                        btn.ForeColor = Color.FromArgb(27, 94, 32);
+                        btn.Text = tenBan + "\n(" + maBan + ")\nTrống";
+                    }
+
+                    btn.Click += BtnBan_Click;
                     flpSoDoBan.Controls.Add(btn);
                 }
 
-                flpSoDoBan.ResumeLayout();
-
-                lblChuThichTrong.Text = string.Format("Trống ({0})", demTrong);
-                lblChuThichDangPhucVu.Text = string.Format("Đang phục vụ ({0})", demDangPhucVu);
-                lblChuThichNgung.Text = string.Format("Ngừng HĐ ({0})", demNgung);
-
                 if (dongDangChon != null)
-                    HienThiChiTietBan(dongDangChon);
-                else if (_maBanDangChon != null)
-                    ResetForm();
+                    HienThiThongTinBan(dongDangChon);
+                else if (maBanDangChon != "")
+                    ResetValues();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh sách bàn: " + ex.Message, "Lỗi",
+                MessageBox.Show("Lỗi tải danh sách bàn: " + ex.Message, "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private Button TaoNutBan(DataRow row, string maBan, string tenBan, bool dangSuDung, bool hoatDong, string maPhieu)
+        // Hiển thị thông tin bàn lên bảng bên phải
+        private void HienThiThongTinBan(DataRow row)
         {
-            bool dangDuocChon = maBan == _maBanDangChon;
+            maBanDangChon = row["MaBan"].ToString();
+            string tenBan = row["TenBan"].ToString();
+            dangSuDungBanChon = Convert.ToBoolean(row["TrangThaiSuDung"]);
 
-            Button btn = new Button();
-            btn.Size = new Size(145, 95);
-            btn.Margin = new Padding(8);
-            btn.FlatStyle = FlatStyle.Flat;
-            btn.FlatAppearance.BorderSize = dangDuocChon ? 2 : 1;
-            btn.FlatAppearance.BorderColor = dangDuocChon
-                ? Color.FromArgb(62, 39, 35)
-                : Color.Silver;
-            btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btn.Cursor = Cursors.Hand;
-            btn.Tag = row;
+            label2.Text = "BÀN: " + tenBan.ToUpper() + " (" + maBanDangChon + ")";
+            txtMaBan.Text = maBanDangChon;
+            txtTenBan.Text = tenBan;
 
-            if (!hoatDong)
+            if (dangSuDungBanChon == true)
+                lblTrangThai.Text = "Đang sử dụng";
+            else
+                lblTrangThai.Text = "Trống";
+
+            string maPhieu = "";
+            if (row["MaPhieuDangMo"] == DBNull.Value)
             {
-                btn.BackColor = Color.FromArgb(224, 224, 224);
-                btn.ForeColor = Color.FromArgb(97, 97, 97);
-                btn.Text = string.Format("{0}\n({1})\nNgừng HĐ", tenBan, maBan);
-            }
-            else if (dangSuDung)
-            {
-                btn.BackColor = Color.FromArgb(255, 224, 178);
-                btn.ForeColor = Color.FromArgb(230, 81, 0);
-                btn.Text = string.IsNullOrEmpty(maPhieu)
-                    ? string.Format("{0}\n({1})\nĐang phục vụ", tenBan, maBan)
-                    : string.Format("{0} ({1})\nĐang phục vụ\n{2}", tenBan, maBan, maPhieu);
+                lblPhieuDangMo.Text = "Chưa có";
             }
             else
             {
-                btn.BackColor = Color.FromArgb(200, 230, 201);
-                btn.ForeColor = Color.FromArgb(27, 94, 32);
-                btn.Text = string.Format("{0}\n({1})\nTrống", tenBan, maBan);
+                maPhieu = row["MaPhieuDangMo"].ToString();
+                lblPhieuDangMo.Text = maPhieu;
             }
 
-            btn.Click += BtnBan_Click;
-            return btn;
+            if (dangSuDungBanChon == true)
+                btnGoiMon.Text = "Gọi món / Xử lý";
+            else
+                btnGoiMon.Text = "Mở phiếu gọi món";
+
+            LoadTomTatPhieu(maPhieu);
+            PhanQuyenNut(true, dangSuDungBanChon);
         }
 
+        // Đổ nhanh danh sách món của phiếu đang mở lên tab "Phiếu đang mở"
+        private void LoadTomTatPhieu(string maPhieu)
+        {
+            if (maPhieu == "")
+            {
+                dgvPhieuTam.DataSource = null;
+                lblTongTamTinh.Text = "Bàn chưa có phiếu đang mở";
+                return;
+            }
+
+            try
+            {
+                string sql = @"SELECT m.TenMon, ct.SoLuong, ct.DonGia,
+                                      CASE ct.TrangThaiCheBien
+                                          WHEN 'DA_CHE_BIEN' THEN N'Đã chế biến'
+                                          WHEN 'CHO_CHE_BIEN' THEN N'Chờ chế biến'
+                                          WHEN 'HUY_TRUOC_CHE_BIEN' THEN N'Hủy trước CB'
+                                          ELSE N'Hủy sau CB'
+                                      END AS TrangThaiText,
+                                      ct.TrangThaiCheBien
+                               FROM dbo.ChiTietMon ct
+                               INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
+                               WHERE ct.MaPhieu = @MaPhieu
+                               ORDER BY ct.LanGoi, m.TenMon";
+
+                DataTable dt = DatabaseHelper.GetData(sql, new SqlParameter("@MaPhieu", maPhieu));
+
+                decimal tongDaCheBien = 0;
+                decimal tongChoCheBien = 0;
+
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    string tt = dt.Rows[i]["TrangThaiCheBien"].ToString();
+                    int sl = Convert.ToInt32(dt.Rows[i]["SoLuong"]);
+                    decimal donGia = Convert.ToDecimal(dt.Rows[i]["DonGia"]);
+
+                    if (tt == "DA_CHE_BIEN")
+                        tongDaCheBien += sl * donGia;
+                    else if (tt == "CHO_CHE_BIEN")
+                        tongChoCheBien += sl * donGia;
+                }
+
+                dgvPhieuTam.DataSource = dt;
+
+                if (dgvPhieuTam.Columns.Contains("DonGia"))
+                    dgvPhieuTam.Columns["DonGia"].Visible = false;
+                if (dgvPhieuTam.Columns.Contains("TrangThaiCheBien"))
+                    dgvPhieuTam.Columns["TrangThaiCheBien"].Visible = false;
+
+                if (dgvPhieuTam.Columns.Contains("TenMon"))
+                    dgvPhieuTam.Columns["TenMon"].HeaderText = "Tên món";
+                if (dgvPhieuTam.Columns.Contains("SoLuong"))
+                {
+                    dgvPhieuTam.Columns["SoLuong"].HeaderText = "SL";
+                    dgvPhieuTam.Columns["SoLuong"].FillWeight = 32;
+                }
+                if (dgvPhieuTam.Columns.Contains("TrangThaiText"))
+                {
+                    dgvPhieuTam.Columns["TrangThaiText"].HeaderText = "Trạng thái";
+                    dgvPhieuTam.Columns["TrangThaiText"].FillWeight = 78;
+                }
+
+                if (tongChoCheBien > 0)
+                    lblTongTamTinh.Text = "Đã CB: " + tongDaCheBien.ToString("#,##0") + " đ | Chờ: " + tongChoCheBien.ToString("#,##0") + " đ";
+                else
+                    lblTongTamTinh.Text = "Tổng tạm tính: " + tongDaCheBien.ToString("#,##0") + " đ";
+            }
+            catch (Exception ex)
+            {
+                dgvPhieuTam.DataSource = null;
+                lblTongTamTinh.Text = "Không tải được chi tiết phiếu";
+                MessageBox.Show("Lỗi tải tóm tắt phiếu gọi món: " + ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Khi người dùng bấm chọn 1 bàn trên sơ đồ
         private void BtnBan_Click(object sender, EventArgs e)
         {
-            Button btn = sender as Button;
-            DataRow row = btn != null ? btn.Tag as DataRow : null;
+            Button btn = (Button)sender;
+            DataRow row = (DataRow)btn.Tag;
             if (row == null)
                 return;
 
-            HienThiChiTietBan(row);
-            CapNhatVienNutDangChon();
-        }
-
-        private void CapNhatVienNutDangChon()
-        {
-            foreach (Control ctrl in flpSoDoBan.Controls)
-            {
-                Button btn = ctrl as Button;
-                DataRow row = btn != null ? btn.Tag as DataRow : null;
-                if (btn == null || row == null)
-                    continue;
-
-                bool dangDuocChon = row["MaBan"].ToString() == _maBanDangChon;
-                btn.FlatAppearance.BorderSize = dangDuocChon ? 2 : 1;
-                btn.FlatAppearance.BorderColor = dangDuocChon
-                    ? Color.FromArgb(62, 39, 35)
-                    : Color.Silver;
-            }
+            HienThiThongTinBan(row);
+            LoadSoDoBan();
         }
 
         private void cboLoc_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (_dangTaiDuLieu)
+            if (dangTaiDuLieu == true)
                 return;
             LoadSoDoBan();
         }
@@ -301,152 +371,134 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnNhapMoi_Click(object sender, EventArgs e)
         {
-            ResetForm();
-            CapNhatVienNutDangChon();
+            ResetValues();
+            LoadSoDoBan();
             txtMaBan.Focus();
         }
 
+        // Thêm bàn mới vào CSDL
         private void btnThem_Click(object sender, EventArgs e)
         {
-            if (!AuthorizationService.HasPermission(Permission.ManageTables))
+            if (AuthorizationService.HasPermission(Permission.ManageTables) == false)
             {
                 MessageBox.Show("Bạn không có quyền quản lý bàn!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            string maBan = txtMaBan.Text.Trim().ToUpper();
-            string tenBan = txtTenBan.Text.Trim();
-            bool hoatDong = chkHoatDong.Checked;
-
-            if (string.IsNullOrEmpty(maBan) || string.IsNullOrEmpty(tenBan))
+            if (txtMaBan.Text.Trim() == "")
             {
-                MessageBox.Show("Vui lòng nhập đầy đủ Mã bàn và Tên bàn!", "Cảnh báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (maBan.Length > 20 || maBan.Contains(" "))
-            {
-                MessageBox.Show("Mã bàn tối đa 20 ký tự và không chứa khoảng trắng!", "Cảnh báo",
+                MessageBox.Show("Bạn phải nhập mã bàn!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtMaBan.Focus();
                 return;
             }
 
-            if (tenBan.Length > 100)
+            if (txtTenBan.Text.Trim() == "")
             {
-                MessageBox.Show("Tên bàn tối đa 100 ký tự!", "Cảnh báo",
+                MessageBox.Show("Bạn phải nhập tên bàn!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtTenBan.Focus();
                 return;
             }
 
+            string maBan = txtMaBan.Text.Trim().ToUpper();
+            string tenBan = txtTenBan.Text.Trim();
+
+            if (maBan.Length > 20 || maBan.Contains(" "))
+            {
+                MessageBox.Show("Mã bàn tối đa 20 ký tự và không chứa dấu cách!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMaBan.Focus();
+                return;
+            }
+
             try
             {
+                // Kiểm tra trùng khóa chính MaBan
+                string sqlKiemTra = "SELECT COUNT(*) FROM dbo.Ban WHERE MaBan = @MaBan";
                 int tonTai = Convert.ToInt32(DatabaseHelper.ExecuteScalar(
-                    "SELECT COUNT(*) FROM dbo.Ban WHERE MaBan = @MaBan",
+                    sqlKiemTra,
                     new SqlParameter("@MaBan", maBan)));
 
                 if (tonTai > 0)
                 {
-                    MessageBox.Show("Mã bàn đã tồn tại!", "Cảnh báo",
+                    MessageBox.Show("Mã bàn này đã có, bạn phải nhập mã khác!", "Thông báo",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtMaBan.Text = "";
                     txtMaBan.Focus();
                     return;
                 }
 
-                const string sql = @"
-                    INSERT INTO dbo.Ban (MaBan, TenBan, TrangThaiSuDung, TrangThaiHoatDong)
-                    VALUES (@MaBan, @TenBan, 0, @TrangThaiHoatDong)";
+                string sqlThem = @"INSERT INTO dbo.Ban (MaBan, TenBan, TrangThaiSuDung)
+                                   VALUES (@MaBan, @TenBan, 0)";
 
-                DatabaseHelper.ExecuteNonQuery(sql,
+                DatabaseHelper.ExecuteNonQuery(sqlThem,
                     new SqlParameter("@MaBan", maBan),
-                    new SqlParameter("@TenBan", tenBan),
-                    new SqlParameter("@TrangThaiHoatDong", hoatDong));
+                    new SqlParameter("@TenBan", tenBan));
 
                 MessageBox.Show("Thêm bàn thành công!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                _maBanDangChon = maBan;
+                maBanDangChon = maBan;
                 LoadSoDoBan();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thêm bàn: " + ex.Message, "Lỗi",
+                MessageBox.Show("Lỗi thêm bàn: " + ex.Message, "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
+        // Lưu sửa thông tin bàn
         private void btnSua_Click(object sender, EventArgs e)
         {
-            if (!AuthorizationService.HasPermission(Permission.ManageTables))
+            if (AuthorizationService.HasPermission(Permission.ManageTables) == false)
             {
                 MessageBox.Show("Bạn không có quyền quản lý bàn!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (string.IsNullOrEmpty(_maBanDangChon))
+            if (maBanDangChon == "")
             {
-                MessageBox.Show("Vui lòng chọn bàn cần sửa!", "Cảnh báo",
+                MessageBox.Show("Bạn chưa chọn bàn nào!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (txtTenBan.Text.Trim() == "")
+            {
+                MessageBox.Show("Bạn phải nhập tên bàn!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTenBan.Focus();
                 return;
             }
 
             string tenBan = txtTenBan.Text.Trim();
-            bool hoatDong = chkHoatDong.Checked;
-
-            if (string.IsNullOrEmpty(tenBan))
-            {
-                MessageBox.Show("Tên bàn không được để trống!", "Cảnh báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtTenBan.Focus();
-                return;
-            }
-
-            if (tenBan.Length > 100)
-            {
-                MessageBox.Show("Tên bàn tối đa 100 ký tự!", "Cảnh báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtTenBan.Focus();
-                return;
-            }
 
             try
             {
-                object trangThaiObj = DatabaseHelper.ExecuteScalar(
-                    "SELECT TrangThaiSuDung FROM dbo.Ban WHERE MaBan = @MaBan",
-                    new SqlParameter("@MaBan", _maBanDangChon));
+                int tonTai = Convert.ToInt32(DatabaseHelper.ExecuteScalar(
+                    "SELECT COUNT(*) FROM dbo.Ban WHERE MaBan = @MaBan",
+                    new SqlParameter("@MaBan", maBanDangChon)));
 
-                if (trangThaiObj == null || trangThaiObj == DBNull.Value)
+                if (tonTai == 0)
                 {
-                    MessageBox.Show("Không tìm thấy bàn cần cập nhật!", "Cảnh báo",
+                    MessageBox.Show("Không tìm thấy bàn này trong CSDL!", "Thông báo",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    ResetForm();
+                    ResetValues();
                     LoadSoDoBan();
                     return;
                 }
 
-                bool dangSuDungThucTe = Convert.ToBoolean(trangThaiObj);
-                if (dangSuDungThucTe && !hoatDong)
-                {
-                    MessageBox.Show("Bàn đang phục vụ khách, không thể chuyển sang ngừng hoạt động!",
-                        "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    chkHoatDong.Checked = true;
-                    LoadSoDoBan();
-                    return;
-                }
+                string sqlSua = @"UPDATE dbo.Ban
+                                  SET TenBan = @TenBan
+                                  WHERE MaBan = @MaBan";
 
-                const string sql = @"
-                    UPDATE dbo.Ban
-                    SET TenBan = @TenBan, TrangThaiHoatDong = @TrangThaiHoatDong
-                    WHERE MaBan = @MaBan";
-
-                DatabaseHelper.ExecuteNonQuery(sql,
+                DatabaseHelper.ExecuteNonQuery(sqlSua,
                     new SqlParameter("@TenBan", tenBan),
-                    new SqlParameter("@TrangThaiHoatDong", hoatDong),
-                    new SqlParameter("@MaBan", _maBanDangChon));
+                    new SqlParameter("@MaBan", maBanDangChon));
 
                 MessageBox.Show("Cập nhật bàn thành công!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -455,73 +507,118 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi cập nhật bàn: " + ex.Message, "Lỗi",
+                MessageBox.Show("Lỗi cập nhật bàn: " + ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Xóa bàn (chỉ cho xóa bàn trống và chưa từng có phiếu gọi món)
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (AuthorizationService.HasPermission(Permission.ManageTables) == false)
+            {
+                MessageBox.Show("Bạn không có quyền quản lý bàn!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (maBanDangChon == "")
+            {
+                MessageBox.Show("Bạn chưa chọn bàn nào!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
+            {
+                object ketQua = DatabaseHelper.ExecuteScalar(
+                    "SELECT TrangThaiSuDung FROM dbo.Ban WHERE MaBan = @MaBan",
+                    new SqlParameter("@MaBan", maBanDangChon));
+
+                if (ketQua == null || ketQua == DBNull.Value)
+                {
+                    MessageBox.Show("Không tìm thấy bàn này trong CSDL!", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    ResetValues();
+                    LoadSoDoBan();
+                    return;
+                }
+
+                bool dangSuDungThucTe = Convert.ToBoolean(ketQua);
+                if (dangSuDungThucTe == true)
+                {
+                    MessageBox.Show("Bàn đang có khách sử dụng, không thể xóa!", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    LoadSoDoBan();
+                    return;
+                }
+
+                int soPhieu = Convert.ToInt32(DatabaseHelper.ExecuteScalar(
+                    "SELECT COUNT(*) FROM dbo.PhieuGoiMon WHERE MaBan = @MaBan",
+                    new SqlParameter("@MaBan", maBanDangChon)));
+
+                if (soPhieu > 0)
+                {
+                    MessageBox.Show("Bàn này đã phát sinh dữ liệu phiếu gọi món, không thể xóa!", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult hoi = MessageBox.Show(
+                    "Bạn có chắc chắn muốn xóa bàn '" + txtTenBan.Text.Trim() + "' (" + maBanDangChon + ") không?",
+                    "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (hoi == DialogResult.Yes)
+                {
+                    DatabaseHelper.ExecuteNonQuery(
+                        "DELETE FROM dbo.Ban WHERE MaBan = @MaBan",
+                        new SqlParameter("@MaBan", maBanDangChon));
+
+                    MessageBox.Show("Xóa bàn thành công!", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    ResetValues();
+                    LoadSoDoBan();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi xóa bàn: " + ex.Message, "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnGoiMon_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(_maBanDangChon))
+            if (maBanDangChon == "")
             {
-                MessageBox.Show("Vui lòng chọn một bàn!", "Thông báo",
+                MessageBox.Show("Bạn chưa chọn bàn nào!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (!chkHoatDong.Checked)
-            {
-                MessageBox.Show("Bàn đang ngừng hoạt động, không thể gọi món!", "Cảnh báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            bool coQuyen = _dangSuDungBanChon
-                ? AuthorizationService.HasAnyPermission(Permission.CreateOrUpdateOrders, Permission.LookupOrders)
-                : AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders);
-
-            if (!coQuyen)
-            {
-                MessageBox.Show("Bạn không có quyền mở hoặc cập nhật phiếu gọi món!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (OnChonBanGoiMon != null)
-                OnChonBanGoiMon.Invoke(_maBanDangChon);
-            else
-                MessageBox.Show("Mở phiếu gọi món cho bàn: " + _maBanDangChon, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Mở phiếu gọi món cho bàn: " + maBanDangChon, "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(_maBanDangChon))
+            if (maBanDangChon == "")
             {
-                MessageBox.Show("Vui lòng chọn một bàn!", "Thông báo",
+                MessageBox.Show("Bạn chưa chọn bàn nào!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (!AuthorizationService.HasPermission(Permission.PayInvoices))
-            {
-                MessageBox.Show("Bạn không có quyền thanh toán hóa đơn!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!_dangSuDungBanChon)
+            if (dangSuDungBanChon == false)
             {
                 MessageBox.Show("Bàn đang trống, chưa có phiếu để thanh toán!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (OnChonBanThanhToan != null)
-                OnChonBanThanhToan.Invoke(_maBanDangChon);
-            else
-                MessageBox.Show("Chuyển sang thanh toán cho bàn: " + _maBanDangChon, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Chuyển sang thanh toán cho bàn: " + maBanDangChon, "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
