@@ -168,6 +168,7 @@ namespace QuanLyQuanCaPhe.Forms
         private void chkHienMatKhau_CheckedChanged(object sender, EventArgs e)
         {
             txtMatKhau.UseSystemPasswordChar = !chkHienMatKhau.Checked;
+            txtMatKhau.Focus();
         }
     }
 }

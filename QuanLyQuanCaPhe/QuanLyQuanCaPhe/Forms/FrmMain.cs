@@ -20,33 +20,9 @@ namespace QuanLyQuanCaPhe.Forms
         // Lưu nút menu đang được chọn
         private Button menuDangChon = null;
 
-        // Trạng thái Sidebar
-        private bool sidebarThuGon = false;
-
-        // Chiều rộng Sidebar
-        private int sidebarMoRong = 150;
-        private int sidebarThuNho = 55;
-
-        // Lưu tên các nút menu ban đầu
-        private Dictionary<Button, string> tenMenu = new Dictionary<Button, string>();
         public FrmMain()
         {
             InitializeComponent();
-
-            // Lưu tên các nút menu
-            LuuTenMenu();
-
-            // Đăng ký sự kiện
-            btnThuGon.Click += btnThuGon_Click;
-
-            btnBanHang.Click += btnBanHang_Click;
-            btnThucDon.Click += btnThucDon_Click;
-            btnNhanSu.Click += btnNhanSu_Click;
-            btnCaLamViec.Click += btnCaLamViec_Click;
-            btnQuanLyKho.Click += btnQuanLyKho_Click;
-            btnThongKe.Click += btnThongKe_Click;
-
-            btnDangXuat.Click += btnDangXuat_Click;
 
             // Khi Form được mở
             this.Load += FrmMain_Load;
@@ -54,6 +30,10 @@ namespace QuanLyQuanCaPhe.Forms
 
         private void FrmMain_Load(object sender, EventArgs e)
         {
+            picLogo.Image = Properties.Resources.Minimalist_Coffee_Cup_Icon;
+            picLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            picLogo.BackColor = Color.Transparent;
+            picLogo.Visible = true;
             // Hiển thị tên nhân viên đăng nhập
             lblTenNhanVien.Text = UserSession.TenNhanVien;
 
@@ -63,45 +43,7 @@ namespace QuanLyQuanCaPhe.Forms
             // Hiển thị màn hình đầu tiên mà người dùng được phép truy cập
             HienThiTrangDau();
         }
-        private void LuuTenMenu()
-        {
-            tenMenu[btnBanHang] = btnBanHang.Text;
-            tenMenu[btnThucDon] = btnThucDon.Text;
-            tenMenu[btnNhanSu] = btnNhanSu.Text;
-            tenMenu[btnCaLamViec] = btnCaLamViec.Text;
-            tenMenu[btnQuanLyKho] = btnQuanLyKho.Text;
-            tenMenu[btnThongKe] = btnThongKe.Text;
-            tenMenu[btnDangXuat] = btnDangXuat.Text;
-        }
 
-        private void btnThuGon_Click(object sender, EventArgs e)
-        {
-            sidebarThuGon = !sidebarThuGon;
-
-            if (sidebarThuGon)
-            {
-                pnlSidebar.Width = sidebarThuNho;
-
-                btnBanHang.Text = "☕";
-                btnThucDon.Text = "☕";
-                btnNhanSu.Text = "♙";
-                btnCaLamViec.Text = "◷";
-                btnQuanLyKho.Text = "▣";
-                btnThongKe.Text = "▥";
-                btnDangXuat.Text = "↪";
-            }
-            else
-            {
-                pnlSidebar.Width = sidebarMoRong;
-                btnBanHang.Text = tenMenu[btnBanHang];
-                btnThucDon.Text = tenMenu[btnThucDon];
-                btnNhanSu.Text = tenMenu[btnNhanSu];
-                btnCaLamViec.Text = tenMenu[btnCaLamViec];
-                btnQuanLyKho.Text = tenMenu[btnQuanLyKho];
-                btnThongKe.Text = tenMenu[btnThongKe];
-                btnDangXuat.Text = tenMenu[btnDangXuat];
-            }
-        }
         private void ChonMenu(Button btn)
         {
             // Màu mặc định của menu

@@ -41,16 +41,18 @@
             this.btnNhanSu = new System.Windows.Forms.Button();
             this.btnThucDon = new System.Windows.Forms.Button();
             this.btnBanHang = new System.Windows.Forms.Button();
-            this.btnThuGon = new System.Windows.Forms.Button();
             this.pnlNoidung = new System.Windows.Forms.Panel();
+            this.picLogo = new System.Windows.Forms.PictureBox();
             this.pnlHeader.SuspendLayout();
             this.tlpMain.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(58)))), ((int)(((byte)(36)))));
+            this.pnlHeader.Controls.Add(this.picLogo);
             this.pnlHeader.Controls.Add(this.lblTenNhanVien);
             this.pnlHeader.Controls.Add(this.label2);
             this.pnlHeader.Controls.Add(this.label1);
@@ -62,12 +64,13 @@
             // 
             // lblTenNhanVien
             // 
+            this.lblTenNhanVien.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTenNhanVien.AutoSize = true;
-            this.lblTenNhanVien.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenNhanVien.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenNhanVien.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(200)))));
-            this.lblTenNhanVien.Location = new System.Drawing.Point(911, 41);
+            this.lblTenNhanVien.Location = new System.Drawing.Point(935, 50);
             this.lblTenNhanVien.Name = "lblTenNhanVien";
-            this.lblTenNhanVien.Size = new System.Drawing.Size(26, 16);
+            this.lblTenNhanVien.Size = new System.Drawing.Size(28, 16);
             this.lblTenNhanVien.TabIndex = 2;
             this.lblTenNhanVien.Text = "NV";
             // 
@@ -119,7 +122,6 @@
             this.pnlSidebar.Controls.Add(this.btnNhanSu);
             this.pnlSidebar.Controls.Add(this.btnThucDon);
             this.pnlSidebar.Controls.Add(this.btnBanHang);
-            this.pnlSidebar.Controls.Add(this.btnThuGon);
             this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlSidebar.Location = new System.Drawing.Point(3, 3);
             this.pnlSidebar.Name = "pnlSidebar";
@@ -146,7 +148,7 @@
             this.btnThongKe.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnThongKe.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThongKe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(229)))), ((int)(((byte)(223)))));
-            this.btnThongKe.Location = new System.Drawing.Point(0, 302);
+            this.btnThongKe.Location = new System.Drawing.Point(0, 267);
             this.btnThongKe.Name = "btnThongKe";
             this.btnThongKe.Size = new System.Drawing.Size(140, 55);
             this.btnThongKe.TabIndex = 6;
@@ -160,7 +162,7 @@
             this.btnQuanLyKho.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnQuanLyKho.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanLyKho.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(229)))), ((int)(((byte)(223)))));
-            this.btnQuanLyKho.Location = new System.Drawing.Point(0, 246);
+            this.btnQuanLyKho.Location = new System.Drawing.Point(0, 211);
             this.btnQuanLyKho.Name = "btnQuanLyKho";
             this.btnQuanLyKho.Size = new System.Drawing.Size(140, 56);
             this.btnQuanLyKho.TabIndex = 5;
@@ -174,7 +176,7 @@
             this.btnCaLamViec.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnCaLamViec.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCaLamViec.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(229)))), ((int)(((byte)(223)))));
-            this.btnCaLamViec.Location = new System.Drawing.Point(0, 194);
+            this.btnCaLamViec.Location = new System.Drawing.Point(0, 159);
             this.btnCaLamViec.Name = "btnCaLamViec";
             this.btnCaLamViec.Size = new System.Drawing.Size(140, 52);
             this.btnCaLamViec.TabIndex = 4;
@@ -188,7 +190,7 @@
             this.btnNhanSu.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnNhanSu.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnNhanSu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(229)))), ((int)(((byte)(223)))));
-            this.btnNhanSu.Location = new System.Drawing.Point(0, 142);
+            this.btnNhanSu.Location = new System.Drawing.Point(0, 107);
             this.btnNhanSu.Name = "btnNhanSu";
             this.btnNhanSu.Size = new System.Drawing.Size(140, 52);
             this.btnNhanSu.TabIndex = 3;
@@ -202,7 +204,7 @@
             this.btnThucDon.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnThucDon.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThucDon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(229)))), ((int)(((byte)(223)))));
-            this.btnThucDon.Location = new System.Drawing.Point(0, 90);
+            this.btnThucDon.Location = new System.Drawing.Point(0, 55);
             this.btnThucDon.Name = "btnThucDon";
             this.btnThucDon.Size = new System.Drawing.Size(140, 52);
             this.btnThucDon.TabIndex = 2;
@@ -216,27 +218,13 @@
             this.btnBanHang.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnBanHang.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBanHang.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(229)))), ((int)(((byte)(223)))));
-            this.btnBanHang.Location = new System.Drawing.Point(0, 35);
+            this.btnBanHang.Location = new System.Drawing.Point(0, 0);
             this.btnBanHang.Name = "btnBanHang";
             this.btnBanHang.Size = new System.Drawing.Size(140, 55);
             this.btnBanHang.TabIndex = 1;
             this.btnBanHang.Text = "Bán hàng";
             this.btnBanHang.UseVisualStyleBackColor = false;
             this.btnBanHang.Click += new System.EventHandler(this.btnBanHang_Click);
-            // 
-            // btnThuGon
-            // 
-            this.btnThuGon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(58)))), ((int)(((byte)(36)))));
-            this.btnThuGon.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnThuGon.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThuGon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(229)))), ((int)(((byte)(223)))));
-            this.btnThuGon.Location = new System.Drawing.Point(0, 0);
-            this.btnThuGon.Name = "btnThuGon";
-            this.btnThuGon.Size = new System.Drawing.Size(140, 35);
-            this.btnThuGon.TabIndex = 0;
-            this.btnThuGon.Text = "\t☰";
-            this.btnThuGon.UseVisualStyleBackColor = false;
-            this.btnThuGon.Click += new System.EventHandler(this.btnThuGon_Click);
             // 
             // pnlNoidung
             // 
@@ -245,6 +233,16 @@
             this.pnlNoidung.Name = "pnlNoidung";
             this.pnlNoidung.Size = new System.Drawing.Size(900, 507);
             this.pnlNoidung.TabIndex = 1;
+            // 
+            // picLogo
+            // 
+            this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.Location = new System.Drawing.Point(15, 5);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(65, 65);
+            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLogo.TabIndex = 3;
+            this.picLogo.TabStop = false;
             // 
             // FrmMain
             // 
@@ -263,6 +261,7 @@
             this.pnlHeader.PerformLayout();
             this.tlpMain.ResumeLayout(false);
             this.pnlSidebar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -276,7 +275,6 @@
         private System.Windows.Forms.TableLayoutPanel tlpMain;
         private System.Windows.Forms.Panel pnlSidebar;
         private System.Windows.Forms.Panel pnlNoidung;
-        private System.Windows.Forms.Button btnThuGon;
         private System.Windows.Forms.Button btnBanHang;
         private System.Windows.Forms.Button btnThucDon;
         private System.Windows.Forms.Button btnCaLamViec;
@@ -284,5 +282,6 @@
         private System.Windows.Forms.Button btnDangXuat;
         private System.Windows.Forms.Button btnThongKe;
         private System.Windows.Forms.Button btnQuanLyKho;
+        private System.Windows.Forms.PictureBox picLogo;
     }
 }

@@ -36,6 +36,11 @@
     <Reference Include="BCrypt-Net-Next, Version=4.2.0.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
       <HintPath>..\packages\BCrypt.Net-Next.4.2.0\lib\net472\BCrypt-Net-Next.dll</HintPath>
     </Reference>
+    <Reference Include="FontAwesome.Sharp, Version=6.6.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f, processorArchitecture=MSIL">
+      <HintPath>..\packages\FontAwesome.Sharp.6.6.0\lib\net472\FontAwesome.Sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
@@ -52,6 +57,7 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
+    <Reference Include="System.Xaml" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -61,6 +67,7 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Data\DatabaseHelper.cs" />
@@ -91,6 +98,11 @@
     <Compile Include="Functions\UserSession.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\NhanVien&amp;TaiKhoan.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -121,6 +133,12 @@
     <Compile Include="UserControls\UcQuanLyMon.Designer.cs">
       <DependentUpon>UcQuanLyMon.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\UcThanhToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\UcThanhToan.Designer.cs">
+      <DependentUpon>UcThanhToan.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\UcThongKeBaoCao.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -138,14 +156,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
     <EmbeddedResource Include="UserControls\NhanVien&amp;TaiKhoan.resx">
       <DependentUpon>NhanVien&amp;TaiKhoan.cs</DependentUpon>
     </EmbeddedResource>
@@ -158,15 +171,17 @@
     <EmbeddedResource Include="UserControls\UcQuanLyMon.resx">
       <DependentUpon>UcQuanLyMon.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\UcThanhToan.resx">
+      <DependentUpon>UcThanhToan.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\UcThongKeBaoCao.resx">
       <DependentUpon>UcThongKeBaoCao.cs</DependentUpon>
     </EmbeddedResource>
-    
     <EmbeddedResource Include="UserControls\UcQuanLyKho.resx">
       <DependentUpon>UcQuanLyKho.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />
-	<None Include="App.config.example" />
+    <None Include="App.config.example" />
     <None Include="Data\README.md" />
     <None Include="Forms\README.md" />
     <None Include="Functions\README.md" />
@@ -181,6 +196,8 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="Resources\Minimalist Coffee Cup Icon.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
