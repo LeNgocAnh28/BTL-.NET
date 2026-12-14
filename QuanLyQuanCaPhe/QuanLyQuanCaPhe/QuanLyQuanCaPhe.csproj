@@ -70,8 +70,11 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\BienDongKhoDAL.cs" />
     <Compile Include="Data\DatabaseHelper.cs" />
+    <Compile Include="Data\KiemKeDAL.cs" />
     <Compile Include="Data\NguyenLieuDAL.cs" />
+    <Compile Include="Data\PhieuNhapDAL.cs" />
     <Compile Include="Forms\FrmDangNhap.cs">
       <SubType>Form</SubType>
     </Compile>
