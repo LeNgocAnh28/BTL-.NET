@@ -125,6 +125,36 @@ namespace QuanLyQuanCaPhe.Forms
             // Hiển thị nội dung
             ucHienTai.Visible = true;
             ucHienTai.BringToFront();
+
+            if (tenUC == "BanHang" && ucHienTai is UcBan)
+                ((UcBan)ucHienTai).TaiLaiDuLieu();
+        }
+
+        // Mở màn hình Phiếu gọi món cho 1 bàn cụ thể (được gọi từ UcBan)
+        public void MoPhieuGoiMon(string maBan, string tenBan, string maPhieu)
+        {
+            if (!danhSachUC.ContainsKey("PhieuGoiMon"))
+                danhSachUC.Add("PhieuGoiMon", new UcPhieuGoiMon());
+
+            UcPhieuGoiMon ucPhieu = (UcPhieuGoiMon)danhSachUC["PhieuGoiMon"];
+            ucPhieu.TaiPhieuTheoBan(maBan, tenBan, maPhieu);
+
+            foreach (Control control in pnlNoidung.Controls)
+                control.Visible = false;
+
+            if (!pnlNoidung.Controls.Contains(ucPhieu))
+                pnlNoidung.Controls.Add(ucPhieu);
+
+            ucPhieu.Dock = DockStyle.Fill;
+            ucPhieu.Visible = true;
+            ucPhieu.BringToFront();
+        }
+
+        // Quay lại sơ đồ bàn từ màn hình Phiếu gọi món
+        public void QuayLaiBan()
+        {
+            ChonMenu(btnBanHang);
+            HienThiNoiDung("BanHang");
         }
         private void btnBanHang_Click(object sender, EventArgs e)
         {
