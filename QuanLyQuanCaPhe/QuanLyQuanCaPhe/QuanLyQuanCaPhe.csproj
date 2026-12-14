@@ -168,6 +168,9 @@
     <EmbeddedResource Include="UserControls\UcBan.resx">
       <DependentUpon>UcBan.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\UcPhieuGoiMon.resx">
+      <DependentUpon>UcPhieuGoiMon.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\UcQuanLyMon.resx">
       <DependentUpon>UcQuanLyMon.cs</DependentUpon>
     </EmbeddedResource>
