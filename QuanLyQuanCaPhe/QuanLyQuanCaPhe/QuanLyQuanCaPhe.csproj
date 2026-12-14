@@ -63,8 +63,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\BienDongKhoDAL.cs" />
     <Compile Include="Data\DatabaseHelper.cs" />
+    <Compile Include="Data\KiemKeDAL.cs" />
     <Compile Include="Data\NguyenLieuDAL.cs" />
+    <Compile Include="Data\PhieuNhapDAL.cs" />
     <Compile Include="Forms\FrmDangNhap.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -133,6 +136,9 @@
     <Compile Include="UserControls\UcQuanLyKho.Designer.cs">
       <DependentUpon>UcQuanLyKho.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Forms\FrmMain.resx">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -158,12 +164,11 @@
     <EmbeddedResource Include="UserControls\UcThongKeBaoCao.resx">
       <DependentUpon>UcThongKeBaoCao.cs</DependentUpon>
     </EmbeddedResource>
-    
     <EmbeddedResource Include="UserControls\UcQuanLyKho.resx">
       <DependentUpon>UcQuanLyKho.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />
-	<None Include="App.config.example" />
+    <None Include="App.config.example" />
     <None Include="Data\README.md" />
     <None Include="Forms\README.md" />
     <None Include="Functions\README.md" />
