@@ -1,53 +1,13 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using QuanLyQuanCaPhe.Data;
 
 namespace QuanLyQuanCaPhe.Functions
 {
     public class ThongKeBaoCaoService
     {
-        private readonly Func<SqlConnection> _connectionFactory;
-
-        // Khoi tao ket noi CSDL
-        public ThongKeBaoCaoService(Func<SqlConnection> connectionFactory)
-        {
-            if (connectionFactory == null)
-                throw new ArgumentNullException("connectionFactory");
-
-            _connectionFactory = connectionFactory;
-        }
-
-        // Ham dung chung de truy van du lieu
-        private DataTable GetData(string sql,
-            params SqlParameter[] parameters)
-        {
-            using (SqlConnection connection = _connectionFactory())
-            {
-                if (connection == null)
-                    throw new InvalidOperationException(
-                        "Không thể tạo kết nối CSDL.");
-
-                using (SqlCommand command =
-                    new SqlCommand(sql, connection))
-                {
-                    if (parameters != null)
-                        command.Parameters.AddRange(parameters);
-
-                    using (SqlDataAdapter adapter =
-                        new SqlDataAdapter(command))
-                    {
-                        DataTable dt = new DataTable();
-
-                        adapter.Fill(dt);
-
-                        return dt;
-                    }
-                }
-            }
-        }
-
-        // 1. Lay danh sach ca lam viec
+        // 1. Lấy danh sách ca làm việc
         public DataTable LayDanhSachCa()
         {
             string sql = @"
@@ -55,30 +15,26 @@ namespace QuanLyQuanCaPhe.Functions
                 FROM dbo.CaLamViec
                 ORDER BY MaCa";
 
-            return GetData(sql);
+            return DatabaseHelper.GetData(sql);
         }
 
-        // 2. Lay danh sach thu ngan
+        // 2. Lấy danh sách thu ngân
         public DataTable LayDanhSachThuNgan()
         {
             string sql = @"
-                SELECT DISTINCT
-                    NV.MaNhanVien,
-                    NV.HoTen
+                SELECT DISTINCT NV.MaNhanVien, NV.HoTen
                 FROM dbo.NhanVien NV
-                INNER JOIN dbo.TaiKhoan TK
-                    ON NV.MaNhanVien = TK.MaNhanVien
-                INNER JOIN dbo.VaiTro VT
-                    ON TK.MaVaiTro = VT.MaVaiTro
+                INNER JOIN dbo.TaiKhoan TK ON NV.MaNhanVien = TK.MaNhanVien
+                INNER JOIN dbo.VaiTro VT ON TK.MaVaiTro = VT.MaVaiTro
                 WHERE VT.TenVaiTro = N'Thu ngân'
-                    AND NV.TrangThaiLamViec = 'DANG_LAM'
-                    AND TK.TrangThaiTaiKhoan = 1
+                  AND NV.TrangThaiLamViec = 'DANG_LAM'
+                  AND TK.TrangThaiTaiKhoan = 1
                 ORDER BY NV.HoTen";
 
-            return GetData(sql);
+            return DatabaseHelper.GetData(sql);
         }
 
-        // 3. Lay danh sach nhom mon
+        // 3. Lấy danh sách nhóm món
         public DataTable LayDanhSachNhomMon()
         {
             string sql = @"
@@ -86,484 +42,283 @@ namespace QuanLyQuanCaPhe.Functions
                 FROM dbo.NhomMon
                 ORDER BY TenNhom";
 
-            return GetData(sql);
+            return DatabaseHelper.GetData(sql);
         }
-        // 4. THONG KE DOANH THU THEO NGAY, CA VA THU NGAN
-        public DataTable LayDoanhThuTheoNgay(
-            DateTime tuNgay,
-            DateTime denNgay,
-            string maCa,
-            string maThuNgan)
+
+        // 4. Thống kê doanh thu theo ngày, ca và thu ngân
+        public DataTable LayDoanhThuTheoNgay(DateTime tuNgay, DateTime denNgay, string maCa, string maThuNgan)
         {
-            // Kiem tra quyen xem doanh thu
-            bool xemDoanhThuToanQuan =
-                AuthorizationService.HasPermission(
-                    Permission.ViewWholeRestaurantRevenue);
+            bool xemToanQuan = AuthorizationService.HasPermission(Permission.ViewWholeRestaurantRevenue);
+            bool xemTheoCa = AuthorizationService.HasPermission(Permission.ViewRevenueByCashierAndShift);
 
-            bool xemDoanhThuTheoCa =
-                AuthorizationService.HasPermission(
-                    Permission.ViewRevenueByCashierAndShift);
+            if (!xemToanQuan && !xemTheoCa)
+                throw new UnauthorizedAccessException("Bạn không có quyền xem báo cáo doanh thu.");
 
-            if (!xemDoanhThuToanQuan && !xemDoanhThuTheoCa)
-            {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền xem báo cáo doanh thu.");
-            }
-
-            // Thu ngan chi duoc xem doanh thu cua chinh minh
-            if (!xemDoanhThuToanQuan)
-            {
+            if (!xemToanQuan)
                 maThuNgan = UserSession.MaNhanVien;
-            }
 
             if (tuNgay.Date > denNgay.Date)
-            {
-                throw new ArgumentException(
-                    "Ngày bắt đầu không được lớn hơn ngày kết thúc.");
-            }
+                throw new Exception("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
 
             string sql = @"
-            SELECT
-                CAST(hd.ThoiGianThanhToan AS DATE) AS Ngay,
-                ISNULL(c.TenCa, N'Không xác định') AS TenCa,
-                ISNULL(nv.HoTen, N'Không xác định') AS ThuNgan,
-                COUNT(hd.MaHoaDon) AS SoHoaDon,
-                SUM(hd.TongTien) AS TongDoanhThu,
-                AVG(hd.TongTien) AS DoanhThuTrungBinh
-            FROM dbo.HoaDon hd
-            LEFT JOIN dbo.PhienCa pc
-                ON hd.MaPhienCa = pc.MaPhienCa
-            LEFT JOIN dbo.CaLamViec c
-                ON pc.MaCa = c.MaCa
-            LEFT JOIN dbo.NhanVien nv
-                ON hd.MaNhanVien = nv.MaNhanVien
-            WHERE hd.TrangThaiThanhToan = 'DA_THANH_TOAN'
-                AND hd.ThoiGianThanhToan >= @TuNgay
-                AND hd.ThoiGianThanhToan < @DenNgay
-                AND (@MaCa = '' OR pc.MaCa = @MaCa)
-                AND (@MaThuNgan = '' OR hd.MaNhanVien = @MaThuNgan)
-            GROUP BY
-                CAST(hd.ThoiGianThanhToan AS DATE),
-                c.TenCa,
-                nv.HoTen
-            ORDER BY
-                Ngay,
-                TenCa,
-                ThuNgan";
+                SELECT
+                    CAST(hd.ThoiGianThanhToan AS DATE) AS Ngay,
+                    ISNULL(c.TenCa, N'Không xác định') AS TenCa,
+                    ISNULL(nv.HoTen, N'Không xác định') AS ThuNgan,
+                    COUNT(hd.MaHoaDon) AS SoHoaDon,
+                    SUM(hd.TongTien) AS TongDoanhThu,
+                    AVG(hd.TongTien) AS DoanhThuTrungBinh
+                FROM dbo.HoaDon hd
+                LEFT JOIN dbo.PhienCa pc ON hd.MaPhienCa = pc.MaPhienCa
+                LEFT JOIN dbo.CaLamViec c ON pc.MaCa = c.MaCa
+                LEFT JOIN dbo.NhanVien nv ON hd.MaNhanVien = nv.MaNhanVien
+                WHERE hd.TrangThaiThanhToan = 'DA_THANH_TOAN'
+                  AND hd.ThoiGianThanhToan >= @TuNgay
+                  AND hd.ThoiGianThanhToan < @DenNgay
+                  AND (@MaCa = '' OR pc.MaCa = @MaCa)
+                  AND (@MaThuNgan = '' OR hd.MaNhanVien = @MaThuNgan)
+                GROUP BY CAST(hd.ThoiGianThanhToan AS DATE), c.TenCa, nv.HoTen
+                ORDER BY Ngay, TenCa, ThuNgan";
 
-            return GetData(
+            if (maCa == null) maCa = "";
+            if (maThuNgan == null) maThuNgan = "";
+
+            return DatabaseHelper.GetData(
                 sql,
-                new SqlParameter("@TuNgay", SqlDbType.DateTime)
-                {
-                    Value = tuNgay.Date
-                },
-                new SqlParameter("@DenNgay", SqlDbType.DateTime)
-                {
-                    Value = denNgay.Date.AddDays(1)
-                },
-                new SqlParameter("@MaCa", SqlDbType.VarChar, 20)
-                {
-                    Value = maCa ?? ""
-                },
-                new SqlParameter("@MaThuNgan", SqlDbType.VarChar, 20)
-                {
-                    Value = maThuNgan ?? ""
-                });
+                new SqlParameter("@TuNgay", tuNgay.Date),
+                new SqlParameter("@DenNgay", denNgay.Date.AddDays(1)),
+                new SqlParameter("@MaCa", maCa),
+                new SqlParameter("@MaThuNgan", maThuNgan));
         }
-        // 5. THONG KE MON BAN CHAY
-        public DataTable LayMonBanChay(
-            DateTime tuNgay,
-            DateTime denNgay,
-            string maNhom,
-            int topN)
+
+        // 5. Thống kê top món bán chạy
+        public DataTable LayMonBanChay(DateTime tuNgay, DateTime denNgay, string maNhom, int topN)
         {
-            // Kiem tra quyen
-            if (!AuthorizationService.HasPermission(
-                Permission.ViewBestSellingItems))
-            {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền xem thống kê món bán chạy.");
-            }
+            if (!AuthorizationService.HasPermission(Permission.ViewBestSellingItems))
+                throw new UnauthorizedAccessException("Bạn không có quyền xem thống kê món bán chạy.");
 
-            // Kiem tra khoang ngay
             if (tuNgay.Date > denNgay.Date)
-            {
-                throw new ArgumentException(
-                    "Ngày bắt đầu không được lớn hơn ngày kết thúc.");
-            }
+                throw new Exception("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
 
-            // Chi chap nhan Top 5, 10 hoac 20
             if (topN != 5 && topN != 10 && topN != 20)
-            {
-                throw new ArgumentException(
-                    "Số lượng Top phải là 5, 10 hoặc 20.");
-            }
+                throw new Exception("Số lượng Top phải là 5, 10 hoặc 20.");
 
             string sql = @"
-        ;WITH ThongKe AS
-        (
-            SELECT
-                m.MaMon,
-                m.TenMon,
-                nm.TenNhom,
-                SUM(ct.SoLuong) AS TongSoLuongBan,
-                COUNT(DISTINCT hd.MaHoaDon) AS SoHoaDon,
-                SUM(ct.SoLuong * ct.DonGia) AS TongDoanhThu
-            FROM dbo.HoaDon hd
-            INNER JOIN dbo.ChiTietMon ct
-                ON hd.MaPhieu = ct.MaPhieu
-            INNER JOIN dbo.Mon m
-                ON ct.MaMon = m.MaMon
-            LEFT JOIN dbo.NhomMon nm
-                ON m.MaNhom = nm.MaNhom
-            WHERE hd.TrangThaiThanhToan = 'DA_THANH_TOAN'
-                AND hd.ThoiGianThanhToan >= @TuNgay
-                AND hd.ThoiGianThanhToan < @DenNgay
-                AND ct.TrangThaiCheBien = 'DA_CHE_BIEN'
-                AND (@MaNhom = '' OR m.MaNhom = @MaNhom)
-            GROUP BY
-                m.MaMon,
-                m.TenMon,
-                nm.TenNhom
-        ),
-        XepHang AS
-        (
-            SELECT
-                *,
-                SUM(TongSoLuongBan) OVER () AS TongSoLuongTatCa,
-                COUNT(*) OVER () AS SoLoaiMonDaBan,
-                ROW_NUMBER() OVER (
-                    ORDER BY TongSoLuongBan DESC, TenMon ASC
-                ) AS ThuTu
-            FROM ThongKe
-        )
-        SELECT
-            MaMon,
-            TenMon,
-            TenNhom,
-            TongSoLuongBan,
-            SoHoaDon,
-            TongDoanhThu,
-            TongSoLuongTatCa,
-            SoLoaiMonDaBan
-        FROM XepHang
-        WHERE ThuTu <= @TopN
-        ORDER BY ThuTu";
+                SELECT TOP (@TopN)
+                    m.MaMon,
+                    m.TenMon,
+                    nm.TenNhom,
+                    SUM(ct.SoLuong) AS TongSoLuongBan,
+                    COUNT(DISTINCT hd.MaHoaDon) AS SoHoaDon,
+                    SUM(ct.SoLuong * ct.DonGia) AS TongDoanhThu
+                FROM dbo.HoaDon hd
+                INNER JOIN dbo.ChiTietMon ct ON hd.MaPhieu = ct.MaPhieu
+                INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
+                LEFT JOIN dbo.NhomMon nm ON m.MaNhom = nm.MaNhom
+                WHERE hd.TrangThaiThanhToan = 'DA_THANH_TOAN'
+                  AND hd.ThoiGianThanhToan >= @TuNgay
+                  AND hd.ThoiGianThanhToan < @DenNgay
+                  AND ct.TrangThaiCheBien = 'DA_CHE_BIEN'
+                  AND (@MaNhom = '' OR m.MaNhom = @MaNhom)
+                GROUP BY m.MaMon, m.TenMon, nm.TenNhom
+                ORDER BY TongSoLuongBan DESC, m.TenMon ASC";
 
-            return GetData(
+            if (maNhom == null) maNhom = "";
+
+            return DatabaseHelper.GetData(
                 sql,
-                new SqlParameter("@TuNgay", SqlDbType.DateTime)
-                {
-                    Value = tuNgay.Date
-                },
-                new SqlParameter("@DenNgay", SqlDbType.DateTime)
-                {
-                    Value = denNgay.Date.AddDays(1)
-                },
-                new SqlParameter("@MaNhom", SqlDbType.VarChar, 20)
-                {
-                    Value = maNhom ?? ""
-                },
-                new SqlParameter("@TopN", SqlDbType.Int)
-                {
-                    Value = topN
-                });
+                new SqlParameter("@TuNgay", tuNgay.Date),
+                new SqlParameter("@DenNgay", denNgay.Date.AddDays(1)),
+                new SqlParameter("@MaNhom", maNhom),
+                new SqlParameter("@TopN", topN));
         }
-        // 6. LAY DANH SACH HOA DON THEO TRANG THAI
-        public DataTable LayDanhSachHoaDon(
-            DateTime tuNgay,
-            DateTime denNgay,
-            string trangThai,
-            string maCa,
-            string maThuNgan)
+
+        // Đếm tổng số lượng bán và số loại món đã bán (hiển thị lên thẻ tổng hợp)
+        public DataTable LayTongHopMonBanChay(DateTime tuNgay, DateTime denNgay, string maNhom)
         {
-            // Kiem tra quyen tra cuu hoa don
-            if (!AuthorizationService.HasPermission(Permission.LookupInvoices))
-            {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền tra cứu hóa đơn.");
-            }
-
-            // Kiem tra khoang ngay
-            if (tuNgay.Date > denNgay.Date)
-            {
-                throw new ArgumentException(
-                    "Ngày bắt đầu không được lớn hơn ngày kết thúc.");
-            }
+            if (!AuthorizationService.HasPermission(Permission.ViewBestSellingItems))
+                throw new UnauthorizedAccessException("Bạn không có quyền xem thống kê món bán chạy.");
 
             string sql = @"
-        SELECT
-            hd.MaHoaDon,
-            hd.MaPhieu,
-            hd.ThoiGianLap,
-            hd.ThoiGianThanhToan,
-            ISNULL(nv.HoTen, N'-') AS ThuNgan,
-            ISNULL(c.TenCa, N'-') AS TenCa,
-            hd.TongTien,
-            hd.PhuongThucThanhToan,
-            CASE hd.TrangThaiThanhToan
-                WHEN 'CHUA_THANH_TOAN' THEN N'Chưa thanh toán'
-                WHEN 'DA_THANH_TOAN' THEN N'Đã thanh toán'
-                WHEN 'DA_HUY' THEN N'Đã hủy'
-                ELSE hd.TrangThaiThanhToan
-            END AS TrangThai
-        FROM dbo.HoaDon hd
-        LEFT JOIN dbo.NhanVien nv
-            ON hd.MaNhanVien = nv.MaNhanVien
-        LEFT JOIN dbo.PhienCa pc
-            ON hd.MaPhienCa = pc.MaPhienCa
-        LEFT JOIN dbo.CaLamViec c
-            ON pc.MaCa = c.MaCa
-        WHERE hd.ThoiGianLap >= @TuNgay
-            AND hd.ThoiGianLap < @DenNgay
-            AND (@TrangThai = ''
-                OR hd.TrangThaiThanhToan = @TrangThai)
-            AND (@MaCa = ''
-                OR pc.MaCa = @MaCa)
-            AND (@MaThuNgan = ''
-                OR hd.MaNhanVien = @MaThuNgan)
-        ORDER BY hd.ThoiGianLap DESC";
+                SELECT
+                    ISNULL(SUM(ct.SoLuong), 0) AS TongSoLuongTatCa,
+                    COUNT(DISTINCT m.MaMon) AS SoLoaiMonDaBan
+                FROM dbo.HoaDon hd
+                INNER JOIN dbo.ChiTietMon ct ON hd.MaPhieu = ct.MaPhieu
+                INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
+                WHERE hd.TrangThaiThanhToan = 'DA_THANH_TOAN'
+                  AND hd.ThoiGianThanhToan >= @TuNgay
+                  AND hd.ThoiGianThanhToan < @DenNgay
+                  AND ct.TrangThaiCheBien = 'DA_CHE_BIEN'
+                  AND (@MaNhom = '' OR m.MaNhom = @MaNhom)";
 
-            return GetData(
+            if (maNhom == null) maNhom = "";
+
+            return DatabaseHelper.GetData(
                 sql,
-                new SqlParameter("@TuNgay", SqlDbType.DateTime)
-                {
-                    Value = tuNgay.Date
-                },
-                new SqlParameter("@DenNgay", SqlDbType.DateTime)
-                {
-                    Value = denNgay.Date.AddDays(1)
-                },
-                new SqlParameter("@TrangThai", SqlDbType.VarChar, 30)
-                {
-                    Value = trangThai ?? ""
-                },
-                new SqlParameter("@MaCa", SqlDbType.VarChar, 20)
-                {
-                    Value = maCa ?? ""
-                },
-                new SqlParameter("@MaThuNgan", SqlDbType.VarChar, 20)
-                {
-                    Value = maThuNgan ?? ""
-                });
+                new SqlParameter("@TuNgay", tuNgay.Date),
+                new SqlParameter("@DenNgay", denNgay.Date.AddDays(1)),
+                new SqlParameter("@MaNhom", maNhom));
         }
-        // 7. DEM SO LUONG HOA DON THEO TRANG THAI
-        public DataTable DemHoaDonTheoTrangThai(
-            DateTime tuNgay,
-            DateTime denNgay,
-            string maCa,
-            string maThuNgan)
+
+        // 6. Lấy danh sách hóa đơn theo trạng thái
+        public DataTable LayDanhSachHoaDon(DateTime tuNgay, DateTime denNgay, string trangThai, string maCa, string maThuNgan)
         {
             if (!AuthorizationService.HasPermission(Permission.LookupInvoices))
-            {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền tra cứu hóa đơn.");
-            }
+                throw new UnauthorizedAccessException("Bạn không có quyền tra cứu hóa đơn.");
 
             if (tuNgay.Date > denNgay.Date)
-            {
-                throw new ArgumentException(
-                    "Ngày bắt đầu không được lớn hơn ngày kết thúc.");
-            }
+                throw new Exception("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
 
             string sql = @"
-        SELECT
-            SUM(CASE
-                WHEN hd.TrangThaiThanhToan = 'DA_THANH_TOAN'
-                THEN 1 ELSE 0
-            END) AS SoHoaDonDaTT,
+                SELECT
+                    hd.MaHoaDon,
+                    hd.MaPhieu,
+                    hd.ThoiGianLap,
+                    hd.ThoiGianThanhToan,
+                    ISNULL(nv.HoTen, N'-') AS ThuNgan,
+                    ISNULL(c.TenCa, N'-') AS TenCa,
+                    hd.TongTien,
+                    hd.PhuongThucThanhToan,
+                    CASE hd.TrangThaiThanhToan
+                        WHEN 'CHUA_THANH_TOAN' THEN N'Chưa thanh toán'
+                        WHEN 'DA_THANH_TOAN' THEN N'Đã thanh toán'
+                        WHEN 'DA_HUY' THEN N'Đã hủy'
+                        ELSE hd.TrangThaiThanhToan
+                    END AS TrangThai
+                FROM dbo.HoaDon hd
+                LEFT JOIN dbo.NhanVien nv ON hd.MaNhanVien = nv.MaNhanVien
+                LEFT JOIN dbo.PhienCa pc ON hd.MaPhienCa = pc.MaPhienCa
+                LEFT JOIN dbo.CaLamViec c ON pc.MaCa = c.MaCa
+                WHERE hd.ThoiGianLap >= @TuNgay
+                  AND hd.ThoiGianLap < @DenNgay
+                  AND (@TrangThai = '' OR hd.TrangThaiThanhToan = @TrangThai)
+                  AND (@MaCa = '' OR pc.MaCa = @MaCa)
+                  AND (@MaThuNgan = '' OR hd.MaNhanVien = @MaThuNgan)
+                ORDER BY hd.ThoiGianLap DESC";
 
-            SUM(CASE
-                WHEN hd.TrangThaiThanhToan = 'CHUA_THANH_TOAN'
-                THEN 1 ELSE 0
-            END) AS SoHoaDonChuaTT,
+            if (trangThai == null) trangThai = "";
+            if (maCa == null) maCa = "";
+            if (maThuNgan == null) maThuNgan = "";
 
-            SUM(CASE
-                WHEN hd.TrangThaiThanhToan = 'DA_HUY'
-                THEN 1 ELSE 0
-            END) AS SoHoaDonDaHuy
-
-        FROM dbo.HoaDon hd
-        LEFT JOIN dbo.PhienCa pc
-            ON hd.MaPhienCa = pc.MaPhienCa
-
-        WHERE hd.ThoiGianLap >= @TuNgay
-            AND hd.ThoiGianLap < @DenNgay
-            AND (@MaCa = ''
-                OR pc.MaCa = @MaCa)
-            AND (@MaThuNgan = ''
-                OR hd.MaNhanVien = @MaThuNgan)";
-
-            return GetData(
+            return DatabaseHelper.GetData(
                 sql,
-                new SqlParameter("@TuNgay", SqlDbType.DateTime)
-                {
-                    Value = tuNgay.Date
-                },
-                new SqlParameter("@DenNgay", SqlDbType.DateTime)
-                {
-                    Value = denNgay.Date.AddDays(1)
-                },
-                new SqlParameter("@MaCa", SqlDbType.VarChar, 20)
-                {
-                    Value = maCa ?? ""
-                },
-                new SqlParameter("@MaThuNgan", SqlDbType.VarChar, 20)
-                {
-                    Value = maThuNgan ?? ""
-                });
+                new SqlParameter("@TuNgay", tuNgay.Date),
+                new SqlParameter("@DenNgay", denNgay.Date.AddDays(1)),
+                new SqlParameter("@TrangThai", trangThai),
+                new SqlParameter("@MaCa", maCa),
+                new SqlParameter("@MaThuNgan", maThuNgan));
         }
-        // 8. LAY DANH SACH NGUYEN LIEU THEO MUC CANH BAO
-        public DataTable LayBaoCaoNguyenLieu(
-        string maNguyenLieu,
-        int mucCanhBao,
-        int trangThaiSuDung)
+
+        // 7. Đếm số lượng hóa đơn theo trạng thái
+        public DataTable DemHoaDonTheoTrangThai(DateTime tuNgay, DateTime denNgay, string maCa, string maThuNgan)
         {
-            // Kiem tra quyen xem bao cao nguyen lieu
-            if (!AuthorizationService.HasPermission(
-                Permission.ViewIngredientReports))
-            {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền xem báo cáo nguyên liệu.");
-            }
+            if (!AuthorizationService.HasPermission(Permission.LookupInvoices))
+                throw new UnauthorizedAccessException("Bạn không có quyền tra cứu hóa đơn.");
+
+            if (tuNgay.Date > denNgay.Date)
+                throw new Exception("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
 
             string sql = @"
-        SELECT
-            MaNguyenLieu,
-            TenNguyenLieu,
-            DonViTinh,
-            SoLuongTon,
-            MucTonToiThieu,
+                SELECT
+                    SUM(CASE WHEN hd.TrangThaiThanhToan = 'DA_THANH_TOAN' THEN 1 ELSE 0 END) AS SoHoaDonDaTT,
+                    SUM(CASE WHEN hd.TrangThaiThanhToan = 'CHUA_THANH_TOAN' THEN 1 ELSE 0 END) AS SoHoaDonChuaTT,
+                    SUM(CASE WHEN hd.TrangThaiThanhToan = 'DA_HUY' THEN 1 ELSE 0 END) AS SoHoaDonDaHuy
+                FROM dbo.HoaDon hd
+                LEFT JOIN dbo.PhienCa pc ON hd.MaPhienCa = pc.MaPhienCa
+                WHERE hd.ThoiGianLap >= @TuNgay
+                  AND hd.ThoiGianLap < @DenNgay
+                  AND (@MaCa = '' OR pc.MaCa = @MaCa)
+                  AND (@MaThuNgan = '' OR hd.MaNhanVien = @MaThuNgan)";
 
-            CASE
-                WHEN SoLuongTon <= 0
-                    THEN N'Hết hàng'
-                WHEN SoLuongTon <= MucTonToiThieu
-                    THEN N'Sắp hết'
-                ELSE N'Đủ tồn kho'
-            END AS MucCanhBao,
+            if (maCa == null) maCa = "";
+            if (maThuNgan == null) maThuNgan = "";
 
-            CASE
-                WHEN TrangThaiSuDung = 1
-                    THEN N'Đang sử dụng'
-                ELSE N'Ngừng sử dụng'
-            END AS TrangThai
-
-        FROM dbo.NguyenLieu
-
-        WHERE
-            (
-                @MaNguyenLieu = ''
-                OR MaNguyenLieu = @MaNguyenLieu
-            )
-
-            AND
-            (
-                @TrangThai = -1
-                OR TrangThaiSuDung = @TrangThai
-            )
-
-            AND
-            (
-                @MucCanhBao = 0
-
-                OR (
-                    @MucCanhBao = 1
-                    AND SoLuongTon > MucTonToiThieu
-                )
-
-                OR (
-                    @MucCanhBao = 2
-                    AND SoLuongTon > 0
-                    AND SoLuongTon <= MucTonToiThieu
-                )
-
-                OR (
-                    @MucCanhBao = 3
-                    AND SoLuongTon <= 0
-                )
-            )
-
-        ORDER BY
-            CASE
-                WHEN SoLuongTon <= 0 THEN 1
-                WHEN SoLuongTon <= MucTonToiThieu THEN 2
-                ELSE 3
-            END,
-            TenNguyenLieu";
-
-            return GetData(
+            return DatabaseHelper.GetData(
                 sql,
-                new SqlParameter("@MaNguyenLieu", SqlDbType.VarChar, 20)
-                {
-                    Value = maNguyenLieu ?? ""
-                },
-                new SqlParameter("@MucCanhBao", SqlDbType.Int)
-                {
-                    Value = mucCanhBao
-                },
-                new SqlParameter("@TrangThai", SqlDbType.Int)
-                {
-                    Value = trangThaiSuDung
-                });
+                new SqlParameter("@TuNgay", tuNgay.Date),
+                new SqlParameter("@DenNgay", denNgay.Date.AddDays(1)),
+                new SqlParameter("@MaCa", maCa),
+                new SqlParameter("@MaThuNgan", maThuNgan));
         }
-        // 9. THONG KE SO LUONG NGUYEN LIEU
+
+        // 8. Lấy danh sách nguyên liệu theo mức cảnh báo
+        public DataTable LayBaoCaoNguyenLieu(string maNguyenLieu, int mucCanhBao, int trangThaiSuDung)
+        {
+            if (!AuthorizationService.HasPermission(Permission.ViewIngredientReports))
+                throw new UnauthorizedAccessException("Bạn không có quyền xem báo cáo nguyên liệu.");
+
+            string sql = @"
+                SELECT
+                    MaNguyenLieu,
+                    TenNguyenLieu,
+                    DonViTinh,
+                    SoLuongTon,
+                    MucTonToiThieu,
+                    CASE
+                        WHEN SoLuongTon <= 0 THEN N'Hết hàng'
+                        WHEN SoLuongTon <= MucTonToiThieu THEN N'Sắp hết'
+                        ELSE N'Đủ tồn kho'
+                    END AS MucCanhBao,
+                    CASE
+                        WHEN TrangThaiSuDung = 1 THEN N'Đang sử dụng'
+                        ELSE N'Ngừng sử dụng'
+                    END AS TrangThai
+                FROM dbo.NguyenLieu
+                WHERE (@MaNguyenLieu = '' OR MaNguyenLieu = @MaNguyenLieu)
+                  AND (@TrangThai = -1 OR TrangThaiSuDung = @TrangThai)
+                  AND (
+                        @MucCanhBao = 0
+                        OR (@MucCanhBao = 1 AND SoLuongTon > MucTonToiThieu)
+                        OR (@MucCanhBao = 2 AND SoLuongTon > 0 AND SoLuongTon <= MucTonToiThieu)
+                        OR (@MucCanhBao = 3 AND SoLuongTon <= 0)
+                      )
+                ORDER BY
+                    CASE
+                        WHEN SoLuongTon <= 0 THEN 1
+                        WHEN SoLuongTon <= MucTonToiThieu THEN 2
+                        ELSE 3
+                    END,
+                    TenNguyenLieu";
+
+            if (maNguyenLieu == null) maNguyenLieu = "";
+
+            return DatabaseHelper.GetData(
+                sql,
+                new SqlParameter("@MaNguyenLieu", maNguyenLieu),
+                new SqlParameter("@MucCanhBao", mucCanhBao),
+                new SqlParameter("@TrangThai", trangThaiSuDung));
+        }
+
+        // 9. Thống kê số lượng nguyên liệu
         public DataTable DemThongKeNguyenLieu(int trangThaiSuDung)
         {
-            // Kiem tra quyen
-            if (!AuthorizationService.HasPermission(
-                Permission.ViewIngredientReports))
-            {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền xem báo cáo nguyên liệu.");
-            }
+            if (!AuthorizationService.HasPermission(Permission.ViewIngredientReports))
+                throw new UnauthorizedAccessException("Bạn không có quyền xem báo cáo nguyên liệu.");
 
             string sql = @"
-        SELECT
-            COUNT(*) AS TongNguyenLieu,
+                SELECT
+                    COUNT(*) AS TongNguyenLieu,
+                    SUM(CASE WHEN SoLuongTon > 0 AND SoLuongTon <= MucTonToiThieu THEN 1 ELSE 0 END) AS SoNLCanNhap,
+                    SUM(CASE WHEN SoLuongTon <= 0 THEN 1 ELSE 0 END) AS SoNLHetHang
+                FROM dbo.NguyenLieu
+                WHERE @TrangThai = -1 OR TrangThaiSuDung = @TrangThai";
 
-            SUM(
-                CASE
-                    WHEN SoLuongTon > 0
-                     AND SoLuongTon <= MucTonToiThieu
-                    THEN 1 ELSE 0
-                END
-            ) AS SoNLCanNhap,
-
-            SUM(
-                CASE
-                    WHEN SoLuongTon <= 0
-                    THEN 1 ELSE 0
-                END
-            ) AS SoNLHetHang
-
-        FROM dbo.NguyenLieu
-
-        WHERE
-            @TrangThai = -1
-            OR TrangThaiSuDung = @TrangThai";
-
-            return GetData(
-                sql,
-                new SqlParameter("@TrangThai", SqlDbType.Int)
-                {
-                    Value = trangThaiSuDung
-                });
+            return DatabaseHelper.GetData(sql, new SqlParameter("@TrangThai", trangThaiSuDung));
         }
-        // Lay danh sach nguyen lieu cho ComboBox
+
+        // 10. Lấy danh sách nguyên liệu cho ComboBox
         public DataTable LayDanhSachNguyenLieu()
         {
             string sql = @"
-        SELECT
-            MaNguyenLieu,
-            TenNguyenLieu,
-            TenNguyenLieu + N' (' +
-                CAST(MaNguyenLieu AS NVARCHAR(20)) + N')'
-                AS TenHienThi
-        FROM dbo.NguyenLieu
-        ORDER BY TenNguyenLieu";
+                SELECT
+                    MaNguyenLieu,
+                    TenNguyenLieu,
+                    TenNguyenLieu + N' (' + CAST(MaNguyenLieu AS NVARCHAR(20)) + N')' AS TenHienThi
+                FROM dbo.NguyenLieu
+                ORDER BY TenNguyenLieu";
 
-            return GetData(sql);
+            return DatabaseHelper.GetData(sql);
         }
     }
 }
