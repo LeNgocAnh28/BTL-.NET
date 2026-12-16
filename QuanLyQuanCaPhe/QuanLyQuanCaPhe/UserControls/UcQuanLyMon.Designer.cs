@@ -145,7 +145,7 @@
             this.tableLayoutPanel1.SetColumnSpan(this.lblTieuDeThongTinMon, 2);
             this.lblTieuDeThongTinMon.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblTieuDeThongTinMon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.lblTieuDeThongTinMon.Location = new System.Drawing.Point(7, 7);
+            this.lblTieuDeThongTinMon.Location = new System.Drawing.Point(7, 13);
             this.lblTieuDeThongTinMon.Name = "lblTieuDeThongTinMon";
             this.lblTieuDeThongTinMon.Size = new System.Drawing.Size(190, 30);
             this.lblTieuDeThongTinMon.TabIndex = 0;
@@ -155,7 +155,7 @@
             // 
             this.lblMaMon.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblMaMon.AutoSize = true;
-            this.lblMaMon.Location = new System.Drawing.Point(7, 46);
+            this.lblMaMon.Location = new System.Drawing.Point(7, 63);
             this.lblMaMon.Name = "lblMaMon";
             this.lblMaMon.Size = new System.Drawing.Size(99, 25);
             this.lblMaMon.TabIndex = 1;
@@ -165,17 +165,17 @@
             // 
             this.txtMaMon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMaMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtMaMon.Location = new System.Drawing.Point(114, 45);
+            this.txtMaMon.Location = new System.Drawing.Point(114, 57);
             this.txtMaMon.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
             this.txtMaMon.Name = "txtMaMon";
-            this.txtMaMon.Size = new System.Drawing.Size(212, 33);
+            this.txtMaMon.Size = new System.Drawing.Size(190, 33);
             this.txtMaMon.TabIndex = 5;
             // 
             // lblTenMon
             // 
             this.lblTenMon.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblTenMon.AutoSize = true;
-            this.lblTenMon.Location = new System.Drawing.Point(7, 84);
+            this.lblTenMon.Location = new System.Drawing.Point(7, 111);
             this.lblTenMon.Name = "lblTenMon";
             this.lblTenMon.Size = new System.Drawing.Size(101, 25);
             this.lblTenMon.TabIndex = 2;
@@ -185,19 +185,19 @@
             // 
             this.txtTenMon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTenMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtTenMon.Location = new System.Drawing.Point(114, 83);
+            this.txtTenMon.Location = new System.Drawing.Point(114, 105);
             this.txtTenMon.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
             this.txtTenMon.Name = "txtTenMon";
-            this.txtTenMon.Size = new System.Drawing.Size(212, 33);
+            this.txtTenMon.Size = new System.Drawing.Size(190, 33);
             this.txtTenMon.TabIndex = 6;
             // 
             // lblNhomMon
             // 
             this.lblNhomMon.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblNhomMon.AutoSize = true;
-            this.lblNhomMon.Location = new System.Drawing.Point(7, 116);
+            this.lblNhomMon.Location = new System.Drawing.Point(7, 148);
             this.lblNhomMon.Name = "lblNhomMon";
-            this.lblNhomMon.Size = new System.Drawing.Size(69, 38);
+            this.lblNhomMon.Size = new System.Drawing.Size(69, 48);
             this.lblNhomMon.TabIndex = 3;
             this.lblNhomMon.Text = "Nhóm món *:";
             // 
@@ -206,26 +206,26 @@
             this.cboNhomMon.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cboNhomMon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboNhomMon.FormattingEnabled = true;
-            this.cboNhomMon.Location = new System.Drawing.Point(114, 121);
+            this.cboNhomMon.Location = new System.Drawing.Point(114, 153);
             this.cboNhomMon.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
             this.cboNhomMon.Name = "cboNhomMon";
-            this.cboNhomMon.Size = new System.Drawing.Size(212, 33);
+            this.cboNhomMon.Size = new System.Drawing.Size(190, 33);
             this.cboNhomMon.TabIndex = 7;
             // 
             // lblGiaBan
             // 
             this.lblGiaBan.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblGiaBan.AutoSize = true;
-            this.lblGiaBan.Location = new System.Drawing.Point(7, 154);
+            this.lblGiaBan.Location = new System.Drawing.Point(7, 196);
             this.lblGiaBan.Name = "lblGiaBan";
-            this.lblGiaBan.Size = new System.Drawing.Size(82, 38);
+            this.lblGiaBan.Size = new System.Drawing.Size(82, 48);
             this.lblGiaBan.TabIndex = 4;
             this.lblGiaBan.Text = "Giá bán (đ) *:";
             // 
             // numGiaBan
             // 
             this.numGiaBan.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.numGiaBan.Location = new System.Drawing.Point(114, 159);
+            this.numGiaBan.Location = new System.Drawing.Point(114, 201);
             this.numGiaBan.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
             this.numGiaBan.Maximum = new decimal(new int[] {
             100000000,
@@ -233,7 +233,7 @@
             0,
             0});
             this.numGiaBan.Name = "numGiaBan";
-            this.numGiaBan.Size = new System.Drawing.Size(212, 33);
+            this.numGiaBan.Size = new System.Drawing.Size(190, 33);
             this.numGiaBan.TabIndex = 8;
             this.numGiaBan.ThousandsSeparator = true;
             // 
@@ -241,7 +241,7 @@
             // 
             this.lblTrangThai.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblTrangThai.AutoSize = true;
-            this.lblTrangThai.Location = new System.Drawing.Point(7, 197);
+            this.lblTrangThai.Location = new System.Drawing.Point(7, 255);
             this.lblTrangThai.Name = "lblTrangThai";
             this.lblTrangThai.Size = new System.Drawing.Size(100, 25);
             this.lblTrangThai.TabIndex = 9;
@@ -251,10 +251,10 @@
             // 
             this.chkTrangThaiKinhDoanh.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.chkTrangThaiKinhDoanh.AutoSize = true;
-            this.chkTrangThaiKinhDoanh.Location = new System.Drawing.Point(114, 196);
+            this.chkTrangThaiKinhDoanh.Location = new System.Drawing.Point(114, 253);
             this.chkTrangThaiKinhDoanh.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.chkTrangThaiKinhDoanh.Name = "chkTrangThaiKinhDoanh";
-            this.chkTrangThaiKinhDoanh.Size = new System.Drawing.Size(183, 28);
+            this.chkTrangThaiKinhDoanh.Size = new System.Drawing.Size(183, 29);
             this.chkTrangThaiKinhDoanh.TabIndex = 10;
             this.chkTrangThaiKinhDoanh.Text = "Đang kinh doanh";
             this.chkTrangThaiKinhDoanh.UseVisualStyleBackColor = true;
@@ -350,8 +350,8 @@
             // tlpNhomMon
             // 
             this.tlpNhomMon.ColumnCount = 2;
-            this.tlpNhomMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpNhomMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 375F));
+            this.tlpNhomMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
+            this.tlpNhomMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
             this.tlpNhomMon.Controls.Add(this.pnlDanhSachNhomMon, 0, 0);
             this.tlpNhomMon.Controls.Add(this.pnlThongTinNhomMon, 1, 0);
             this.tlpNhomMon.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -373,7 +373,7 @@
             this.pnlDanhSachNhomMon.Margin = new System.Windows.Forms.Padding(3, 3, 6, 3);
             this.pnlDanhSachNhomMon.Name = "pnlDanhSachNhomMon";
             this.pnlDanhSachNhomMon.Padding = new System.Windows.Forms.Padding(10);
-            this.pnlDanhSachNhomMon.Size = new System.Drawing.Size(792, 686);
+            this.pnlDanhSachNhomMon.Size = new System.Drawing.Size(814, 686);
             this.pnlDanhSachNhomMon.TabIndex = 0;
             // 
             // DataGridViewDSNhommon
@@ -386,7 +386,7 @@
             this.DataGridViewDSNhommon.RowHeadersWidth = 62;
             this.DataGridViewDSNhommon.RowTemplate.Height = 28;
             this.DataGridViewDSNhommon.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DataGridViewDSNhommon.Size = new System.Drawing.Size(770, 622);
+            this.DataGridViewDSNhommon.Size = new System.Drawing.Size(792, 622);
             this.DataGridViewDSNhommon.TabIndex = 3;
             this.DataGridViewDSNhommon.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DataGridViewDSNhommon_CellClick);
             // 
@@ -398,7 +398,7 @@
             this.pnlTimnhom.Location = new System.Drawing.Point(10, 10);
             this.pnlTimnhom.Name = "pnlTimnhom";
             this.pnlTimnhom.Padding = new System.Windows.Forms.Padding(0, 0, 0, 6);
-            this.pnlTimnhom.Size = new System.Drawing.Size(770, 42);
+            this.pnlTimnhom.Size = new System.Drawing.Size(792, 42);
             this.pnlTimnhom.TabIndex = 2;
             // 
             // tlpTimNhom
@@ -414,7 +414,7 @@
             this.tlpTimNhom.Name = "tlpTimNhom";
             this.tlpTimNhom.RowCount = 1;
             this.tlpTimNhom.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpTimNhom.Size = new System.Drawing.Size(770, 36);
+            this.tlpTimNhom.Size = new System.Drawing.Size(792, 36);
             this.tlpTimNhom.TabIndex = 0;
             // 
             // lblTimnhom
@@ -436,7 +436,7 @@
             this.txtTimNhom.Location = new System.Drawing.Point(98, 4);
             this.txtTimNhom.Margin = new System.Windows.Forms.Padding(0, 4, 8, 4);
             this.txtTimNhom.Name = "txtTimNhom";
-            this.txtTimNhom.Size = new System.Drawing.Size(381, 33);
+            this.txtTimNhom.Size = new System.Drawing.Size(394, 33);
             this.txtTimNhom.TabIndex = 3;
             this.txtTimNhom.TextChanged += new System.EventHandler(this.txtTimNhom_TextChanged);
             // 
@@ -447,11 +447,11 @@
             this.pnlThongTinNhomMon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlThongTinNhomMon.Controls.Add(this.tlpFormNhomMon);
             this.pnlThongTinNhomMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlThongTinNhomMon.Location = new System.Drawing.Point(805, 3);
+            this.pnlThongTinNhomMon.Location = new System.Drawing.Point(827, 3);
             this.pnlThongTinNhomMon.Margin = new System.Windows.Forms.Padding(4, 3, 3, 3);
             this.pnlThongTinNhomMon.Name = "pnlThongTinNhomMon";
             this.pnlThongTinNhomMon.Padding = new System.Windows.Forms.Padding(12);
-            this.pnlThongTinNhomMon.Size = new System.Drawing.Size(368, 686);
+            this.pnlThongTinNhomMon.Size = new System.Drawing.Size(346, 686);
             this.pnlThongTinNhomMon.TabIndex = 1;
             // 
             // tlpFormNhomMon
@@ -459,7 +459,7 @@
             this.tlpFormNhomMon.AutoSize = true;
             this.tlpFormNhomMon.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tlpFormNhomMon.ColumnCount = 2;
-            this.tlpFormNhomMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
+            this.tlpFormNhomMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 121F));
             this.tlpFormNhomMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpFormNhomMon.Controls.Add(this.lblTieuDeNhomMon, 0, 0);
             this.tlpFormNhomMon.Controls.Add(this.lblMaNhom, 0, 1);
@@ -472,12 +472,12 @@
             this.tlpFormNhomMon.Location = new System.Drawing.Point(12, 12);
             this.tlpFormNhomMon.Name = "tlpFormNhomMon";
             this.tlpFormNhomMon.RowCount = 5;
-            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
-            this.tlpFormNhomMon.Size = new System.Drawing.Size(342, 196);
+            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.tlpFormNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.tlpFormNhomMon.Size = new System.Drawing.Size(320, 250);
             this.tlpFormNhomMon.TabIndex = 0;
             // 
             // lblTieuDeNhomMon
@@ -487,7 +487,7 @@
             this.tlpFormNhomMon.SetColumnSpan(this.lblTieuDeNhomMon, 2);
             this.lblTieuDeNhomMon.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblTieuDeNhomMon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.lblTieuDeNhomMon.Location = new System.Drawing.Point(3, 3);
+            this.lblTieuDeNhomMon.Location = new System.Drawing.Point(3, 10);
             this.lblTieuDeNhomMon.Name = "lblTieuDeNhomMon";
             this.lblTieuDeNhomMon.Size = new System.Drawing.Size(265, 30);
             this.lblTieuDeNhomMon.TabIndex = 0;
@@ -497,9 +497,9 @@
             // 
             this.lblMaNhom.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblMaNhom.AutoSize = true;
-            this.lblMaNhom.Location = new System.Drawing.Point(3, 36);
+            this.lblMaNhom.Location = new System.Drawing.Point(3, 62);
             this.lblMaNhom.Name = "lblMaNhom";
-            this.lblMaNhom.Size = new System.Drawing.Size(98, 38);
+            this.lblMaNhom.Size = new System.Drawing.Size(110, 25);
             this.lblMaNhom.TabIndex = 1;
             this.lblMaNhom.Text = "Mã nhóm *:";
             // 
@@ -507,19 +507,19 @@
             // 
             this.txtMaNhom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMaNhom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtMaNhom.Location = new System.Drawing.Point(110, 41);
+            this.txtMaNhom.Location = new System.Drawing.Point(121, 55);
             this.txtMaNhom.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
             this.txtMaNhom.Name = "txtMaNhom";
-            this.txtMaNhom.Size = new System.Drawing.Size(232, 33);
+            this.txtMaNhom.Size = new System.Drawing.Size(199, 33);
             this.txtMaNhom.TabIndex = 3;
             // 
             // lblTenNhom
             // 
             this.lblTenNhom.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblTenNhom.AutoSize = true;
-            this.lblTenNhom.Location = new System.Drawing.Point(3, 74);
+            this.lblTenNhom.Location = new System.Drawing.Point(3, 112);
             this.lblTenNhom.Name = "lblTenNhom";
-            this.lblTenNhom.Size = new System.Drawing.Size(100, 38);
+            this.lblTenNhom.Size = new System.Drawing.Size(112, 25);
             this.lblTenNhom.TabIndex = 2;
             this.lblTenNhom.Text = "Tên nhóm *:";
             // 
@@ -527,20 +527,20 @@
             // 
             this.txtTennhom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTennhom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtTennhom.Location = new System.Drawing.Point(110, 79);
+            this.txtTennhom.Location = new System.Drawing.Point(121, 105);
             this.txtTennhom.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
             this.txtTennhom.Name = "txtTennhom";
-            this.txtTennhom.Size = new System.Drawing.Size(232, 33);
+            this.txtTennhom.Size = new System.Drawing.Size(199, 33);
             this.txtTennhom.TabIndex = 4;
             // 
             // chkTrangThaiHoatDong
             // 
             this.chkTrangThaiHoatDong.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.chkTrangThaiHoatDong.AutoSize = true;
-            this.chkTrangThaiHoatDong.Location = new System.Drawing.Point(110, 116);
+            this.chkTrangThaiHoatDong.Location = new System.Drawing.Point(121, 160);
             this.chkTrangThaiHoatDong.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.chkTrangThaiHoatDong.Name = "chkTrangThaiHoatDong";
-            this.chkTrangThaiHoatDong.Size = new System.Drawing.Size(175, 28);
+            this.chkTrangThaiHoatDong.Size = new System.Drawing.Size(175, 29);
             this.chkTrangThaiHoatDong.TabIndex = 5;
             this.chkTrangThaiHoatDong.Text = "Đang hoạt động";
             this.chkTrangThaiHoatDong.UseVisualStyleBackColor = true;
@@ -556,12 +556,12 @@
             this.tlpNutNhomMon.Controls.Add(this.btnLuuNhom, 1, 0);
             this.tlpNutNhomMon.Controls.Add(this.btnXoaNhom, 2, 0);
             this.tlpNutNhomMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpNutNhomMon.Location = new System.Drawing.Point(0, 156);
+            this.tlpNutNhomMon.Location = new System.Drawing.Point(0, 208);
             this.tlpNutNhomMon.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
             this.tlpNutNhomMon.Name = "tlpNutNhomMon";
             this.tlpNutNhomMon.RowCount = 1;
             this.tlpNutNhomMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpNutNhomMon.Size = new System.Drawing.Size(342, 40);
+            this.tlpNutNhomMon.Size = new System.Drawing.Size(320, 42);
             this.tlpNutNhomMon.TabIndex = 6;
             // 
             // btnNhapMoiNhom
@@ -570,7 +570,7 @@
             this.btnNhapMoiNhom.Location = new System.Drawing.Point(0, 0);
             this.btnNhapMoiNhom.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
             this.btnNhapMoiNhom.Name = "btnNhapMoiNhom";
-            this.btnNhapMoiNhom.Size = new System.Drawing.Size(110, 40);
+            this.btnNhapMoiNhom.Size = new System.Drawing.Size(102, 42);
             this.btnNhapMoiNhom.TabIndex = 6;
             this.btnNhapMoiNhom.Text = "Nhập mới";
             this.btnNhapMoiNhom.UseVisualStyleBackColor = true;
@@ -579,10 +579,10 @@
             // btnLuuNhom
             // 
             this.btnLuuNhom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnLuuNhom.Location = new System.Drawing.Point(116, 0);
+            this.btnLuuNhom.Location = new System.Drawing.Point(108, 0);
             this.btnLuuNhom.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.btnLuuNhom.Name = "btnLuuNhom";
-            this.btnLuuNhom.Size = new System.Drawing.Size(110, 40);
+            this.btnLuuNhom.Size = new System.Drawing.Size(102, 42);
             this.btnLuuNhom.TabIndex = 7;
             this.btnLuuNhom.Text = "Lưu nhóm";
             this.btnLuuNhom.UseVisualStyleBackColor = true;
@@ -591,10 +591,10 @@
             // btnXoaNhom
             // 
             this.btnXoaNhom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnXoaNhom.Location = new System.Drawing.Point(232, 0);
+            this.btnXoaNhom.Location = new System.Drawing.Point(216, 0);
             this.btnXoaNhom.Margin = new System.Windows.Forms.Padding(4, 0, 0, 0);
             this.btnXoaNhom.Name = "btnXoaNhom";
-            this.btnXoaNhom.Size = new System.Drawing.Size(110, 40);
+            this.btnXoaNhom.Size = new System.Drawing.Size(104, 42);
             this.btnXoaNhom.TabIndex = 8;
             this.btnXoaNhom.Text = "Xóa nhóm";
             this.btnXoaNhom.UseVisualStyleBackColor = true;
@@ -621,13 +621,13 @@
             this.tableLayoutPanel2.Controls.Add(this.btnHuyMon, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.btnXemCongThuc, 0, 1);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(4, 238);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(4, 302);
             this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 2;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(322, 86);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(300, 86);
             this.tableLayoutPanel2.TabIndex = 11;
             // 
             // btnLuuMon
@@ -636,7 +636,7 @@
             this.btnLuuMon.Location = new System.Drawing.Point(0, 0);
             this.btnLuuMon.Margin = new System.Windows.Forms.Padding(0, 0, 4, 4);
             this.btnLuuMon.Name = "btnLuuMon";
-            this.btnLuuMon.Size = new System.Drawing.Size(157, 39);
+            this.btnLuuMon.Size = new System.Drawing.Size(146, 39);
             this.btnLuuMon.TabIndex = 0;
             this.btnLuuMon.Text = "Lưu món";
             this.btnLuuMon.UseVisualStyleBackColor = true;
@@ -645,10 +645,10 @@
             // btnHuyMon
             // 
             this.btnHuyMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnHuyMon.Location = new System.Drawing.Point(165, 0);
+            this.btnHuyMon.Location = new System.Drawing.Point(154, 0);
             this.btnHuyMon.Margin = new System.Windows.Forms.Padding(4, 0, 0, 4);
             this.btnHuyMon.Name = "btnHuyMon";
-            this.btnHuyMon.Size = new System.Drawing.Size(157, 39);
+            this.btnHuyMon.Size = new System.Drawing.Size(146, 39);
             this.btnHuyMon.TabIndex = 1;
             this.btnHuyMon.Text = "Hủy";
             this.btnHuyMon.UseVisualStyleBackColor = true;
@@ -661,7 +661,7 @@
             this.btnXemCongThuc.Location = new System.Drawing.Point(0, 47);
             this.btnXemCongThuc.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
             this.btnXemCongThuc.Name = "btnXemCongThuc";
-            this.btnXemCongThuc.Size = new System.Drawing.Size(322, 39);
+            this.btnXemCongThuc.Size = new System.Drawing.Size(300, 39);
             this.btnXemCongThuc.TabIndex = 2;
             this.btnXemCongThuc.Text = "Xem công thức";
             this.btnXemCongThuc.UseVisualStyleBackColor = true;
@@ -696,8 +696,8 @@
             // tlpDoUongRoot
             // 
             this.tlpDoUongRoot.ColumnCount = 2;
-            this.tlpDoUongRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpDoUongRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 375F));
+            this.tlpDoUongRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
+            this.tlpDoUongRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
             this.tlpDoUongRoot.Controls.Add(this.pnlDanhSachMon, 0, 0);
             this.tlpDoUongRoot.Controls.Add(this.pnlChiTietMon, 1, 0);
             this.tlpDoUongRoot.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -720,7 +720,7 @@
             this.pnlDanhSachMon.Margin = new System.Windows.Forms.Padding(3, 3, 6, 3);
             this.pnlDanhSachMon.Name = "pnlDanhSachMon";
             this.pnlDanhSachMon.Padding = new System.Windows.Forms.Padding(10);
-            this.pnlDanhSachMon.Size = new System.Drawing.Size(792, 686);
+            this.pnlDanhSachMon.Size = new System.Drawing.Size(814, 686);
             this.pnlDanhSachMon.TabIndex = 0;
             // 
             // DataGridViewDanhSach
@@ -733,7 +733,7 @@
             this.DataGridViewDanhSach.Name = "DataGridViewDanhSach";
             this.DataGridViewDanhSach.RowHeadersWidth = 62;
             this.DataGridViewDanhSach.RowTemplate.Height = 28;
-            this.DataGridViewDanhSach.Size = new System.Drawing.Size(770, 576);
+            this.DataGridViewDanhSach.Size = new System.Drawing.Size(792, 576);
             this.DataGridViewDanhSach.TabIndex = 0;
             this.DataGridViewDanhSach.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DataGridViewDanhSach_CellClick);
             // 
@@ -745,7 +745,7 @@
             this.pnlNutMon.Location = new System.Drawing.Point(10, 628);
             this.pnlNutMon.Name = "pnlNutMon";
             this.pnlNutMon.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.pnlNutMon.Size = new System.Drawing.Size(770, 46);
+            this.pnlNutMon.Size = new System.Drawing.Size(792, 46);
             this.pnlNutMon.TabIndex = 1;
             // 
             // tlpNutMon
@@ -764,7 +764,7 @@
             this.tlpNutMon.Name = "tlpNutMon";
             this.tlpNutMon.RowCount = 1;
             this.tlpNutMon.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpNutMon.Size = new System.Drawing.Size(770, 38);
+            this.tlpNutMon.Size = new System.Drawing.Size(792, 38);
             this.tlpNutMon.TabIndex = 0;
             // 
             // btnThemMon
@@ -773,7 +773,7 @@
             this.btnThemMon.Location = new System.Drawing.Point(0, 0);
             this.btnThemMon.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
             this.btnThemMon.Name = "btnThemMon";
-            this.btnThemMon.Size = new System.Drawing.Size(188, 38);
+            this.btnThemMon.Size = new System.Drawing.Size(194, 38);
             this.btnThemMon.TabIndex = 1;
             this.btnThemMon.Text = "Thêm món";
             this.btnThemMon.UseVisualStyleBackColor = true;
@@ -782,10 +782,10 @@
             // btnSuaMon
             // 
             this.btnSuaMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnSuaMon.Location = new System.Drawing.Point(194, 0);
+            this.btnSuaMon.Location = new System.Drawing.Point(200, 0);
             this.btnSuaMon.Margin = new System.Windows.Forms.Padding(2, 0, 4, 0);
             this.btnSuaMon.Name = "btnSuaMon";
-            this.btnSuaMon.Size = new System.Drawing.Size(186, 38);
+            this.btnSuaMon.Size = new System.Drawing.Size(192, 38);
             this.btnSuaMon.TabIndex = 2;
             this.btnSuaMon.Text = "Sửa món";
             this.btnSuaMon.UseVisualStyleBackColor = true;
@@ -794,10 +794,10 @@
             // btnNgungKinhDoanh
             // 
             this.btnNgungKinhDoanh.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnNgungKinhDoanh.Location = new System.Drawing.Point(386, 0);
+            this.btnNgungKinhDoanh.Location = new System.Drawing.Point(398, 0);
             this.btnNgungKinhDoanh.Margin = new System.Windows.Forms.Padding(2, 0, 4, 0);
             this.btnNgungKinhDoanh.Name = "btnNgungKinhDoanh";
-            this.btnNgungKinhDoanh.Size = new System.Drawing.Size(186, 38);
+            this.btnNgungKinhDoanh.Size = new System.Drawing.Size(192, 38);
             this.btnNgungKinhDoanh.TabIndex = 3;
             this.btnNgungKinhDoanh.Text = "Ngừng KD";
             this.btnNgungKinhDoanh.UseVisualStyleBackColor = true;
@@ -806,10 +806,10 @@
             // btnXoamon
             // 
             this.btnXoamon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnXoamon.Location = new System.Drawing.Point(578, 0);
+            this.btnXoamon.Location = new System.Drawing.Point(596, 0);
             this.btnXoamon.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
             this.btnXoamon.Name = "btnXoamon";
-            this.btnXoamon.Size = new System.Drawing.Size(192, 38);
+            this.btnXoamon.Size = new System.Drawing.Size(196, 38);
             this.btnXoamon.TabIndex = 4;
             this.btnXoamon.Text = "Xóa món";
             this.btnXoamon.UseVisualStyleBackColor = true;
@@ -823,7 +823,7 @@
             this.pnlBoLoc.Location = new System.Drawing.Point(10, 10);
             this.pnlBoLoc.Name = "pnlBoLoc";
             this.pnlBoLoc.Padding = new System.Windows.Forms.Padding(0, 0, 0, 6);
-            this.pnlBoLoc.Size = new System.Drawing.Size(770, 42);
+            this.pnlBoLoc.Size = new System.Drawing.Size(792, 42);
             this.pnlBoLoc.TabIndex = 0;
             // 
             // tlpBoLoc
@@ -842,7 +842,7 @@
             this.tlpBoLoc.Name = "tlpBoLoc";
             this.tlpBoLoc.RowCount = 1;
             this.tlpBoLoc.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpBoLoc.Size = new System.Drawing.Size(770, 36);
+            this.tlpBoLoc.Size = new System.Drawing.Size(792, 36);
             this.tlpBoLoc.TabIndex = 0;
             // 
             // lblLoc
@@ -864,7 +864,7 @@
             this.txtTimkiem.Location = new System.Drawing.Point(98, 4);
             this.txtTimkiem.Margin = new System.Windows.Forms.Padding(0, 4, 8, 4);
             this.txtTimkiem.Name = "txtTimkiem";
-            this.txtTimkiem.Size = new System.Drawing.Size(294, 33);
+            this.txtTimkiem.Size = new System.Drawing.Size(306, 33);
             this.txtTimkiem.TabIndex = 1;
             this.txtTimkiem.TextChanged += new System.EventHandler(this.txtTimkiem_TextChanged);
             // 
@@ -873,10 +873,10 @@
             this.cboLoctheonhom.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cboLoctheonhom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLoctheonhom.FormattingEnabled = true;
-            this.cboLoctheonhom.Location = new System.Drawing.Point(400, 4);
+            this.cboLoctheonhom.Location = new System.Drawing.Point(412, 4);
             this.cboLoctheonhom.Margin = new System.Windows.Forms.Padding(0, 4, 8, 4);
             this.cboLoctheonhom.Name = "cboLoctheonhom";
-            this.cboLoctheonhom.Size = new System.Drawing.Size(249, 33);
+            this.cboLoctheonhom.Size = new System.Drawing.Size(259, 33);
             this.cboLoctheonhom.TabIndex = 2;
             this.cboLoctheonhom.SelectedIndexChanged += new System.EventHandler(this.cboLoctheonhom_SelectedIndexChanged);
             // 
@@ -884,7 +884,7 @@
             // 
             this.chkDangKD.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.chkDangKD.AutoSize = true;
-            this.chkDangKD.Location = new System.Drawing.Point(657, 3);
+            this.chkDangKD.Location = new System.Drawing.Point(679, 3);
             this.chkDangKD.Margin = new System.Windows.Forms.Padding(0);
             this.chkDangKD.Name = "chkDangKD";
             this.chkDangKD.Size = new System.Drawing.Size(112, 29);
@@ -899,11 +899,11 @@
             this.pnlChiTietMon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlChiTietMon.Controls.Add(this.tabChiTietMon);
             this.pnlChiTietMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlChiTietMon.Location = new System.Drawing.Point(805, 3);
+            this.pnlChiTietMon.Location = new System.Drawing.Point(827, 3);
             this.pnlChiTietMon.Margin = new System.Windows.Forms.Padding(4, 3, 3, 3);
             this.pnlChiTietMon.Name = "pnlChiTietMon";
             this.pnlChiTietMon.Padding = new System.Windows.Forms.Padding(8);
-            this.pnlChiTietMon.Size = new System.Drawing.Size(368, 686);
+            this.pnlChiTietMon.Size = new System.Drawing.Size(346, 686);
             this.pnlChiTietMon.TabIndex = 1;
             // 
             // tabChiTietMon
@@ -917,8 +917,7 @@
             this.tabChiTietMon.Name = "tabChiTietMon";
             this.tabChiTietMon.Padding = new System.Drawing.Point(8, 4);
             this.tabChiTietMon.SelectedIndex = 0;
-            this.tabChiTietMon.Size = new System.Drawing.Size(350, 668);
-            this.tabChiTietMon.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.tabChiTietMon.Size = new System.Drawing.Size(328, 668);
             this.tabChiTietMon.TabIndex = 0;
             this.tabChiTietMon.SelectedIndexChanged += new System.EventHandler(this.tabChiTietMon_SelectedIndexChanged);
             // 
@@ -930,7 +929,7 @@
             this.tpThongTinMon.Location = new System.Drawing.Point(4, 36);
             this.tpThongTinMon.Name = "tpThongTinMon";
             this.tpThongTinMon.Padding = new System.Windows.Forms.Padding(6);
-            this.tpThongTinMon.Size = new System.Drawing.Size(342, 628);
+            this.tpThongTinMon.Size = new System.Drawing.Size(320, 628);
             this.tpThongTinMon.TabIndex = 0;
             this.tpThongTinMon.Text = "Thông tin món";
             // 
@@ -958,14 +957,14 @@
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.Padding = new System.Windows.Forms.Padding(4);
             this.tableLayoutPanel1.RowCount = 7;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 96F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(330, 328);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(308, 392);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // tpCongThuc
