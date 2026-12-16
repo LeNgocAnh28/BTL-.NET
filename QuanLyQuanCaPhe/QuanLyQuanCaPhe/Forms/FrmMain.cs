@@ -34,8 +34,9 @@ namespace QuanLyQuanCaPhe.Forms
             picLogo.SizeMode = PictureBoxSizeMode.Zoom;
             picLogo.BackColor = Color.Transparent;
             picLogo.Visible = true;
-            // Hiển thị tên nhân viên đăng nhập
+            // Hiển thị tên và vai trò nhân viên đăng nhập
             lblTenNhanVien.Text = UserSession.TenNhanVien;
+            lblVaiTro.Text = UserSession.TenVaiTro;
 
             // Áp dụng phân quyền menu
             ApDungQuyenMenu();
@@ -50,18 +51,24 @@ namespace QuanLyQuanCaPhe.Forms
             Color mauMacDinh = Color.FromArgb(99, 58, 36);
 
             // Màu khi được chọn
-            Color mauDuocChon = Color.FromArgb(112, 74, 59);
+            Color mauDuocChon = Color.FromArgb(62, 39, 35);
 
             // Trả nút cũ về màu mặc định
             if (menuDangChon != null)
             {
                 menuDangChon.BackColor = mauMacDinh;
-                menuDangChon.ForeColor = Color.WhiteSmoke;
+                menuDangChon.ForeColor = Color.FromArgb(240, 229, 223);
             }
 
             // Đổi màu nút mới
             btn.BackColor = mauDuocChon;
             btn.ForeColor = Color.White;
+
+            // Đưa thanh đánh dấu sang bên trái nút đang chọn
+            pnlThanhChon.Top = btn.Top;
+            pnlThanhChon.Height = btn.Height;
+            pnlThanhChon.Visible = true;
+            pnlThanhChon.BringToFront();
 
             menuDangChon = btn;
         }
@@ -125,6 +132,56 @@ namespace QuanLyQuanCaPhe.Forms
             // Hiển thị nội dung
             ucHienTai.Visible = true;
             ucHienTai.BringToFront();
+
+            //if (tenUC == "BanHang" && ucHienTai is UcBan)
+            //    ((UcBan)ucHienTai).TaiLaiDuLieu();
+        }
+
+        // Mở màn hình Phiếu gọi món cho 1 bàn cụ thể (được gọi từ UcBan)
+        public void MoPhieuGoiMon(string maBan, string tenBan, string maPhieu)
+        {
+            //if (!danhSachUC.ContainsKey("PhieuGoiMon"))
+            //    danhSachUC.Add("PhieuGoiMon", new UcPhieuGoiMon());
+
+            //UcPhieuGoiMon ucPhieu = (UcPhieuGoiMon)danhSachUC["PhieuGoiMon"];
+            //ucPhieu.TaiPhieuTheoBan(maBan, tenBan, maPhieu);
+
+            //foreach (Control control in pnlNoidung.Controls)
+            //    control.Visible = false;
+
+            //if (!pnlNoidung.Controls.Contains(ucPhieu))
+            //    pnlNoidung.Controls.Add(ucPhieu);
+
+            //ucPhieu.Dock = DockStyle.Fill;
+            //ucPhieu.Visible = true;
+            //ucPhieu.BringToFront();
+        }
+
+        // Quay lại sơ đồ bàn từ màn hình Phiếu gọi món hoặc Thanh toán
+        public void QuayLaiBan()
+        {
+            ChonMenu(btnBanHang);
+            HienThiNoiDung("BanHang");
+        }
+
+        // Mở màn hình Thanh toán cho 1 phiếu gọi món (được gọi từ UcBan hoặc UcPhieuGoiMon)
+        public void MoThanhToan(string maBan, string tenBan, string maPhieu)
+        {
+            if (!danhSachUC.ContainsKey("ThanhToan"))
+                danhSachUC.Add("ThanhToan", new UcThanhToan());
+
+            UcThanhToan ucThanhToan = (UcThanhToan)danhSachUC["ThanhToan"];
+            ucThanhToan.TaiHoaDonTheoPhieu(maBan, tenBan, maPhieu);
+
+            foreach (Control control in pnlNoidung.Controls)
+                control.Visible = false;
+
+            if (!pnlNoidung.Controls.Contains(ucThanhToan))
+                pnlNoidung.Controls.Add(ucThanhToan);
+
+            ucThanhToan.Dock = DockStyle.Fill;
+            ucThanhToan.Visible = true;
+            ucThanhToan.BringToFront();
         }
         private void btnBanHang_Click(object sender, EventArgs e)
         {
@@ -214,6 +271,8 @@ namespace QuanLyQuanCaPhe.Forms
                     Permission.ViewIngredientReports,
                     Permission.ViewInventoryWasteReports
                 );
+
+            pnlSidebar.PerformLayout();
         }
         private void HienThiTrangDau()
         {

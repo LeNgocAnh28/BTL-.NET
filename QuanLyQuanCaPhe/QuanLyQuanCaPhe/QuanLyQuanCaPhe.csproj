@@ -151,6 +151,9 @@
     <Compile Include="UserControls\UcQuanLyKho.Designer.cs">
       <DependentUpon>UcQuanLyKho.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Forms\FrmDangNhap.resx">
+      <DependentUpon>FrmDangNhap.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </EmbeddedResource>
