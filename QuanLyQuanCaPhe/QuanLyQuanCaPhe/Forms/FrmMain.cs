@@ -164,33 +164,6 @@ namespace QuanLyQuanCaPhe.Forms
             HienThiNoiDung("BanHang");
         }
 
-        // Mở màn hình Phiếu gọi món cho 1 bàn cụ thể (được gọi từ UcBan)
-        public void MoPhieuGoiMon(string maBan, string tenBan, string maPhieu)
-        {
-            if (!danhSachUC.ContainsKey("PhieuGoiMon"))
-                danhSachUC.Add("PhieuGoiMon", new UcPhieuGoiMon());
-
-            UcPhieuGoiMon ucPhieu = (UcPhieuGoiMon)danhSachUC["PhieuGoiMon"];
-            ucPhieu.TaiPhieuTheoBan(maBan, tenBan, maPhieu);
-
-            foreach (Control control in pnlNoidung.Controls)
-                control.Visible = false;
-
-            if (!pnlNoidung.Controls.Contains(ucPhieu))
-                pnlNoidung.Controls.Add(ucPhieu);
-
-            ucPhieu.Dock = DockStyle.Fill;
-            ucPhieu.Visible = true;
-            ucPhieu.BringToFront();
-        }
-
-        // Quay lại sơ đồ bàn từ màn hình Phiếu gọi món hoặc Thanh toán
-        public void QuayLaiBan()
-        {
-            ChonMenu(btnBanHang);
-            HienThiNoiDung("BanHang");
-        }
-
         // Mở màn hình Thanh toán cho 1 phiếu gọi món (được gọi từ UcBan hoặc UcPhieuGoiMon)
         public void MoThanhToan(string maBan, string tenBan, string maPhieu)
         {
