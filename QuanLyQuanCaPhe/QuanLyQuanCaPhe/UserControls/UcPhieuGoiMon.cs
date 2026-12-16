@@ -80,9 +80,14 @@ namespace QuanLyQuanCaPhe.UserControls
             dgv.MultiSelect = false;
             dgv.RowHeadersVisible = false;
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.RowTemplate.Height = 28;
             dgv.EnableHeadersVisualStyles = false;
             dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(62, 39, 35);
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(62, 39, 35);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         }
 
@@ -558,8 +563,11 @@ namespace QuanLyQuanCaPhe.UserControls
                 }
             }
 
-            MessageBox.Show("Chuyển sang thanh toán cho phiếu: " + _maPhieu + " (phần màn hình thanh toán do QA phụ trách).",
-                "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FrmMain frm = this.FindForm() as FrmMain;
+            if (frm != null)
+            {
+                frm.MoThanhToan(_maBan, _tenBan, _maPhieu);
+            }
         }
 
         private void btnQuayLai_Click(object sender, EventArgs e)

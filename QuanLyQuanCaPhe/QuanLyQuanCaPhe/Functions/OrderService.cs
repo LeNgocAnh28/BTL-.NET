@@ -363,7 +363,7 @@ namespace QuanLyQuanCaPhe.Functions
                     string tenMon = dtDong.Rows[0]["TenMon"].ToString();
 
                     // Gọi RecipeService của Chi để lấy danh sách nguyên liệu cần dùng theo công thức
-                    RecipeService recipeService = new RecipeService(DatabaseHelper.GetConnection);
+                    RecipeService recipeService = new RecipeService();
                     DataTable dtNguyenLieuCan = recipeService.GetRecipeForProcessing(
                         maMon, soLuongMon, UserSession.MaVaiTro, conn, trans);
 

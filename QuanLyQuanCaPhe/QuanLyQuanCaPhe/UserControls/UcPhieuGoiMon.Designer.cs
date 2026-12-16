@@ -67,6 +67,7 @@
             // pnlTop
             // 
             this.pnlTop.BackColor = System.Drawing.Color.White;
+            this.pnlTop.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlTop.Controls.Add(this.btnHuyPhieu);
             this.pnlTop.Controls.Add(this.btnThanhToan);
             this.pnlTop.Controls.Add(this.lblThoiGianLap);
@@ -128,7 +129,7 @@
             // 
             this.lblBan.AutoSize = true;
             this.lblBan.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(39)))), ((int)(((byte)(35)))));
+            this.lblBan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
             this.lblBan.Location = new System.Drawing.Point(280, 10);
             this.lblBan.Name = "lblBan";
             this.lblBan.Size = new System.Drawing.Size(52, 17);
@@ -139,7 +140,7 @@
             // 
             this.lblMaPhieu.AutoSize = true;
             this.lblMaPhieu.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMaPhieu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(39)))), ((int)(((byte)(35)))));
+            this.lblMaPhieu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
             this.lblMaPhieu.Location = new System.Drawing.Point(132, 10);
             this.lblMaPhieu.Name = "lblMaPhieu";
             this.lblMaPhieu.Size = new System.Drawing.Size(87, 17);
@@ -312,10 +313,10 @@
             // 
             // btnHuyMon
             // 
-            this.btnHuyMon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnHuyMon.Location = new System.Drawing.Point(376, 376);
+            this.btnHuyMon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnHuyMon.Location = new System.Drawing.Point(392, 376);
             this.btnHuyMon.Name = "btnHuyMon";
-            this.btnHuyMon.Size = new System.Drawing.Size(121, 36);
+            this.btnHuyMon.Size = new System.Drawing.Size(105, 36);
             this.btnHuyMon.TabIndex = 7;
             this.btnHuyMon.Text = "Hủy món";
             this.btnHuyMon.UseVisualStyleBackColor = true;
@@ -323,10 +324,10 @@
             // 
             // btnSuaSoLuong
             // 
-            this.btnSuaSoLuong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnSuaSoLuong.Location = new System.Drawing.Point(284, 376);
+            this.btnSuaSoLuong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSuaSoLuong.Location = new System.Drawing.Point(306, 376);
             this.btnSuaSoLuong.Name = "btnSuaSoLuong";
-            this.btnSuaSoLuong.Size = new System.Drawing.Size(84, 36);
+            this.btnSuaSoLuong.Size = new System.Drawing.Size(80, 36);
             this.btnSuaSoLuong.TabIndex = 6;
             this.btnSuaSoLuong.Text = "Sửa SL";
             this.btnSuaSoLuong.UseVisualStyleBackColor = true;
@@ -334,20 +335,20 @@
             // 
             // txtSuaSL
             // 
-            this.txtSuaSL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.txtSuaSL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSuaSL.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtSuaSL.Location = new System.Drawing.Point(228, 382);
+            this.txtSuaSL.Location = new System.Drawing.Point(254, 382);
             this.txtSuaSL.Name = "txtSuaSL";
-            this.txtSuaSL.Size = new System.Drawing.Size(48, 25);
+            this.txtSuaSL.Size = new System.Drawing.Size(46, 25);
             this.txtSuaSL.TabIndex = 5;
             this.txtSuaSL.Text = "1";
             this.txtSuaSL.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.ChiNhapSo_KeyPress);
             // 
             // lblSuaSL
             // 
-            this.lblSuaSL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblSuaSL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSuaSL.AutoSize = true;
-            this.lblSuaSL.Location = new System.Drawing.Point(170, 385);
+            this.lblSuaSL.Location = new System.Drawing.Point(198, 385);
             this.lblSuaSL.Name = "lblSuaSL";
             this.lblSuaSL.Size = new System.Drawing.Size(52, 17);
             this.lblSuaSL.TabIndex = 4;
@@ -358,7 +359,7 @@
             this.btnXacNhanCheBien.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnXacNhanCheBien.Location = new System.Drawing.Point(10, 376);
             this.btnXacNhanCheBien.Name = "btnXacNhanCheBien";
-            this.btnXacNhanCheBien.Size = new System.Drawing.Size(150, 36);
+            this.btnXacNhanCheBien.Size = new System.Drawing.Size(148, 36);
             this.btnXacNhanCheBien.TabIndex = 3;
             this.btnXacNhanCheBien.Text = "Xác nhận chế biến";
             this.btnXacNhanCheBien.UseVisualStyleBackColor = true;

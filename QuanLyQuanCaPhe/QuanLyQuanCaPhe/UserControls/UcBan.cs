@@ -648,15 +648,18 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
-            if (dangSuDungBanChon == false)
+            if (dangSuDungBanChon == false || maPhieuDangChon == "")
             {
                 MessageBox.Show("Bàn đang trống, chưa có phiếu để thanh toán!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            MessageBox.Show("Chuyển sang thanh toán cho bàn: " + maBanDangChon, "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FrmMain frm = this.FindForm() as FrmMain;
+            if (frm != null)
+            {
+                frm.MoThanhToan(maBanDangChon, tenBanDangChon, maPhieuDangChon);
+            }
         }
     }
 }
