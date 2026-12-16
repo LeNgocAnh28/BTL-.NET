@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 using QuanLyQuanCaPhe.Data;
+using QuanLyQuanCaPhe.Forms;
 using QuanLyQuanCaPhe.Functions;
 
 namespace QuanLyQuanCaPhe.UserControls
@@ -13,6 +14,8 @@ namespace QuanLyQuanCaPhe.UserControls
         // Biến dùng chung trong UcBan (giống DataTable toàn cục trong giáo trình)
         private DataTable tblBan;
         private string maBanDangChon = "";
+        private string tenBanDangChon = "";
+        private string maPhieuDangChon = "";
         private bool dangSuDungBanChon = false;
         private bool dangTaiDuLieu = false;
 
@@ -35,17 +38,23 @@ namespace QuanLyQuanCaPhe.UserControls
             LoadSoDoBan();
         }
 
+        // Hàm để FrmMain gọi làm mới sơ đồ bàn khi quay lại từ Phiếu gọi món
+        public void TaiLaiDuLieu()
+        {
+            LoadSoDoBan();
+        }
+
         // Xóa trắng ô nhập và đặt lại trạng thái ban đầu
         private void ResetValues()
         {
             maBanDangChon = "";
+            tenBanDangChon = "";
+            maPhieuDangChon = "";
             dangSuDungBanChon = false;
 
             label2.Text = "THÔNG TIN BÀN";
             txtMaBan.Text = "";
             txtTenBan.Text = "";
-            lblTrangThai.Text = "—";
-            lblPhieuDangMo.Text = "—";
 
             dgvPhieuTam.DataSource = null;
             lblTongTamTinh.Text = "Chưa có phiếu đang mở";
@@ -143,7 +152,10 @@ namespace QuanLyQuanCaPhe.UserControls
                 tblBan = DatabaseHelper.GetData(sql);
                 flpSoDoBan.Controls.Clear();
 
-                string tuKhoa = txtTimKiem.Text.Trim().ToLower();
+                string tuKhoa = "";
+                if (txtTimKiem.ForeColor != Color.Gray)
+                    tuKhoa = txtTimKiem.Text.Trim().ToLower();
+
                 string boLoc = "Tất cả";
                 if (cboLoc.SelectedItem != null)
                     boLoc = cboLoc.SelectedItem.ToString();
@@ -232,28 +244,23 @@ namespace QuanLyQuanCaPhe.UserControls
         private void HienThiThongTinBan(DataRow row)
         {
             maBanDangChon = row["MaBan"].ToString();
-            string tenBan = row["TenBan"].ToString();
+            tenBanDangChon = row["TenBan"].ToString();
             dangSuDungBanChon = Convert.ToBoolean(row["TrangThaiSuDung"]);
 
-            label2.Text = "BÀN: " + tenBan.ToUpper() + " (" + maBanDangChon + ")";
             txtMaBan.Text = maBanDangChon;
-            txtTenBan.Text = tenBan;
-
-            if (dangSuDungBanChon == true)
-                lblTrangThai.Text = "Đang sử dụng";
-            else
-                lblTrangThai.Text = "Trống";
+            txtTenBan.Text = tenBanDangChon;
 
             string maPhieu = "";
-            if (row["MaPhieuDangMo"] == DBNull.Value)
-            {
-                lblPhieuDangMo.Text = "Chưa có";
-            }
-            else
-            {
+            if (row["MaPhieuDangMo"] != DBNull.Value)
                 maPhieu = row["MaPhieuDangMo"].ToString();
-                lblPhieuDangMo.Text = maPhieu;
-            }
+            maPhieuDangChon = maPhieu;
+
+            if (maPhieu != "")
+                label2.Text = tenBanDangChon.ToUpper() + " (" + maBanDangChon + ") - " + maPhieu;
+            else if (dangSuDungBanChon == true)
+                label2.Text = tenBanDangChon.ToUpper() + " (" + maBanDangChon + ") - Đang sử dụng";
+            else
+                label2.Text = tenBanDangChon.ToUpper() + " (" + maBanDangChon + ") - Trống";
 
             if (dangSuDungBanChon == true)
                 btnGoiMon.Text = "Gọi món / Xử lý";
@@ -361,11 +368,39 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
+            if (txtTimKiem.ForeColor == Color.Gray)
+                return;
             LoadSoDoBan();
+        }
+
+        private void txtTimKiem_Enter(object sender, EventArgs e)
+        {
+            if (txtTimKiem.ForeColor == Color.Gray)
+            {
+                txtTimKiem.Text = "";
+                txtTimKiem.ForeColor = Color.Black;
+            }
+        }
+
+        private void txtTimKiem_Leave(object sender, EventArgs e)
+        {
+            if (txtTimKiem.Text.Trim() == "")
+            {
+                txtTimKiem.ForeColor = Color.Gray;
+                txtTimKiem.Text = "Tìm mã, tên bàn...";
+            }
         }
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
+            dangTaiDuLieu = true;
+            if (cboLoc.Items.Count > 0)
+                cboLoc.SelectedIndex = 0;
+            dangTaiDuLieu = false;
+
+            txtTimKiem.ForeColor = Color.Gray;
+            txtTimKiem.Text = "Tìm mã, tên bàn...";
+
             LoadSoDoBan();
         }
 
@@ -597,8 +632,11 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
-            MessageBox.Show("Mở phiếu gọi món cho bàn: " + maBanDangChon, "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FrmMain frm = this.FindForm() as FrmMain;
+            if (frm != null)
+            {
+                frm.MoPhieuGoiMon(maBanDangChon, tenBanDangChon, maPhieuDangChon);
+            }
         }
 
         private void btnThanhToan_Click(object sender, EventArgs e)
@@ -610,15 +648,18 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
-            if (dangSuDungBanChon == false)
+            if (dangSuDungBanChon == false || maPhieuDangChon == "")
             {
                 MessageBox.Show("Bàn đang trống, chưa có phiếu để thanh toán!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            MessageBox.Show("Chuyển sang thanh toán cho bàn: " + maBanDangChon, "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FrmMain frm = this.FindForm() as FrmMain;
+            if (frm != null)
+            {
+                frm.MoThanhToan(maBanDangChon, tenBanDangChon, maPhieuDangChon);
+            }
         }
     }
 }
