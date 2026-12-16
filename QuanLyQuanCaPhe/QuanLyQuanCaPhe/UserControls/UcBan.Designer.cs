@@ -53,12 +53,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.txtMaBan = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.pnlPhieuu = new System.Windows.Forms.Panel();
-            this.lblPhieuDangMo = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.pnlTrangThai = new System.Windows.Forms.Panel();
-            this.lblTrangThai = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.pblTop.SuspendLayout();
             this.tlpMain.SuspendLayout();
@@ -67,8 +61,6 @@
             this.tpPhieuDangMo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPhieuTam)).BeginInit();
             this.tpQuanLyBan.SuspendLayout();
-            this.pnlPhieuu.SuspendLayout();
-            this.pnlTrangThai.SuspendLayout();
             this.SuspendLayout();
             // 
             // pblTop
@@ -88,7 +80,7 @@
             // 
             // btnLamMoi
             // 
-            this.btnLamMoi.Location = new System.Drawing.Point(440, 13);
+            this.btnLamMoi.Location = new System.Drawing.Point(471, 15);
             this.btnLamMoi.Name = "btnLamMoi";
             this.btnLamMoi.Size = new System.Drawing.Size(76, 28);
             this.btnLamMoi.TabIndex = 4;
@@ -99,17 +91,21 @@
             // txtTimKiem
             // 
             this.txtTimKiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTimKiem.Location = new System.Drawing.Point(280, 15);
+            this.txtTimKiem.ForeColor = System.Drawing.Color.Gray;
+            this.txtTimKiem.Location = new System.Drawing.Point(315, 17);
             this.txtTimKiem.Name = "txtTimKiem";
             this.txtTimKiem.Size = new System.Drawing.Size(150, 25);
             this.txtTimKiem.TabIndex = 3;
+            this.txtTimKiem.Text = "Tìm mã, tên bàn...";
             this.txtTimKiem.TextChanged += new System.EventHandler(this.txtTimKiem_TextChanged);
+            this.txtTimKiem.Enter += new System.EventHandler(this.txtTimKiem_Enter);
+            this.txtTimKiem.Leave += new System.EventHandler(this.txtTimKiem_Leave);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.label1.Location = new System.Drawing.Point(214, 19);
+            this.label1.Location = new System.Drawing.Point(235, 21);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(63, 17);
             this.label1.TabIndex = 2;
@@ -123,7 +119,7 @@
             "Tất cả",
             "Bàn trống",
             "Đang sử dụng"});
-            this.cboLoc.Location = new System.Drawing.Point(96, 14);
+            this.cboLoc.Location = new System.Drawing.Point(107, 14);
             this.cboLoc.Name = "cboLoc";
             this.cboLoc.Size = new System.Drawing.Size(112, 25);
             this.cboLoc.TabIndex = 1;
@@ -169,8 +165,6 @@
             this.pnlThongTin.BackColor = System.Drawing.Color.White;
             this.pnlThongTin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlThongTin.Controls.Add(this.tabBan);
-            this.pnlThongTin.Controls.Add(this.pnlPhieuu);
-            this.pnlThongTin.Controls.Add(this.pnlTrangThai);
             this.pnlThongTin.Controls.Add(this.label2);
             this.pnlThongTin.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlThongTin.Location = new System.Drawing.Point(553, 3);
@@ -181,16 +175,16 @@
             // 
             // tabBan
             // 
-            this.tabBan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.tabBan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabBan.Controls.Add(this.tpPhieuDangMo);
             this.tabBan.Controls.Add(this.tpQuanLyBan);
             this.tabBan.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabBan.Location = new System.Drawing.Point(14, 96);
+            this.tabBan.Location = new System.Drawing.Point(14, 38);
             this.tabBan.Name = "tabBan";
             this.tabBan.SelectedIndex = 0;
-            this.tabBan.Size = new System.Drawing.Size(314, 335);
+            this.tabBan.Size = new System.Drawing.Size(314, 393);
             this.tabBan.TabIndex = 7;
             // 
             // tpPhieuDangMo
@@ -203,14 +197,14 @@
             this.tpPhieuDangMo.Location = new System.Drawing.Point(4, 26);
             this.tpPhieuDangMo.Name = "tpPhieuDangMo";
             this.tpPhieuDangMo.Padding = new System.Windows.Forms.Padding(8);
-            this.tpPhieuDangMo.Size = new System.Drawing.Size(306, 305);
+            this.tpPhieuDangMo.Size = new System.Drawing.Size(306, 363);
             this.tpPhieuDangMo.TabIndex = 0;
             this.tpPhieuDangMo.Text = "Phiếu đang mở";
             // 
             // btnThanhToan
             // 
             this.btnThanhToan.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnThanhToan.Location = new System.Drawing.Point(158, 257);
+            this.btnThanhToan.Location = new System.Drawing.Point(158, 315);
             this.btnThanhToan.Name = "btnThanhToan";
             this.btnThanhToan.Size = new System.Drawing.Size(140, 38);
             this.btnThanhToan.TabIndex = 3;
@@ -221,7 +215,7 @@
             // btnGoiMon
             // 
             this.btnGoiMon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnGoiMon.Location = new System.Drawing.Point(8, 257);
+            this.btnGoiMon.Location = new System.Drawing.Point(8, 315);
             this.btnGoiMon.Name = "btnGoiMon";
             this.btnGoiMon.Size = new System.Drawing.Size(144, 38);
             this.btnGoiMon.TabIndex = 2;
@@ -231,13 +225,13 @@
             // 
             // lblTongTamTinh
             // 
-            this.lblTongTamTinh.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblTongTamTinh.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTongTamTinh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(246)))));
             this.lblTongTamTinh.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblTongTamTinh.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTongTamTinh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
-            this.lblTongTamTinh.Location = new System.Drawing.Point(8, 221);
+            this.lblTongTamTinh.Location = new System.Drawing.Point(8, 279);
             this.lblTongTamTinh.Name = "lblTongTamTinh";
             this.lblTongTamTinh.Size = new System.Drawing.Size(290, 28);
             this.lblTongTamTinh.TabIndex = 1;
@@ -249,8 +243,8 @@
             this.dgvPhieuTam.AllowUserToAddRows = false;
             this.dgvPhieuTam.AllowUserToDeleteRows = false;
             this.dgvPhieuTam.AllowUserToResizeRows = false;
-            this.dgvPhieuTam.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvPhieuTam.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvPhieuTam.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvPhieuTam.BackgroundColor = System.Drawing.Color.White;
@@ -272,7 +266,7 @@
             this.dgvPhieuTam.RowHeadersVisible = false;
             this.dgvPhieuTam.RowTemplate.Height = 26;
             this.dgvPhieuTam.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPhieuTam.Size = new System.Drawing.Size(290, 205);
+            this.dgvPhieuTam.Size = new System.Drawing.Size(290, 263);
             this.dgvPhieuTam.TabIndex = 0;
             // 
             // tpQuanLyBan
@@ -289,7 +283,7 @@
             this.tpQuanLyBan.Location = new System.Drawing.Point(4, 26);
             this.tpQuanLyBan.Name = "tpQuanLyBan";
             this.tpQuanLyBan.Padding = new System.Windows.Forms.Padding(10);
-            this.tpQuanLyBan.Size = new System.Drawing.Size(306, 305);
+            this.tpQuanLyBan.Size = new System.Drawing.Size(306, 363);
             this.tpQuanLyBan.TabIndex = 1;
             this.tpQuanLyBan.Text = "Quản lý bàn";
             // 
@@ -367,70 +361,6 @@
             this.label3.TabIndex = 0;
             this.label3.Text = "Mã bàn";
             // 
-            // pnlPhieuu
-            // 
-            this.pnlPhieuu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(246)))));
-            this.pnlPhieuu.Controls.Add(this.lblPhieuDangMo);
-            this.pnlPhieuu.Controls.Add(this.label7);
-            this.pnlPhieuu.Location = new System.Drawing.Point(174, 36);
-            this.pnlPhieuu.Name = "pnlPhieuu";
-            this.pnlPhieuu.Size = new System.Drawing.Size(154, 52);
-            this.pnlPhieuu.TabIndex = 6;
-            // 
-            // lblPhieuDangMo
-            // 
-            this.lblPhieuDangMo.AutoSize = true;
-            this.lblPhieuDangMo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPhieuDangMo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(33)))), ((int)(((byte)(28)))));
-            this.lblPhieuDangMo.Location = new System.Drawing.Point(10, 26);
-            this.lblPhieuDangMo.Name = "lblPhieuDangMo";
-            this.lblPhieuDangMo.Size = new System.Drawing.Size(21, 17);
-            this.lblPhieuDangMo.TabIndex = 1;
-            this.lblPhieuDangMo.Text = "—";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(110)))), ((int)(((byte)(105)))));
-            this.label7.Location = new System.Drawing.Point(10, 6);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(88, 15);
-            this.label7.TabIndex = 0;
-            this.label7.Text = "Phiếu đang mở";
-            // 
-            // pnlTrangThai
-            // 
-            this.pnlTrangThai.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(246)))));
-            this.pnlTrangThai.Controls.Add(this.lblTrangThai);
-            this.pnlTrangThai.Controls.Add(this.label5);
-            this.pnlTrangThai.Location = new System.Drawing.Point(14, 36);
-            this.pnlTrangThai.Name = "pnlTrangThai";
-            this.pnlTrangThai.Size = new System.Drawing.Size(152, 52);
-            this.pnlTrangThai.TabIndex = 5;
-            // 
-            // lblTrangThai
-            // 
-            this.lblTrangThai.AutoSize = true;
-            this.lblTrangThai.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTrangThai.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(33)))), ((int)(((byte)(28)))));
-            this.lblTrangThai.Location = new System.Drawing.Point(10, 26);
-            this.lblTrangThai.Name = "lblTrangThai";
-            this.lblTrangThai.Size = new System.Drawing.Size(21, 17);
-            this.lblTrangThai.TabIndex = 1;
-            this.lblTrangThai.Text = "—";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(110)))), ((int)(((byte)(105)))));
-            this.label5.Location = new System.Drawing.Point(10, 6);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(105, 15);
-            this.label5.TabIndex = 0;
-            this.label5.Text = "Trạng thái sử dụng";
-            // 
             // label2
             // 
             this.label2.AutoSize = true;
@@ -464,10 +394,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvPhieuTam)).EndInit();
             this.tpQuanLyBan.ResumeLayout(false);
             this.tpQuanLyBan.PerformLayout();
-            this.pnlPhieuu.ResumeLayout(false);
-            this.pnlPhieuu.PerformLayout();
-            this.pnlTrangThai.ResumeLayout(false);
-            this.pnlTrangThai.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -488,12 +414,6 @@
         private System.Windows.Forms.TextBox txtMaBan;
         private System.Windows.Forms.TextBox txtTenBan;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Panel pnlTrangThai;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Panel pnlPhieuu;
-        private System.Windows.Forms.Label lblPhieuDangMo;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label lblTrangThai;
         private System.Windows.Forms.Button btnThem;
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.Button btnXoa;

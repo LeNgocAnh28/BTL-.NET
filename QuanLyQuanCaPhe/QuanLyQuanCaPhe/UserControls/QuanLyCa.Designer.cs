@@ -90,7 +90,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.tabCaLamViec.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabCaLamViec.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.tabCaLamViec.Location = new System.Drawing.Point(16, 15);
-            this.tabCaLamViec.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tabCaLamViec.Margin = new System.Windows.Forms.Padding(4);
             this.tabCaLamViec.Name = "tabCaLamViec";
             this.tabCaLamViec.SelectedIndex = 0;
             this.tabCaLamViec.Size = new System.Drawing.Size(1368, 770);
@@ -102,7 +102,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.tabPhienCa.Controls.Add(this.dgvPhienCa);
             this.tabPhienCa.Controls.Add(this.pnlTopPhienCa);
             this.tabPhienCa.Location = new System.Drawing.Point(4, 30);
-            this.tabPhienCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tabPhienCa.Margin = new System.Windows.Forms.Padding(4);
             this.tabPhienCa.Name = "tabPhienCa";
             this.tabPhienCa.Padding = new System.Windows.Forms.Padding(13, 12, 13, 12);
             this.tabPhienCa.Size = new System.Drawing.Size(1360, 736);
@@ -117,7 +117,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.dgvPhienCa.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvPhienCa.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvPhienCa.Location = new System.Drawing.Point(13, 125);
-            this.dgvPhienCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvPhienCa.Margin = new System.Windows.Forms.Padding(4);
             this.dgvPhienCa.MultiSelect = false;
             this.dgvPhienCa.Name = "dgvPhienCa";
             this.dgvPhienCa.ReadOnly = true;
@@ -127,6 +127,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.dgvPhienCa.Size = new System.Drawing.Size(1334, 599);
             this.dgvPhienCa.TabIndex = 0;
             this.dgvPhienCa.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPhienCa_CellClick);
+            //   this.dgvPhienCa.Click += new System.EventHandler(this.dgvPhienCa_Click);
             // 
             // pnlTopPhienCa
             // 
@@ -139,7 +140,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.pnlTopPhienCa.Controls.Add(this.lblTrangThaiCaMo);
             this.pnlTopPhienCa.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTopPhienCa.Location = new System.Drawing.Point(13, 12);
-            this.pnlTopPhienCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlTopPhienCa.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTopPhienCa.Name = "pnlTopPhienCa";
             this.pnlTopPhienCa.Size = new System.Drawing.Size(1334, 113);
             this.pnlTopPhienCa.TabIndex = 1;
@@ -153,7 +154,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.btnLamMoiPhienCa.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnLamMoiPhienCa.ForeColor = System.Drawing.Color.White;
             this.btnLamMoiPhienCa.Location = new System.Drawing.Point(844, 54);
-            this.btnLamMoiPhienCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLamMoiPhienCa.Margin = new System.Windows.Forms.Padding(4);
             this.btnLamMoiPhienCa.Name = "btnLamMoiPhienCa";
             this.btnLamMoiPhienCa.Size = new System.Drawing.Size(140, 43);
             this.btnLamMoiPhienCa.TabIndex = 0;
@@ -170,7 +171,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.btnDongCa.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnDongCa.ForeColor = System.Drawing.Color.White;
             this.btnDongCa.Location = new System.Drawing.Point(637, 54);
-            this.btnDongCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDongCa.Margin = new System.Windows.Forms.Padding(4);
             this.btnDongCa.Name = "btnDongCa";
             this.btnDongCa.Size = new System.Drawing.Size(193, 43);
             this.btnDongCa.TabIndex = 1;
@@ -187,7 +188,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.btnMoCa.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnMoCa.ForeColor = System.Drawing.Color.White;
             this.btnMoCa.Location = new System.Drawing.Point(437, 54);
-            this.btnMoCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMoCa.Margin = new System.Windows.Forms.Padding(4);
             this.btnMoCa.Name = "btnMoCa";
             this.btnMoCa.Size = new System.Drawing.Size(187, 43);
             this.btnMoCa.TabIndex = 2;
@@ -199,10 +200,11 @@ namespace QuanLyQuanCaPhe.UserControls
             // 
             this.cboLoaiCa.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLoaiCa.Location = new System.Drawing.Point(131, 60);
-            this.cboLoaiCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboLoaiCa.Margin = new System.Windows.Forms.Padding(4);
             this.cboLoaiCa.Name = "cboLoaiCa";
             this.cboLoaiCa.Size = new System.Drawing.Size(285, 29);
             this.cboLoaiCa.TabIndex = 3;
+            //            this.cboLoaiCa.SelectedIndexChanged += new System.EventHandler(this.cboLoaiCa_SelectedIndexChanged);
             // 
             // lblChonLoaiCa
             // 
@@ -232,7 +234,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.tabLoaiCa.Controls.Add(this.pnlLeftLoaiCa);
             this.tabLoaiCa.Controls.Add(this.pnlRightLoaiCa);
             this.tabLoaiCa.Location = new System.Drawing.Point(4, 30);
-            this.tabLoaiCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tabLoaiCa.Margin = new System.Windows.Forms.Padding(4);
             this.tabLoaiCa.Name = "tabLoaiCa";
             this.tabLoaiCa.Padding = new System.Windows.Forms.Padding(13, 12, 13, 12);
             this.tabLoaiCa.Size = new System.Drawing.Size(1360, 736);
@@ -244,7 +246,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.pnlLeftLoaiCa.Controls.Add(this.dgvLoaiCa);
             this.pnlLeftLoaiCa.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlLeftLoaiCa.Location = new System.Drawing.Point(13, 12);
-            this.pnlLeftLoaiCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlLeftLoaiCa.Margin = new System.Windows.Forms.Padding(4);
             this.pnlLeftLoaiCa.Name = "pnlLeftLoaiCa";
             this.pnlLeftLoaiCa.Padding = new System.Windows.Forms.Padding(0, 0, 16, 0);
             this.pnlLeftLoaiCa.Size = new System.Drawing.Size(881, 712);
@@ -258,7 +260,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.dgvLoaiCa.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLoaiCa.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvLoaiCa.Location = new System.Drawing.Point(0, 0);
-            this.dgvLoaiCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvLoaiCa.Margin = new System.Windows.Forms.Padding(4);
             this.dgvLoaiCa.MultiSelect = false;
             this.dgvLoaiCa.Name = "dgvLoaiCa";
             this.dgvLoaiCa.ReadOnly = true;
@@ -286,7 +288,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.pnlRightLoaiCa.Controls.Add(this.lblTieuDeLoaiCa);
             this.pnlRightLoaiCa.Dock = System.Windows.Forms.DockStyle.Right;
             this.pnlRightLoaiCa.Location = new System.Drawing.Point(894, 12);
-            this.pnlRightLoaiCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlRightLoaiCa.Margin = new System.Windows.Forms.Padding(4);
             this.pnlRightLoaiCa.Name = "pnlRightLoaiCa";
             this.pnlRightLoaiCa.Size = new System.Drawing.Size(453, 712);
             this.pnlRightLoaiCa.TabIndex = 1;
@@ -300,7 +302,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.btnLuuLoaiCa.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnLuuLoaiCa.ForeColor = System.Drawing.Color.White;
             this.btnLuuLoaiCa.Location = new System.Drawing.Point(176, 293);
-            this.btnLuuLoaiCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLuuLoaiCa.Margin = new System.Windows.Forms.Padding(4);
             this.btnLuuLoaiCa.Name = "btnLuuLoaiCa";
             this.btnLuuLoaiCa.Size = new System.Drawing.Size(180, 44);
             this.btnLuuLoaiCa.TabIndex = 0;
@@ -317,7 +319,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.btnNhapMoiLoaiCa.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnNhapMoiLoaiCa.ForeColor = System.Drawing.Color.White;
             this.btnNhapMoiLoaiCa.Location = new System.Drawing.Point(29, 293);
-            this.btnNhapMoiLoaiCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnNhapMoiLoaiCa.Margin = new System.Windows.Forms.Padding(4);
             this.btnNhapMoiLoaiCa.Name = "btnNhapMoiLoaiCa";
             this.btnNhapMoiLoaiCa.Size = new System.Drawing.Size(133, 44);
             this.btnNhapMoiLoaiCa.TabIndex = 1;
@@ -330,12 +332,12 @@ namespace QuanLyQuanCaPhe.UserControls
             this.dtpGioKetThuc.CustomFormat = "h:mm:ss tt";
             this.dtpGioKetThuc.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpGioKetThuc.Location = new System.Drawing.Point(167, 225);
-            this.dtpGioKetThuc.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtpGioKetThuc.Margin = new System.Windows.Forms.Padding(4);
             this.dtpGioKetThuc.Name = "dtpGioKetThuc";
             this.dtpGioKetThuc.ShowUpDown = true;
             this.dtpGioKetThuc.Size = new System.Drawing.Size(165, 29);
             this.dtpGioKetThuc.TabIndex = 2;
-            this.dtpGioKetThuc.ValueChanged += new System.EventHandler(this.dtpGioKetThuc_ValueChanged);
+            // this.dtpGioKetThuc.ValueChanged += new System.EventHandler(this.dtpGioKetThuc_ValueChanged);
             // 
             // lblGioKetThuc
             // 
@@ -352,7 +354,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.dtpGioBatDau.CustomFormat = "h:mm:ss tt";
             this.dtpGioBatDau.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpGioBatDau.Location = new System.Drawing.Point(167, 176);
-            this.dtpGioBatDau.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtpGioBatDau.Margin = new System.Windows.Forms.Padding(4);
             this.dtpGioBatDau.Name = "dtpGioBatDau";
             this.dtpGioBatDau.ShowUpDown = true;
             this.dtpGioBatDau.Size = new System.Drawing.Size(165, 29);
@@ -371,7 +373,7 @@ namespace QuanLyQuanCaPhe.UserControls
             // txtTenCa
             // 
             this.txtTenCa.Location = new System.Drawing.Point(167, 127);
-            this.txtTenCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtTenCa.Margin = new System.Windows.Forms.Padding(4);
             this.txtTenCa.MaxLength = 50;
             this.txtTenCa.Name = "txtTenCa";
             this.txtTenCa.Size = new System.Drawing.Size(245, 29);
@@ -390,7 +392,7 @@ namespace QuanLyQuanCaPhe.UserControls
             // txtMaCa
             // 
             this.txtMaCa.Location = new System.Drawing.Point(167, 78);
-            this.txtMaCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtMaCa.Margin = new System.Windows.Forms.Padding(4);
             this.txtMaCa.MaxLength = 20;
             this.txtMaCa.Name = "txtMaCa";
             this.txtMaCa.Size = new System.Drawing.Size(245, 29);
@@ -404,7 +406,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.lblMaCa.Name = "lblMaCa";
             this.lblMaCa.Size = new System.Drawing.Size(72, 23);
             this.lblMaCa.TabIndex = 9;
-            this.lblMaCa.Text = "Mã ca *:";
+            this.lblMaCa.Text = "Mã ca:";
             // 
             // lblTieuDeLoaiCa
             // 
@@ -424,7 +426,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(245)))), ((int)(((byte)(240)))));
             this.Controls.Add(this.tabCaLamViec);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "QuanLyCa";
             this.Padding = new System.Windows.Forms.Padding(16, 15, 16, 15);
             this.Size = new System.Drawing.Size(1400, 800);
