@@ -7,7 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Drawing.Printing;
+using ClosedXML.Excel;
+using System.IO;
 using QuanLyQuanCaPhe.Forms;
 using QuanLyQuanCaPhe.Functions;
 
@@ -40,7 +41,6 @@ namespace QuanLyQuanCaPhe.UserControls
             LoadDanhSachHoaDon();
         }
 
-        // Khởi tạo bảng và các ComboBox lọc (chỉ chạy 1 lần)
         private void KhoiTaoGiaoDien()
         {
             if (_daKhoiTao == true)
@@ -50,7 +50,7 @@ namespace QuanLyQuanCaPhe.UserControls
             CauHinhBang(dvgHoaDon);
             CauHinhBang(dvgChiTietHoaDon);
 
-            // Nạp ComboBox lọc phương thức ở tab Tra cứu hóa đơn
+            // ComboBox lọc phương thức ở tab Tra cứu hóa đơn
             DataTable dtPT = new DataTable();
             dtPT.Columns.Add("Ma", typeof(string));
             dtPT.Columns.Add("Ten", typeof(string));
@@ -64,7 +64,7 @@ namespace QuanLyQuanCaPhe.UserControls
             cboPhuongThucHD.ValueMember = "Ma";
             cboPhuongThucHD.SelectedIndex = 0;
 
-            // Nạp ComboBox lọc trạng thái hóa đơn
+            // ComboBox lọc trạng thái hóa đơn
             DataTable dtTT = new DataTable();
             dtTT.Columns.Add("Ma", typeof(string));
             dtTT.Columns.Add("Ten", typeof(string));
@@ -84,7 +84,6 @@ namespace QuanLyQuanCaPhe.UserControls
             _daKhoiTao = true;
         }
 
-        // Cấu hình chung cho DataGridView (giống UcBan và UcPhieuGoiMon)
         private void CauHinhBang(DataGridView dgv)
         {
             dgv.AllowUserToAddRows = false;
@@ -106,11 +105,10 @@ namespace QuanLyQuanCaPhe.UserControls
             dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         }
 
-        // Hàm được FrmMain gọi khi bấm Thanh toán từ UcBan hoặc UcPhieuGoiMon
+        // FrmMain gọi khi bấm Thanh toán từ Bàn hoặc Phiếu gọi món
         public void TaiHoaDonTheoPhieu(string maBan, string tenBan, string maPhieu)
         {
             KhoiTaoGiaoDien();
-
             if (maBan == null)
                 _maBan = "";
             else
@@ -130,9 +128,7 @@ namespace QuanLyQuanCaPhe.UserControls
             _tongTienThanhToan = 0;
             _coMonChoCheBien = false;
             _daThanhToan = false;
-
             rdoTienMat.Checked = true;
-
             tabThanhToan.SelectedTab = tabLapThanhToan;
 
             LoadDanhSachBanDangMo();
@@ -142,7 +138,6 @@ namespace QuanLyQuanCaPhe.UserControls
             LoadDanhSachHoaDon();
         }
 
-        // Đổ danh sách bàn đang có phiếu mở vào ComboBox chọn nhanh
         private void LoadDanhSachBanDangMo()
         {
             try
@@ -152,7 +147,6 @@ namespace QuanLyQuanCaPhe.UserControls
                 cboBanPhieu.DataSource = dt;
                 cboBanPhieu.DisplayMember = "HienThi";
                 cboBanPhieu.ValueMember = "MaPhieu";
-
                 if (_maPhieu != "")
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)
@@ -167,8 +161,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh sách bàn đang mở: " + ex.Message, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải danh sách bàn đang mở: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -180,7 +173,6 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (_dangTaiBan == true || cboBanPhieu.SelectedItem == null)
                 return;
-
             DataRowView drv = cboBanPhieu.SelectedItem as DataRowView;
             if (drv == null)
                 return;
@@ -198,7 +190,6 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void LoadThongTinPhieu()
         {
-            // Hiển thị phiên ca đang mở và tên thu ngân
             ShiftInfo ca = ShiftService.GetCurrentShift();
             if (ca == null)
             {
@@ -270,8 +261,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải thông tin hóa đơn: " + ex.Message, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải thông tin hóa đơn: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -286,11 +276,9 @@ namespace QuanLyQuanCaPhe.UserControls
                 lblTongTien.Text = "TỔNG TIỀN: 0 đ";
                 return;
             }
-
             try
             {
                 DataTable dt = InvoiceService.LayChiTietThanhToan(_maPhieu);
-
                 for (int i = 0; i < dt.Rows.Count; i++)
                 {
                     string tt = dt.Rows[i]["TrangThaiCheBien"].ToString();
@@ -354,8 +342,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải chi tiết món thanh toán: " + ex.Message, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải chi tiết món thanh toán: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -412,15 +399,13 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (_maPhieu == "")
             {
-                MessageBox.Show("Chưa chọn phiếu gọi món để thanh toán!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Chưa chọn phiếu gọi món để thanh toán!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (_coMonChoCheBien == true)
             {
-                MessageBox.Show("Phiếu vẫn còn món 'Chờ chế biến'. Hãy bấm 'Mở lại phiếu gọi món' để xác nhận chế biến hoặc hủy món trước!",
-                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Phiếu vẫn còn món 'Chờ chế biến'. Hãy bấm 'Mở lại phiếu gọi món' để xác nhận chế biến hoặc hủy món trước!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -434,11 +419,9 @@ namespace QuanLyQuanCaPhe.UserControls
 
             if (hoi != DialogResult.Yes)
                 return;
-
             try
             {
                 string maHoaDon = InvoiceService.XacNhanThanhToan(_maPhieu, phuongThuc, UserSession.MaNhanVien);
-
                 _maHoaDon = maHoaDon;
                 _daThanhToan = true;
                 lblMaHoaDon.Text = maHoaDon;
@@ -449,111 +432,146 @@ namespace QuanLyQuanCaPhe.UserControls
                 LoadDanhSachBanDangMo();
                 LoadDanhSachHoaDon();
 
-                MessageBox.Show("Thanh toán thành công! Mã hóa đơn: " + maHoaDon + ".\nBàn đã được chuyển về Trống.",
-                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Thanh toán thành công! Mã hóa đơn: " + maHoaDon + ".\nBàn đã được chuyển về Trống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể thanh toán: " + ex.Message, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không thể thanh toán: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        // Xem trước / In hóa đơn bằng PrintDocument và PrintPreviewDialog
         private void btnInHoaDon_Click(object sender, EventArgs e)
         {
             if (_maPhieu == "" || dgvChiTietMon.Rows.Count == 0)
             {
-                MessageBox.Show("Chưa có dữ liệu hóa đơn để in!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Chưa có dữ liệu hóa đơn để xuất!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            PrintDocument doc = new PrintDocument();
-            doc.PrintPage += Doc_PrintPage;
-
-            PrintPreviewDialog preview = new PrintPreviewDialog();
-            preview.Document = doc;
-            preview.Width = 700;
-            preview.Height = 600;
-            preview.ShowDialog();
-        }
-
-        private void Doc_PrintPage(object sender, PrintPageEventArgs e)
-        {
-            Graphics g = e.Graphics;
-            Font fontTieuDe = new Font("Segoe UI", 16F, FontStyle.Bold);
-            Font fontDam = new Font("Segoe UI", 10F, FontStyle.Bold);
-            Font fontThuong = new Font("Segoe UI", 10F, FontStyle.Regular);
-            Brush co = Brushes.Black;
-
-            int x = 60;
-            int y = 50;
-
-            g.DrawString("AURA COFFEE", fontTieuDe, co, x + 150, y);
-            y += 32;
-
-            if (_daThanhToan == true)
-                g.DrawString("HÓA ĐƠN THANH TOÁN", fontDam, co, x + 145, y);
-            else
-                g.DrawString("PHIẾU TẠM TÍNH", fontDam, co, x + 165, y);
-            y += 30;
-
-            if (_maHoaDon != "")
+            try
             {
-                g.DrawString("Mã hóa đơn: " + _maHoaDon, fontThuong, co, x, y);
-                y += 22;
-            }
+                SaveFileDialog save = new SaveFileDialog();
 
-            g.DrawString("Mã phiếu: " + _maPhieu + "    -    Bàn: " + _tenBan, fontThuong, co, x, y);
-            y += 22;
-            g.DrawString("Thu ngân: " + UserSession.TenNhanVien, fontThuong, co, x, y);
-            y += 22;
-            g.DrawString("Thời gian in: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm"), fontThuong, co, x, y);
-            y += 22;
-            g.DrawString("Phương thức: " + LayTenPhuongThucDangChon(), fontThuong, co, x, y);
-            y += 26;
+                save.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
+                save.Title = "Xuất hóa đơn ra Excel";
+                save.FileName = "HoaDon_" + (_maHoaDon != "" ? _maHoaDon : _maPhieu) + ".xlsx";
 
-            g.DrawLine(Pens.Black, x, y, x + 500, y);
-            y += 8;
+                if (save.ShowDialog() != DialogResult.OK)
+                    return;
 
-            g.DrawString("Tên món", fontDam, co, x, y);
-            g.DrawString("SL", fontDam, co, x + 280, y);
-            g.DrawString("Đơn giá", fontDam, co, x + 335, y);
-            g.DrawString("Thành tiền", fontDam, co, x + 425, y);
-            y += 24;
-
-            g.DrawLine(Pens.Black, x, y, x + 500, y);
-            y += 8;
-
-            DataTable dt = dgvChiTietMon.DataSource as DataTable;
-            if (dt != null)
-            {
-                for (int i = 0; i < dt.Rows.Count; i++)
+                // Tạo file Excel
+                using (XLWorkbook workbook = new XLWorkbook())
                 {
-                    if (dt.Rows[i]["TrangThaiCheBien"].ToString() != "DA_CHE_BIEN")
-                        continue;
+                    IXLWorksheet ws = workbook.Worksheets.Add("HoaDon");
 
-                    string tenMon = dt.Rows[i]["TenMon"].ToString();
-                    int sl = Convert.ToInt32(dt.Rows[i]["SoLuong"]);
-                    decimal donGia = Convert.ToDecimal(dt.Rows[i]["DonGia"]);
-                    decimal thanhTien = Convert.ToDecimal(dt.Rows[i]["ThanhTien"]);
+                    // Tiêu đề
+                    ws.Cell("A1").Value = "AURA COFFEE";
+                    ws.Range("A1:E1").Merge();
 
-                    g.DrawString(tenMon, fontThuong, co, x, y);
-                    g.DrawString(sl.ToString(), fontThuong, co, x + 285, y);
-                    g.DrawString(donGia.ToString("#,##0"), fontThuong, co, x + 335, y);
-                    g.DrawString(thanhTien.ToString("#,##0"), fontThuong, co, x + 425, y);
-                    y += 22;
+                    ws.Cell("A1").Style.Font.Bold = true;
+                    ws.Cell("A1").Style.Font.FontSize = 18;
+                    ws.Cell("A1").Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                    ws.Cell("A2").Value = "HÓA ĐƠN THANH TOÁN";
+                    ws.Range("A2:E2").Merge();
+
+                    ws.Cell("A2").Style.Font.Bold = true;
+                    ws.Cell("A2").Style.Font.FontSize = 14;
+                    ws.Cell("A2").Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                    // Thông tin hóa đơn
+                    ws.Cell("A4").Value = "Mã hóa đơn:";
+                    ws.Cell("B4").Value = _maHoaDon;
+
+                    ws.Cell("A5").Value = "Mã phiếu:";
+                    ws.Cell("B5").Value = _maPhieu;
+
+                    ws.Cell("A6").Value = "Bàn:";
+                    ws.Cell("B6").Value = _tenBan;
+
+                    ws.Cell("A7").Value = "Thu ngân:";
+                    ws.Cell("B7").Value = UserSession.TenNhanVien;
+
+                    ws.Cell("A8").Value = "Ngày xuất hóa đơn:";
+                    ws.Cell("B8").Value = DateTime.Now.ToString("dd/MM/yyyy");
+
+                    ws.Cell("A9").Value = "Thời gian xuất:";
+                    ws.Cell("B9").Value = DateTime.Now.ToString("HH:mm:ss");
+
+                    ws.Cell("A10").Value = "Phương thức thanh toán:";
+                    ws.Cell("B10").Value = LayTenPhuongThucDangChon();
+
+                    // Tiêu đề các cột
+                    int dong = 12;
+
+                    ws.Cell(dong, 1).Value = "STT";
+                    ws.Cell(dong, 2).Value = "Tên món";
+                    ws.Cell(dong, 3).Value = "Số lượng";
+                    ws.Cell(dong, 4).Value = "Đơn giá";
+                    ws.Cell(dong, 5).Value = "Thành tiền";
+
+                    // Định dạng tiêu đề bảng
+                    var header = ws.Range(dong, 1, dong, 5);
+                    header.Style.Font.Bold = true;
+                    header.Style.Fill.BackgroundColor = XLColor.LightGray;
+                    header.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    header.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    header.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+                    // Lấy dữ liệu chi tiết món, chỉ lấy món đã chế biến
+                    DataTable dt = dgvChiTietMon.DataSource as DataTable;
+
+                    int stt = 1;
+                    dong++;
+
+                    if (dt != null)
+                    {
+                        for (int i = 0; i < dt.Rows.Count; i++)
+                        {
+                            if (dt.Rows[i]["TrangThaiCheBien"].ToString() != "DA_CHE_BIEN")
+                                continue;
+
+                            ws.Cell(dong, 1).Value = stt;
+                            ws.Cell(dong, 2).Value = dt.Rows[i]["TenMon"].ToString();
+                            ws.Cell(dong, 3).Value = Convert.ToInt32(dt.Rows[i]["SoLuong"]);
+                            ws.Cell(dong, 4).Value = Convert.ToDecimal(dt.Rows[i]["DonGia"]);
+                            ws.Cell(dong, 5).Value = Convert.ToDecimal(dt.Rows[i]["ThanhTien"]);
+
+                            // Định dạng tiền
+                            ws.Cell(dong, 4).Style.NumberFormat.Format = "#,##0";
+                            ws.Cell(dong, 5).Style.NumberFormat.Format = "#,##0";
+
+                            // Kẻ viền
+                            ws.Range(dong, 1, dong, 5).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                            ws.Range(dong, 1, dong, 5).Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+                            stt++;
+                            dong++;
+                        }
+                    }
+
+                    // Tổng tiền
+                    dong++;
+
+                    ws.Cell(dong, 4).Value = "TỔNG TIỀN:";
+                    ws.Cell(dong, 5).Value = _tongTienThanhToan;
+                    ws.Cell(dong, 4).Style.Font.Bold = true;
+                    ws.Cell(dong, 5).Style.Font.Bold = true;
+                    ws.Cell(dong, 5).Style.NumberFormat.Format = "#,##0";
+
+                    // Tự động điều chỉnh độ rộng cột
+                    ws.Columns().AdjustToContents();
+
+                    // Lưu file
+                    workbook.SaveAs(save.FileName);
                 }
+
+                MessageBox.Show(
+                    "Xuất hóa đơn Excel thành công!\nĐường dẫn: " + save.FileName,
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
-            y += 6;
-            g.DrawLine(Pens.Black, x, y, x + 500, y);
-            y += 12;
-
-            g.DrawString("TỔNG CỘNG: " + _tongTienThanhToan.ToString("#,##0") + " đ", fontDam, co, x + 260, y);
-            y += 36;
-            g.DrawString("Cảm ơn quý khách và hẹn gặp lại!", fontThuong, co, x + 130, y);
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi xuất hóa đơn Excel: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // Tải danh sách hóa đơn ở tab Tra cứu hóa đơn
@@ -568,8 +586,7 @@ namespace QuanLyQuanCaPhe.UserControls
 
             if (dtbTuNgay.Value.Date > dtbDenNgay.Value.Date)
             {
-                MessageBox.Show("Từ ngày không được lớn hơn Đến ngày!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Từ ngày không được lớn hơn Đến ngày!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -584,8 +601,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 if (cboTrangThaiHD.SelectedValue != null && !(cboTrangThaiHD.SelectedValue is DataRowView))
                     trangThai = cboTrangThaiHD.SelectedValue.ToString();
 
-                DataTable dt = InvoiceService.TimKiemHoaDon(
-                    maHD, dtbTuNgay.Value, dtbDenNgay.Value, phuongThuc, trangThai);
+                DataTable dt = InvoiceService.TimKiemHoaDon(maHD, dtbTuNgay.Value, dtbDenNgay.Value, phuongThuc, trangThai);
 
                 dvgHoaDon.DataSource = dt;
 
@@ -622,8 +638,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tìm kiếm hóa đơn: " + ex.Message, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tìm kiếm hóa đơn: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -671,8 +686,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải chi tiết hóa đơn: " + ex.Message, "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải chi tiết hóa đơn: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
