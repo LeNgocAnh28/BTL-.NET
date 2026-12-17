@@ -36,10 +36,10 @@
             this.pnlNoiDung = new System.Windows.Forms.Panel();
             this.pnlTheDangNhap = new System.Windows.Forms.Panel();
             this.tlpDangNhap = new System.Windows.Forms.TableLayoutPanel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblTieuDe = new System.Windows.Forms.Label();
+            this.lblTenDangNhap = new System.Windows.Forms.Label();
             this.txtTenDangNhap = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblMatKhau = new System.Windows.Forms.Label();
             this.txtMatKhau = new System.Windows.Forms.TextBox();
             this.chkHienMatKhau = new System.Windows.Forms.CheckBox();
             this.btnDangNhap = new System.Windows.Forms.Button();
@@ -136,10 +136,10 @@
             this.tlpDangNhap.ColumnCount = 2;
             this.tlpDangNhap.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tlpDangNhap.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tlpDangNhap.Controls.Add(this.label1, 0, 0);
-            this.tlpDangNhap.Controls.Add(this.label2, 0, 1);
+            this.tlpDangNhap.Controls.Add(this.lblTieuDe, 0, 0);
+            this.tlpDangNhap.Controls.Add(this.lblTenDangNhap, 0, 1);
             this.tlpDangNhap.Controls.Add(this.txtTenDangNhap, 0, 2);
-            this.tlpDangNhap.Controls.Add(this.label3, 0, 3);
+            this.tlpDangNhap.Controls.Add(this.lblMatKhau, 0, 3);
             this.tlpDangNhap.Controls.Add(this.txtMatKhau, 0, 4);
             this.tlpDangNhap.Controls.Add(this.chkHienMatKhau, 0, 5);
             this.tlpDangNhap.Controls.Add(this.btnDangNhap, 0, 6);
@@ -158,33 +158,33 @@
             this.tlpDangNhap.Size = new System.Drawing.Size(340, 248);
             this.tlpDangNhap.TabIndex = 0;
             // 
-            // label1
+            // lblTieuDe
             // 
-            this.tlpDangNhap.SetColumnSpan(this.label1, 2);
-            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Margin = new System.Windows.Forms.Padding(0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(340, 42);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "ĐĂNG NHẬP";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.tlpDangNhap.SetColumnSpan(this.lblTieuDe, 2);
+            this.lblTieuDe.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
+            this.lblTieuDe.Location = new System.Drawing.Point(0, 0);
+            this.lblTieuDe.Margin = new System.Windows.Forms.Padding(0);
+            this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Size = new System.Drawing.Size(340, 42);
+            this.lblTieuDe.TabIndex = 0;
+            this.lblTieuDe.Text = "ĐĂNG NHẬP";
+            this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label2
+            // lblTenDangNhap
             // 
-            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.label2.AutoSize = true;
-            this.tlpDangNhap.SetColumnSpan(this.label2, 2);
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.label2.Location = new System.Drawing.Point(0, 51);
-            this.label2.Margin = new System.Windows.Forms.Padding(0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(104, 17);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Tên đăng nhập:";
+            this.lblTenDangNhap.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblTenDangNhap.AutoSize = true;
+            this.tlpDangNhap.SetColumnSpan(this.lblTenDangNhap, 2);
+            this.lblTenDangNhap.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenDangNhap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
+            this.lblTenDangNhap.Location = new System.Drawing.Point(0, 51);
+            this.lblTenDangNhap.Margin = new System.Windows.Forms.Padding(0);
+            this.lblTenDangNhap.Name = "lblTenDangNhap";
+            this.lblTenDangNhap.Size = new System.Drawing.Size(104, 17);
+            this.lblTenDangNhap.TabIndex = 1;
+            this.lblTenDangNhap.Text = "Tên đăng nhập:";
             // 
             // txtTenDangNhap
             // 
@@ -198,19 +198,19 @@
             this.txtTenDangNhap.Size = new System.Drawing.Size(340, 25);
             this.txtTenDangNhap.TabIndex = 0;
             // 
-            // label3
+            // lblMatKhau
             // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.label3.AutoSize = true;
-            this.tlpDangNhap.SetColumnSpan(this.label3, 2);
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.label3.Location = new System.Drawing.Point(0, 113);
-            this.label3.Margin = new System.Windows.Forms.Padding(0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(70, 17);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Mật khẩu:";
+            this.lblMatKhau.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblMatKhau.AutoSize = true;
+            this.tlpDangNhap.SetColumnSpan(this.lblMatKhau, 2);
+            this.lblMatKhau.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMatKhau.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
+            this.lblMatKhau.Location = new System.Drawing.Point(0, 113);
+            this.lblMatKhau.Margin = new System.Windows.Forms.Padding(0);
+            this.lblMatKhau.Name = "lblMatKhau";
+            this.lblMatKhau.Size = new System.Drawing.Size(70, 17);
+            this.lblMatKhau.TabIndex = 2;
+            this.lblMatKhau.Text = "Mật khẩu:";
             // 
             // txtMatKhau
             // 
@@ -306,9 +306,9 @@
         private System.Windows.Forms.Panel pnlNoiDung;
         private System.Windows.Forms.Panel pnlTheDangNhap;
         private System.Windows.Forms.TableLayoutPanel tlpDangNhap;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblTieuDe;
+        private System.Windows.Forms.Label lblTenDangNhap;
+        private System.Windows.Forms.Label lblMatKhau;
         private System.Windows.Forms.TextBox txtTenDangNhap;
         private System.Windows.Forms.TextBox txtMatKhau;
         private System.Windows.Forms.CheckBox chkHienMatKhau;
