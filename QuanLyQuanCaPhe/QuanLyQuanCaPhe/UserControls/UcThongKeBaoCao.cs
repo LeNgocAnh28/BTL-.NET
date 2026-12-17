@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Printing;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using QuanLyQuanCaPhe.Functions;
+using ClosedXML.Excel;
 
 namespace QuanLyQuanCaPhe.UserControls
 {
@@ -13,13 +13,7 @@ namespace QuanLyQuanCaPhe.UserControls
     {
         private ThongKeBaoCaoService thongKeService;
 
-        // Biến dùng chung để in báo cáo bằng PrintDocument
-        private DataGridView dgvCanIn = null;
-        private string tieuDeBaoCaoIn = "";
-        private string dieuKienLocIn = "";
-        private string tongHopIn = "";
-        private int dongDangIn = 0;
-
+        
         public UcThongKeBaoCao()
         {
             InitializeComponent();
@@ -827,175 +821,119 @@ namespace QuanLyQuanCaPhe.UserControls
 
             InBaoCao(DataGridViewNLSaphet, "BÁO CÁO TỒN KHO NGUYÊN LIỆU", dieuKien, tongHop);
         }
+
         private void InBaoCao(DataGridView dgv, string tieuDe, string dieuKien, string tongHop)
         {
             if (dgv == null || dgv.Rows.Count == 0)
             {
-                MessageBox.Show("Chưa có dữ liệu báo cáo để in! Bạn hãy bấm Thống kê / Lọc trước.",
+                MessageBox.Show("Chưa có dữ liệu báo cáo để xuất!",
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            dgvCanIn = dgv;
-            tieuDeBaoCaoIn = tieuDe;
-            dieuKienLocIn = dieuKien;
-            tongHopIn = tongHop;
-            dongDangIn = 0;
-
-            PrintDocument doc = new PrintDocument();
-            doc.DefaultPageSettings.Landscape = true;
-            doc.BeginPrint += Doc_BeginPrint;
-            doc.PrintPage += Doc_PrintPage;
-
-            PrintPreviewDialog preview = new PrintPreviewDialog();
-            preview.Document = doc;
-            preview.Width = 900;
-            preview.Height = 650;
-            preview.ShowDialog();
-        }
-
-        private void Doc_BeginPrint(object sender, PrintEventArgs e)
-        {
-            dongDangIn = 0;
-        }
-
-        private void Doc_PrintPage(object sender, PrintPageEventArgs e)
-        {
-            if (dgvCanIn == null)
-                return;
-
-            Graphics g = e.Graphics;
-            int leTrai = e.MarginBounds.Left;
-            int leTren = e.MarginBounds.Top;
-            int chieuRongTrang = e.MarginBounds.Width;
-            int dayTrang = e.MarginBounds.Bottom;
-            int y = leTren;
-
-            // Lấy danh sách các cột đang hiển thị trên bảng
-            List<DataGridViewColumn> dsCot = new List<DataGridViewColumn>();
-            int tongDoRongCot = 0;
-            for (int i = 0; i < dgvCanIn.Columns.Count; i++)
+            try
             {
-                if (dgvCanIn.Columns[i].Visible)
+                SaveFileDialog save = new SaveFileDialog();
+                save.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
+                save.Title = "Xuất báo cáo ra Excel";
+                save.FileName = "BaoCao_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".xlsx";
+
+                if (save.ShowDialog() != DialogResult.OK)
+                    return;
+
+                using (XLWorkbook workbook = new XLWorkbook())
                 {
-                    dsCot.Add(dgvCanIn.Columns[i]);
-                    tongDoRongCot += dgvCanIn.Columns[i].Width;
+                    IXLWorksheet ws = workbook.Worksheets.Add("BaoCao");
+
+                    int soCot = 0;
+                    foreach (DataGridViewColumn cot in dgv.Columns)
+                        if (cot.Visible) soCot++;
+
+                    // Tiêu đề báo cáo
+                    ws.Cell(1, 1).Value = "AURA COFFEE SHOP";
+                    ws.Range(1, 1, 1, soCot).Merge();
+                    ws.Cell(1, 1).Style.Font.Bold = true;
+                    ws.Cell(1, 1).Style.Font.FontSize = 18;
+                    ws.Cell(1, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                    ws.Cell(2, 1).Value = tieuDe;
+                    ws.Range(2, 1, 2, soCot).Merge();
+                    ws.Cell(2, 1).Style.Font.Bold = true;
+                    ws.Cell(2, 1).Style.Font.FontSize = 14;
+                    ws.Cell(2, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                    // Thông tin báo cáo
+                    ws.Cell("A4").Value = "Ngày xuất:";
+                    ws.Cell("B4").Value = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+
+                    ws.Cell("A5").Value = "Người lập:";
+                    ws.Cell("B5").Value = UserSession.TenNhanVien;
+
+                    ws.Cell("A6").Value = "Điều kiện lọc:";
+                    ws.Cell("B6").Value = dieuKien;
+
+                    ws.Cell("A7").Value = "Tổng hợp:";
+                    ws.Cell("B7").Value = tongHop;
+
+                    // Xuất tên cột
+                    int dong = 9;
+                    int cotExcel = 1;
+
+                    foreach (DataGridViewColumn cot in dgv.Columns)
+                    {
+                        if (cot.Visible)
+                        {
+                            ws.Cell(dong, cotExcel).Value = cot.HeaderText;
+                            cotExcel++;
+                        }
+                    }
+
+                    var header = ws.Range(dong, 1, dong, soCot);
+                    header.Style.Font.Bold = true;
+                    header.Style.Fill.BackgroundColor = XLColor.LightGray;
+                    header.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    header.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    header.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+                    // Xuất dữ liệu
+                    dong++;
+
+                    foreach (DataGridViewRow row in dgv.Rows)
+                    {
+                        if (row.IsNewRow) continue;
+
+                        cotExcel = 1;
+
+                        foreach (DataGridViewColumn cot in dgv.Columns)
+                        {
+                            if (!cot.Visible) continue;
+
+                            object giaTri = row.Cells[cot.Index].FormattedValue;
+                            ws.Cell(dong, cotExcel).Value = giaTri == null ? "" : giaTri.ToString();
+
+                            cotExcel++;
+                        }
+
+                        dong++;
+                    }
+
+                    // Kẻ viền và căn chỉnh cột
+                    ws.Range(9, 1, dong - 1, soCot).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Range(9, 1, dong - 1, soCot).Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+                    ws.Columns().AdjustToContents();
+
+                    workbook.SaveAs(save.FileName);
                 }
+
+                MessageBox.Show("Xuất báo cáo Excel thành công!\nĐường dẫn: " + save.FileName,
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
-            if (dsCot.Count == 0 || tongDoRongCot == 0)
-                return;
-
-            using (Font fontQuan = new Font("Segoe UI", 14F, FontStyle.Bold))
-            using (Font fontTieuDe = new Font("Segoe UI", 13F, FontStyle.Bold))
-            using (Font fontDam = new Font("Segoe UI", 9.5F, FontStyle.Bold))
-            using (Font fontThuong = new Font("Segoe UI", 9.5F, FontStyle.Regular))
-            using (StringFormat formatCanGiua = new StringFormat())
-            using (StringFormat formatO = new StringFormat())
+            catch (Exception ex)
             {
-                formatCanGiua.Alignment = StringAlignment.Center;
-                formatO.Alignment = StringAlignment.Near;
-                formatO.LineAlignment = StringAlignment.Center;
-                formatO.Trimming = StringTrimming.EllipsisCharacter;
-                formatO.FormatFlags = StringFormatFlags.NoWrap;
-
-                // Phần đầu trang chỉ vẽ ở trang đầu tiên
-                if (dongDangIn == 0)
-                {
-                    g.DrawString("AURA COFFEE SHOP", fontQuan, Brushes.Black,
-                        new RectangleF(leTrai, y, chieuRongTrang, 28), formatCanGiua);
-                    y += 28;
-
-                    g.DrawString(tieuDeBaoCaoIn, fontTieuDe, Brushes.Black,
-                        new RectangleF(leTrai, y, chieuRongTrang, 26), formatCanGiua);
-                    y += 32;
-
-                    string nguoiLap = "Admin";
-                    if (!string.IsNullOrEmpty(UserSession.TenNhanVien))
-                        nguoiLap = UserSession.TenNhanVien;
-                    g.DrawString("Ngày in: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm") + "    |    Người lập: " + nguoiLap,
-                        fontThuong, Brushes.Black, leTrai, y);
-                    y += 22;
-
-                    g.DrawString(dieuKienLocIn, fontThuong, Brushes.Black, leTrai, y);
-                    y += 22;
-
-                    g.DrawString(tongHopIn, fontDam, Brushes.Black, leTrai, y);
-                    y += 28;
-                }
-
-                // Tính chiều rộng từng cột theo tỷ lệ trên trang A4 ngang
-                int[] doRongCot = new int[dsCot.Count];
-                int tongDaChia = 0;
-                for (int c = 0; c < dsCot.Count; c++)
-                {
-                    if (c == dsCot.Count - 1)
-                        doRongCot[c] = chieuRongTrang - tongDaChia;
-                    else
-                    {
-                        doRongCot[c] = (int)((double)dsCot[c].Width / tongDoRongCot * chieuRongTrang);
-                        tongDaChia += doRongCot[c];
-                    }
-                }
-
-                // Vẽ hàng tiêu đề bảng
-                int chieuCaoHeader = 30;
-                int xHienTai = leTrai;
-                g.FillRectangle(Brushes.WhiteSmoke, leTrai, y, chieuRongTrang, chieuCaoHeader);
-                for (int c = 0; c < dsCot.Count; c++)
-                {
-                    Rectangle oHeader = new Rectangle(xHienTai, y, doRongCot[c], chieuCaoHeader);
-                    g.DrawRectangle(Pens.Black, oHeader);
-                    Rectangle oChu = new Rectangle(oHeader.X + 4, oHeader.Y, oHeader.Width - 8, oHeader.Height);
-                    g.DrawString(dsCot[c].HeaderText, fontDam, Brushes.Black, oChu, formatO);
-                    xHienTai += doRongCot[c];
-                }
-                y += chieuCaoHeader;
-
-                // Vẽ từng dòng dữ liệu và tự động sang trang nếu hết chỗ
-                int chieuCaoDong = 26;
-                while (dongDangIn < dgvCanIn.Rows.Count)
-                {
-                    if (y + chieuCaoDong > dayTrang - 40)
-                    {
-                        e.HasMorePages = true;
-                        return;
-                    }
-
-                    DataGridViewRow dong = dgvCanIn.Rows[dongDangIn];
-                    xHienTai = leTrai;
-
-                    for (int c = 0; c < dsCot.Count; c++)
-                    {
-                        Rectangle oData = new Rectangle(xHienTai, y, doRongCot[c], chieuCaoDong);
-                        g.DrawRectangle(Pens.Gray, oData);
-
-                        object giaTri = dong.Cells[dsCot[c].Index].FormattedValue;
-                        string chu = "";
-                        if (giaTri != null)
-                            chu = giaTri.ToString();
-                        Rectangle oChu = new Rectangle(oData.X + 4, oData.Y, oData.Width - 8, oData.Height);
-                        g.DrawString(chu, fontThuong, Brushes.Black, oChu, formatO);
-
-                        xHienTai += doRongCot[c];
-                    }
-
-                    y += chieuCaoDong;
-                    dongDangIn++;
-                }
-
-                // Phần chữ ký ở cuối trang cuối
-                if (y + 60 <= dayTrang)
-                {
-                    y += 20;
-                    g.DrawString("Ngày " + DateTime.Now.ToString("dd") + " tháng " + DateTime.Now.ToString("MM") + " năm " + DateTime.Now.ToString("yyyy"),
-                        fontThuong, Brushes.Black, leTrai + chieuRongTrang - 220, y);
-                    y += 20;
-                    g.DrawString("Người lập báo cáo", fontDam, Brushes.Black, leTrai + chieuRongTrang - 190, y);
-                }
+                MessageBox.Show("Lỗi xuất báo cáo Excel: " + ex.Message,
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            e.HasMorePages = false;
         }
+
     }
 }

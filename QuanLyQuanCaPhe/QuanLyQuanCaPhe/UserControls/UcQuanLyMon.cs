@@ -44,7 +44,7 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 CauHinhBang(DataGridViewDanhSach);
                 CauHinhBang(DataGridViewDSNhommon);
-                CauHinhBang(dataGridView1);
+                CauHinhBang(DataGridViewDSCongthuc);
 
                 PhanQuyenGiaoDien();
                 LoadDanhSachNhomMon();
@@ -676,34 +676,34 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 DataTable tblCongThuc = recipeService.GetRecipeByMaMon(maMonDangChon, UserSession.MaVaiTro);
 
-                dataGridView1.DataSource = null;
-                dataGridView1.Columns.Clear();
-                dataGridView1.AutoGenerateColumns = true;
-                dataGridView1.DataSource = tblCongThuc;
-                CauHinhBang(dataGridView1);
+                DataGridViewDSCongthuc.DataSource = null;
+                DataGridViewDSCongthuc.Columns.Clear();
+                DataGridViewDSCongthuc.AutoGenerateColumns = true;
+                DataGridViewDSCongthuc.DataSource = tblCongThuc;
+                CauHinhBang(DataGridViewDSCongthuc);
 
-                if (dataGridView1.Columns["MaCongThuc"] != null) dataGridView1.Columns["MaCongThuc"].Visible = false;
-                if (dataGridView1.Columns["MaMon"] != null) dataGridView1.Columns["MaMon"].Visible = false;
-                if (dataGridView1.Columns["TenMon"] != null) dataGridView1.Columns["TenMon"].Visible = false;
-                if (dataGridView1.Columns["MaNguyenLieu"] != null) dataGridView1.Columns["MaNguyenLieu"].Visible = false;
-                if (dataGridView1.Columns["TrangThaiSuDung"] != null) dataGridView1.Columns["TrangThaiSuDung"].Visible = false;
-                if (dataGridView1.Columns["SoLuongTon"] != null) dataGridView1.Columns["SoLuongTon"].Visible = false;
+                if (DataGridViewDSCongthuc.Columns["MaCongThuc"] != null) DataGridViewDSCongthuc.Columns["MaCongThuc"].Visible = false;
+                if (DataGridViewDSCongthuc.Columns["MaMon"] != null) DataGridViewDSCongthuc.Columns["MaMon"].Visible = false;
+                if (DataGridViewDSCongthuc.Columns["TenMon"] != null) DataGridViewDSCongthuc.Columns["TenMon"].Visible = false;
+                if (DataGridViewDSCongthuc.Columns["MaNguyenLieu"] != null) DataGridViewDSCongthuc.Columns["MaNguyenLieu"].Visible = false;
+                if (DataGridViewDSCongthuc.Columns["TrangThaiSuDung"] != null) DataGridViewDSCongthuc.Columns["TrangThaiSuDung"].Visible = false;
+                if (DataGridViewDSCongthuc.Columns["SoLuongTon"] != null) DataGridViewDSCongthuc.Columns["SoLuongTon"].Visible = false;
 
-                if (dataGridView1.Columns["TenNguyenLieu"] != null)
+                if (DataGridViewDSCongthuc.Columns["TenNguyenLieu"] != null)
                 {
-                    dataGridView1.Columns["TenNguyenLieu"].HeaderText = "Nguyên liệu";
-                    dataGridView1.Columns["TenNguyenLieu"].FillWeight = 55;
+                    DataGridViewDSCongthuc.Columns["TenNguyenLieu"].HeaderText = "Nguyên liệu";
+                    DataGridViewDSCongthuc.Columns["TenNguyenLieu"].FillWeight = 55;
                 }
-                if (dataGridView1.Columns["DonViTinh"] != null)
+                if (DataGridViewDSCongthuc.Columns["DonViTinh"] != null)
                 {
-                    dataGridView1.Columns["DonViTinh"].HeaderText = "ĐVT";
-                    dataGridView1.Columns["DonViTinh"].FillWeight = 20;
+                    DataGridViewDSCongthuc.Columns["DonViTinh"].HeaderText = "ĐVT";
+                    DataGridViewDSCongthuc.Columns["DonViTinh"].FillWeight = 20;
                 }
-                if (dataGridView1.Columns["DinhLuong"] != null)
+                if (DataGridViewDSCongthuc.Columns["DinhLuong"] != null)
                 {
-                    dataGridView1.Columns["DinhLuong"].HeaderText = "Định lượng";
-                    dataGridView1.Columns["DinhLuong"].DefaultCellStyle.Format = "0.###";
-                    dataGridView1.Columns["DinhLuong"].FillWeight = 25;
+                    DataGridViewDSCongthuc.Columns["DinhLuong"].HeaderText = "Định lượng";
+                    DataGridViewDSCongthuc.Columns["DinhLuong"].DefaultCellStyle.Format = "0.###";
+                    DataGridViewDSCongthuc.Columns["DinhLuong"].FillWeight = 25;
                 }
 
                 lblMonDangChon.Text = "Món: " + txtTenMon.Text + " (" + maMonDangChon + ")";
@@ -733,9 +733,9 @@ namespace QuanLyQuanCaPhe.UserControls
                 row["TenHienThi"] = row["TenNguyenLieu"].ToString() + " (" + row["DonViTinh"].ToString() + ")";
             }
 
-            dataGridView1.DataSource = null;
-            dataGridView1.Columns.Clear();
-            dataGridView1.AutoGenerateColumns = false;
+            DataGridViewDSCongthuc.DataSource = null;
+            DataGridViewDSCongthuc.Columns.Clear();
+            DataGridViewDSCongthuc.AutoGenerateColumns = false;
 
             DataGridViewComboBoxColumn colNguyenLieu = new DataGridViewComboBoxColumn();
             colNguyenLieu.Name = "colNguyenLieu";
@@ -745,7 +745,7 @@ namespace QuanLyQuanCaPhe.UserControls
             colNguyenLieu.DisplayMember = "TenHienThi";
             colNguyenLieu.ValueMember = "MaNguyenLieu";
             colNguyenLieu.FillWeight = 75;
-            dataGridView1.Columns.Add(colNguyenLieu);
+            DataGridViewDSCongthuc.Columns.Add(colNguyenLieu);
 
             DataGridViewTextBoxColumn colDinhLuong = new DataGridViewTextBoxColumn();
             colDinhLuong.Name = "colDinhLuong";
@@ -753,13 +753,13 @@ namespace QuanLyQuanCaPhe.UserControls
             colDinhLuong.DataPropertyName = "DinhLuong";
             colDinhLuong.DefaultCellStyle.Format = "0.###";
             colDinhLuong.FillWeight = 25;
-            dataGridView1.Columns.Add(colDinhLuong);
+            DataGridViewDSCongthuc.Columns.Add(colDinhLuong);
 
-            CauHinhBang(dataGridView1);
-            dataGridView1.DataSource = tblChiTietCongThuc;
-            dataGridView1.AllowUserToAddRows = true;
-            dataGridView1.AllowUserToDeleteRows = true;
-            dataGridView1.ReadOnly = false;
+            CauHinhBang(DataGridViewDSCongthuc);
+            DataGridViewDSCongthuc.DataSource = tblChiTietCongThuc;
+            DataGridViewDSCongthuc.AllowUserToAddRows = true;
+            DataGridViewDSCongthuc.AllowUserToDeleteRows = true;
+            DataGridViewDSCongthuc.ReadOnly = false;
         }
 
         private void btnTaoCongThuc_Click(object sender, EventArgs e)
@@ -768,9 +768,9 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 try
                 {
-                    dataGridView1.EndEdit();
+                    DataGridViewDSCongthuc.EndEdit();
                     if (tblChiTietCongThuc != null)
-                        dataGridView1.BindingContext[tblChiTietCongThuc].EndCurrentEdit();
+                        DataGridViewDSCongthuc.BindingContext[tblChiTietCongThuc].EndCurrentEdit();
 
                     string maCongThuc = recipeService.SaveRecipe(
                         maMonDangChon, tblChiTietCongThuc, UserSession.MaVaiTro);
@@ -850,9 +850,9 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 try
                 {
-                    dataGridView1.EndEdit();
+                    DataGridViewDSCongthuc.EndEdit();
                     if (tblChiTietCongThuc != null)
-                        dataGridView1.BindingContext[tblChiTietCongThuc].EndCurrentEdit();
+                        DataGridViewDSCongthuc.BindingContext[tblChiTietCongThuc].EndCurrentEdit();
 
                     string maCongThuc = recipeService.SaveRecipe(
                         maMonDangChon, tblChiTietCongThuc, UserSession.MaVaiTro);
@@ -947,7 +947,7 @@ namespace QuanLyQuanCaPhe.UserControls
             if (maMonDangChon != "" && CoQuyenXemCongThuc())
                 TaiCongThucLenBang();
             else
-                dataGridView1.DataSource = null;
+                DataGridViewDSCongthuc.DataSource = null;
         }
         private void ThoatCheDoNhapCongThuc()
         {
@@ -971,7 +971,7 @@ namespace QuanLyQuanCaPhe.UserControls
 
             if (string.IsNullOrEmpty(maMonDangChon))
             {
-                dataGridView1.DataSource = null;
+                DataGridViewDSCongthuc.DataSource = null;
                 lblMonDangChon.Text = "Món:";
                 return;
             }
@@ -1015,7 +1015,7 @@ namespace QuanLyQuanCaPhe.UserControls
             btnSuaCongThuc.Enabled = false;
             btnHuyCongThuc.Enabled = false;
 
-            dataGridView1.DataSource = null;
+            DataGridViewDSCongthuc.DataSource = null;
             lblMonDangChon.Text = "Món:";
             DataGridViewDanhSach.ClearSelection();
         }

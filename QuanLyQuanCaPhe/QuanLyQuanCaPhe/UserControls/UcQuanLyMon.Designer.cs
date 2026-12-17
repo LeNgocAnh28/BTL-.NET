@@ -44,7 +44,7 @@
             this.btnSuaCongThuc = new System.Windows.Forms.Button();
             this.btnHuyCongThuc = new System.Windows.Forms.Button();
             this.tlpNutCongThuc = new System.Windows.Forms.TableLayoutPanel();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.DataGridViewDSCongthuc = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
             this.tpNhomMon = new System.Windows.Forms.TabPage();
             this.tlpNhomMon = new System.Windows.Forms.TableLayoutPanel();
@@ -96,7 +96,7 @@
             this.pnlNoidungCongThuc = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.numGiaBan)).BeginInit();
             this.tlpNutCongThuc.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DataGridViewDSCongthuc)).BeginInit();
             this.panel1.SuspendLayout();
             this.tpNhomMon.SuspendLayout();
             this.tlpNhomMon.SuspendLayout();
@@ -312,17 +312,17 @@
             this.tlpNutCongThuc.Size = new System.Drawing.Size(300, 38);
             this.tlpNutCongThuc.TabIndex = 0;
             // 
-            // dataGridView1
+            // DataGridViewDSCongthuc
             // 
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(4, 42);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 62;
-            this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(300, 524);
-            this.dataGridView1.TabIndex = 8;
+            this.DataGridViewDSCongthuc.BackgroundColor = System.Drawing.Color.White;
+            this.DataGridViewDSCongthuc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DataGridViewDSCongthuc.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.DataGridViewDSCongthuc.Location = new System.Drawing.Point(4, 42);
+            this.DataGridViewDSCongthuc.Name = "DataGridViewDSCongthuc";
+            this.DataGridViewDSCongthuc.RowHeadersWidth = 62;
+            this.DataGridViewDSCongthuc.RowTemplate.Height = 28;
+            this.DataGridViewDSCongthuc.Size = new System.Drawing.Size(300, 524);
+            this.DataGridViewDSCongthuc.TabIndex = 8;
             // 
             // panel1
             // 
@@ -980,7 +980,7 @@
             // 
             // pnlNoidungCongThuc
             // 
-            this.pnlNoidungCongThuc.Controls.Add(this.dataGridView1);
+            this.pnlNoidungCongThuc.Controls.Add(this.DataGridViewDSCongthuc);
             this.pnlNoidungCongThuc.Controls.Add(this.pnlNutCongThuc);
             this.pnlNoidungCongThuc.Controls.Add(this.panel1);
             this.pnlNoidungCongThuc.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1000,7 +1000,7 @@
             this.Size = new System.Drawing.Size(1200, 750);
             ((System.ComponentModel.ISupportInitialize)(this.numGiaBan)).EndInit();
             this.tlpNutCongThuc.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DataGridViewDSCongthuc)).EndInit();
             this.panel1.ResumeLayout(false);
             this.tpNhomMon.ResumeLayout(false);
             this.tlpNhomMon.ResumeLayout(false);
@@ -1061,7 +1061,7 @@
         private System.Windows.Forms.Button btnSuaCongThuc;
         private System.Windows.Forms.Button btnHuyCongThuc;
         private System.Windows.Forms.TableLayoutPanel tlpNutCongThuc;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView DataGridViewDSCongthuc;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TabPage tpNhomMon;
         private System.Windows.Forms.TableLayoutPanel tlpNhomMon;

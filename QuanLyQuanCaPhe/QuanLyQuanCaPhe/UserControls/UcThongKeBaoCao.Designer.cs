@@ -352,7 +352,7 @@
             this.cboTrangThaiHD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboTrangThaiHD.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThaiHD.FormattingEnabled = true;
-            this.cboTrangThaiHD.Location = new System.Drawing.Point(567, 6);
+            this.cboTrangThaiHD.Location = new System.Drawing.Point(567, 3);
             this.cboTrangThaiHD.Name = "cboTrangThaiHD";
             this.cboTrangThaiHD.Size = new System.Drawing.Size(155, 33);
             this.cboTrangThaiHD.TabIndex = 2;
@@ -373,7 +373,7 @@
             this.cboCaLamViecHD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboCaLamViecHD.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCaLamViecHD.FormattingEnabled = true;
-            this.cboCaLamViecHD.Location = new System.Drawing.Point(797, 6);
+            this.cboCaLamViecHD.Location = new System.Drawing.Point(797, 3);
             this.cboCaLamViecHD.Name = "cboCaLamViecHD";
             this.cboCaLamViecHD.Size = new System.Drawing.Size(121, 33);
             this.cboCaLamViecHD.TabIndex = 3;
@@ -394,7 +394,7 @@
             this.cboThuNganHD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboThuNganHD.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboThuNganHD.FormattingEnabled = true;
-            this.cboThuNganHD.Location = new System.Drawing.Point(1016, 6);
+            this.cboThuNganHD.Location = new System.Drawing.Point(1016, 3);
             this.cboThuNganHD.Name = "cboThuNganHD";
             this.cboThuNganHD.Size = new System.Drawing.Size(137, 33);
             this.cboThuNganHD.TabIndex = 4;
@@ -642,7 +642,7 @@
             this.btnInBaoCaoHD.Name = "btnInBaoCaoHD";
             this.btnInBaoCaoHD.Size = new System.Drawing.Size(115, 38);
             this.btnInBaoCaoHD.TabIndex = 7;
-            this.btnInBaoCaoHD.Text = "In báo cáo";
+            this.btnInBaoCaoHD.Text = "In BC";
             this.btnInBaoCaoHD.UseVisualStyleBackColor = true;
             this.btnInBaoCaoHD.Click += new System.EventHandler(this.btnInBaoCaoHD_Click);
             // 
@@ -686,7 +686,7 @@
             this.btnInBaoCaoNL.Name = "btnInBaoCaoNL";
             this.btnInBaoCaoNL.Size = new System.Drawing.Size(115, 38);
             this.btnInBaoCaoNL.TabIndex = 5;
-            this.btnInBaoCaoNL.Text = "In báo cáo";
+            this.btnInBaoCaoNL.Text = "In BC";
             this.btnInBaoCaoNL.UseVisualStyleBackColor = true;
             this.btnInBaoCaoNL.Click += new System.EventHandler(this.btnInBaoCaoNL_Click);
             // 
@@ -868,7 +868,7 @@
             this.cboTrangThaiNL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboTrangThaiNL.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThaiNL.FormattingEnabled = true;
-            this.cboTrangThaiNL.Location = new System.Drawing.Point(926, 6);
+            this.cboTrangThaiNL.Location = new System.Drawing.Point(926, 3);
             this.cboTrangThaiNL.Name = "cboTrangThaiNL";
             this.cboTrangThaiNL.Size = new System.Drawing.Size(227, 33);
             this.cboTrangThaiNL.TabIndex = 2;
@@ -890,7 +890,7 @@
             this.cboNguyenLieuBC.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.cboNguyenLieuBC.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.cboNguyenLieuBC.FormattingEnabled = true;
-            this.cboNguyenLieuBC.Location = new System.Drawing.Point(153, 6);
+            this.cboNguyenLieuBC.Location = new System.Drawing.Point(153, 3);
             this.cboNguyenLieuBC.Name = "cboNguyenLieuBC";
             this.cboNguyenLieuBC.Size = new System.Drawing.Size(306, 33);
             this.cboNguyenLieuBC.TabIndex = 0;
@@ -911,7 +911,7 @@
             this.cboMucCanhBao.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboMucCanhBao.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboMucCanhBao.FormattingEnabled = true;
-            this.cboMucCanhBao.Location = new System.Drawing.Point(603, 6);
+            this.cboMucCanhBao.Location = new System.Drawing.Point(603, 3);
             this.cboMucCanhBao.Name = "cboMucCanhBao";
             this.cboMucCanhBao.Size = new System.Drawing.Size(202, 33);
             this.cboMucCanhBao.TabIndex = 1;
@@ -1039,7 +1039,7 @@
             this.btnInBaoCaoMBC.Name = "btnInBaoCaoMBC";
             this.btnInBaoCaoMBC.Size = new System.Drawing.Size(115, 38);
             this.btnInBaoCaoMBC.TabIndex = 6;
-            this.btnInBaoCaoMBC.Text = "In báo cáo";
+            this.btnInBaoCaoMBC.Text = "In BC";
             this.btnInBaoCaoMBC.UseVisualStyleBackColor = true;
             this.btnInBaoCaoMBC.Click += new System.EventHandler(this.btnInBaoCaoMBC_Click);
             // 
@@ -1280,7 +1280,7 @@
             this.btnInBaoCaoDT.Name = "btnInBaoCaoDT";
             this.btnInBaoCaoDT.Size = new System.Drawing.Size(115, 38);
             this.btnInBaoCaoDT.TabIndex = 6;
-            this.btnInBaoCaoDT.Text = "In báo cáo";
+            this.btnInBaoCaoDT.Text = "In BC";
             this.btnInBaoCaoDT.UseVisualStyleBackColor = true;
             this.btnInBaoCaoDT.Click += new System.EventHandler(this.btnInBaoCaoDT_Click);
             // 
@@ -1310,7 +1310,7 @@
             this.cboCaLamViecDT.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboCaLamViecDT.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCaLamViecDT.FormattingEnabled = true;
-            this.cboCaLamViecDT.Location = new System.Drawing.Point(683, 6);
+            this.cboCaLamViecDT.Location = new System.Drawing.Point(683, 3);
             this.cboCaLamViecDT.Name = "cboCaLamViecDT";
             this.cboCaLamViecDT.Size = new System.Drawing.Size(178, 33);
             this.cboCaLamViecDT.TabIndex = 2;
@@ -1390,7 +1390,7 @@
             this.cboThuNganDT.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboThuNganDT.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboThuNganDT.FormattingEnabled = true;
-            this.cboThuNganDT.Location = new System.Drawing.Point(971, 6);
+            this.cboThuNganDT.Location = new System.Drawing.Point(971, 3);
             this.cboThuNganDT.Name = "cboThuNganDT";
             this.cboThuNganDT.Size = new System.Drawing.Size(182, 33);
             this.cboThuNganDT.TabIndex = 3;
@@ -1597,7 +1597,7 @@
             this.cboNhomMonMBC.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboNhomMonMBC.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboNhomMonMBC.FormattingEnabled = true;
-            this.cboNhomMonMBC.Location = new System.Drawing.Point(706, 6);
+            this.cboNhomMonMBC.Location = new System.Drawing.Point(706, 3);
             this.cboNhomMonMBC.Name = "cboNhomMonMBC";
             this.cboNhomMonMBC.Size = new System.Drawing.Size(202, 33);
             this.cboNhomMonMBC.TabIndex = 2;
@@ -1618,7 +1618,7 @@
             this.cboTopMBC.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboTopMBC.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTopMBC.FormattingEnabled = true;
-            this.cboTopMBC.Location = new System.Drawing.Point(994, 6);
+            this.cboTopMBC.Location = new System.Drawing.Point(994, 3);
             this.cboTopMBC.Name = "cboTopMBC";
             this.cboTopMBC.Size = new System.Drawing.Size(159, 33);
             this.cboTopMBC.TabIndex = 3;
