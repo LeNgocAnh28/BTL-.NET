@@ -215,7 +215,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.cboLoaiCa.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboLoaiCa.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLoaiCa.FormattingEnabled = true;
-            this.cboLoaiCa.Location = new System.Drawing.Point(106, 36);
+            this.cboLoaiCa.Location = new System.Drawing.Point(106, 38);
             this.cboLoaiCa.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
             this.cboLoaiCa.Name = "cboLoaiCa";
             this.cboLoaiCa.Size = new System.Drawing.Size(326, 29);

@@ -50,6 +50,7 @@ namespace QuanLyQuanCaPhe.Forms
 
             this.AcceptButton = btnLuu;
             this.CancelButton = btnHuy;
+            UiTheme.ApplyButtonTheme(this);
         }
 
         // Tạo 1 nhãn + 1 ô nhập mật khẩu, trả về ô nhập

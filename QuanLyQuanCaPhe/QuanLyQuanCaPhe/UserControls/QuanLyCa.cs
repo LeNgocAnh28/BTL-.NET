@@ -17,8 +17,11 @@ namespace QuanLyQuanCaPhe.UserControls
         public QuanLyCa()
         {
             InitializeComponent();
+            UiTheme.ApplyButtonTheme(this);
+
             DinhDangBang(dgvPhienCa);
             DinhDangBang(dgvLoaiCa);
+
         }
 
         private void QuanLyCa_Load(object sender, EventArgs e)

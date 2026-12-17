@@ -23,10 +23,16 @@ namespace QuanLyQuanCaPhe.UserControls
         public NhanVien()
         {
             InitializeComponent();
+            tabNhanVienTaiKhoan.DrawMode = TabDrawMode.Normal;
+
+            UiTheme.ApplyButtonTheme(this);
+
             DinhDangBang(dgvNhanVien);
             DinhDangBang(dgvTaiKhoan);
+
         }
 
+        
         private void NhanVien_Load(object sender, EventArgs e)
         {
             if (this.DesignMode == true)
