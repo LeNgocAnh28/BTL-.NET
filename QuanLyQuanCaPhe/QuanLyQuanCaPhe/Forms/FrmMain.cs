@@ -23,6 +23,7 @@ namespace QuanLyQuanCaPhe.Forms
         public FrmMain()
         {
             InitializeComponent();
+            TaoNutDoiMatKhau();
 
             // Khi Form được mở
             this.Load += FrmMain_Load;
@@ -100,6 +101,25 @@ namespace QuanLyQuanCaPhe.Forms
         }
         private void HienThiNoiDung(string tenUC)
         {
+            // Mỗi lần đổi màn hình, kiểm tra tài khoản còn hợp lệ không (bị khóa, đổi vai trò...)
+            string lyDo;
+            if (AccountService.RefreshSession(out lyDo) == false)
+            {
+                MessageBox.Show(lyDo, "Phiên đăng nhập không còn hợp lệ",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close(); // quay về màn hình đăng nhập
+                return;
+            }
+
+            // Màn hình Nhân sự và Ca làm việc luôn tạo mới để dữ liệu và quyền không bị cũ
+            if ((tenUC == "NhanSu" || tenUC == "CaLamViec") && danhSachUC.ContainsKey(tenUC))
+            {
+                UserControl cu = danhSachUC[tenUC];
+                pnlNoidung.Controls.Remove(cu);
+                cu.Dispose();
+                danhSachUC.Remove(tenUC);
+            }
+
             // Kiểm tra UserControl đã được tạo chưa
             if (!danhSachUC.ContainsKey(tenUC))
             {
@@ -217,6 +237,40 @@ namespace QuanLyQuanCaPhe.Forms
         {
             ChonMenu(btnThongKe);
             HienThiNoiDung("ThongKe");
+        }
+
+        // Nút Đổi mật khẩu (dựng bằng code, cùng kiểu với các nút menu, nằm phía trên nút Đăng xuất)
+        private void TaoNutDoiMatKhau()
+        {
+            Button btn = new Button();
+            btn.Name = "btnDoiMatKhau";
+            btn.Text = "Đổi mật khẩu";
+            btn.Dock = DockStyle.Bottom;
+            btn.Height = 44;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseDownBackColor = btnThongKe.FlatAppearance.MouseDownBackColor;
+            btn.FlatAppearance.MouseOverBackColor = btnThongKe.FlatAppearance.MouseOverBackColor;
+            btn.BackColor = btnThongKe.BackColor;
+            btn.ForeColor = btnThongKe.ForeColor;
+            btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            btn.Cursor = Cursors.Hand;
+            btn.Padding = new Padding(18, 0, 10, 0);
+            btn.TextAlign = ContentAlignment.MiddleLeft;
+            btn.TabStop = false;
+            btn.UseVisualStyleBackColor = false;
+            btn.Click += btnDoiMatKhau_Click;
+
+            pnlSidebar.Controls.Add(btn);
+            pnlSidebar.Controls.SetChildIndex(btn, 0); // nằm sát phía trên khu vực Đăng xuất
+        }
+
+        private void btnDoiMatKhau_Click(object sender, EventArgs e)
+        {
+            using (FrmDoiMatKhau f = new FrmDoiMatKhau())
+            {
+                f.ShowDialog(this);
+            }
         }
 
         private void btnDangXuat_Click(object sender, EventArgs e)

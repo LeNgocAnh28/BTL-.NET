@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Security.Cryptography;
 using QuanLyQuanCaPhe.Data;
 
 namespace QuanLyQuanCaPhe.Functions
@@ -8,7 +9,7 @@ namespace QuanLyQuanCaPhe.Functions
     // Nghiệp vụ tài khoản: cấp tài khoản, đổi vai trò, khóa/mở khóa, đặt lại mật khẩu
     internal static class AccountService
     {
-        private const string AdminRoleId = "VT01";
+        internal const string AdminRoleId = "VT01";
 
         public static DataTable GetAccounts(string keyword, string maVaiTro)
         {
@@ -20,7 +21,7 @@ namespace QuanLyQuanCaPhe.Functions
             if (maVaiTro == null)
                 maVaiTro = "";
 
-            string sql = @"SELECT t.MaTaiKhoan, t.TenDangNhap, t.MatKhau, n.MaNhanVien, n.HoTen, v.TenVaiTro,
+            string sql = @"SELECT t.MaTaiKhoan, t.TenDangNhap, n.MaNhanVien, n.HoTen, v.TenVaiTro,
                                   CASE WHEN t.TrangThaiTaiKhoan = 1 THEN N'Hoạt động' ELSE N'Bị khóa' END AS TrangThai,
                                   t.MaVaiTro, t.TrangThaiTaiKhoan
                            FROM dbo.TaiKhoan t
@@ -148,6 +149,9 @@ namespace QuanLyQuanCaPhe.Functions
                     cmdInsert.ExecuteNonQuery();
 
                     tx.Commit();
+
+                    // Lưu thêm bản mã hóa để admin xem (lỗi cũng không ảnh hưởng việc tạo tài khoản)
+                    LuuBanXemDuoc("MaTaiKhoan = @id", new SqlParameter("@id", maTK), matKhau);
                     return maTK;
                 }
                 catch (SqlException ex)
@@ -229,6 +233,8 @@ namespace QuanLyQuanCaPhe.Functions
                 "UPDATE dbo.TaiKhoan SET MatKhau = @h WHERE MaTaiKhoan = @tk",
                 new SqlParameter("@h", PasswordHelper.HashPassword(matKhauMoi)),
                 new SqlParameter("@tk", maTaiKhoan));
+
+            LuuBanXemDuoc("MaTaiKhoan = @id", new SqlParameter("@id", maTaiKhoan), matKhauMoi);
         }
 
         // Nhân viên tự đổi mật khẩu của mình
@@ -252,10 +258,143 @@ namespace QuanLyQuanCaPhe.Functions
                 "UPDATE dbo.TaiKhoan SET MatKhau = @h WHERE MaNhanVien = @nv",
                 new SqlParameter("@h", PasswordHelper.HashPassword(matKhauMoi)),
                 new SqlParameter("@nv", UserSession.MaNhanVien));
+
+            LuuBanXemDuoc("MaNhanVien = @id", new SqlParameter("@id", UserSession.MaNhanVien), matKhauMoi);
+        }
+
+        // Đối chiếu phiên đăng nhập với CSDL; trả về false nếu tài khoản không còn hợp lệ
+        public static bool RefreshSession(out string lyDo)
+        {
+            lyDo = "";
+            if (UserSession.IsLoggedIn == false)
+            {
+                lyDo = "Bạn chưa đăng nhập.";
+                return false;
+            }
+
+            DataTable dt = DatabaseHelper.GetData(
+                @"SELECT t.TrangThaiTaiKhoan, n.TrangThaiLamViec, t.MaVaiTro
+                  FROM dbo.TaiKhoan t
+                  INNER JOIN dbo.NhanVien n ON n.MaNhanVien = t.MaNhanVien
+                  WHERE t.MaNhanVien = @nv",
+                new SqlParameter("@nv", UserSession.MaNhanVien));
+
+            if (dt.Rows.Count == 0)
+            {
+                lyDo = "Tài khoản của bạn không còn tồn tại.";
+                return false;
+            }
+
+            DataRow r = dt.Rows[0];
+            if (Convert.ToBoolean(r["TrangThaiTaiKhoan"]) == false)
+            {
+                lyDo = "Tài khoản của bạn đã bị khóa.";
+                return false;
+            }
+            if (r["TrangThaiLamViec"].ToString() != EmployeeService.DangLam)
+            {
+                lyDo = "Bạn không còn ở trạng thái đang làm việc.";
+                return false;
+            }
+            if (r["MaVaiTro"].ToString() != UserSession.MaVaiTro)
+            {
+                lyDo = "Vai trò của bạn đã được thay đổi. Vui lòng đăng nhập lại.";
+                return false;
+            }
+            return true;
+        }
+
+        // Dùng ở đầu các thao tác ghi dữ liệu: phiên không hợp lệ thì dừng ngay
+        internal static void RequireValidSession()
+        {
+            string lyDo;
+            if (RefreshSession(out lyDo) == false)
+                throw new Exception(lyDo);
+        }
+
+        // Admin đặt lại mật khẩu ngẫu nhiên, trả về mật khẩu mới để chuyển cho nhân viên
+        public static string ResetPasswordRandom(string maTaiKhoan)
+        {
+            string matKhauMoi = TaoMatKhauNgauNhien(8);
+            ResetPassword(maTaiKhoan, matKhauMoi);
+            return matKhauMoi;
+        }
+
+        private static string TaoMatKhauNgauNhien(int doDai)
+        {
+            // Bỏ các ký tự dễ nhầm: 0/O, 1/l/I
+            const string kyTu = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+            char[] kq = new char[doDai];
+            byte[] buf = new byte[1];
+            int gioiHan = 256 - (256 % kyTu.Length); // bỏ giá trị lệch để phân bố đều
+
+            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
+            {
+                for (int i = 0; i < doDai; i++)
+                {
+                    do { rng.GetBytes(buf); } while (buf[0] >= gioiHan);
+                    kq[i] = kyTu[buf[0] % kyTu.Length];
+                }
+            }
+            return new string(kq);
+        }
+
+        private static bool daKiemTraCot = false;
+
+        // Tự thêm cột lưu bản mật khẩu xem được nếu DB chưa có (chỉ chạy 1 lần mỗi lần mở app)
+        private static void DamBaoCotMatKhauXem()
+        {
+            if (daKiemTraCot)
+                return;
+
+            DatabaseHelper.ExecuteNonQuery(
+                @"IF COL_LENGTH('dbo.TaiKhoan', 'MatKhauMaHoa') IS NULL
+                      ALTER TABLE dbo.TaiKhoan ADD MatKhauMaHoa NVARCHAR(400) NULL;");
+            daKiemTraCot = true;
+        }
+
+        // Lưu bản mã hóa để admin xem. Có lỗi thì bỏ qua, không làm hỏng thao tác chính.
+        // dieuKienWhere chỉ nhận chuỗi cố định do code truyền vào, không nhận dữ liệu người dùng.
+        private static void LuuBanXemDuoc(string dieuKienWhere, SqlParameter thamSoId, string matKhau)
+        {
+            try
+            {
+                DamBaoCotMatKhauXem();
+                DatabaseHelper.ExecuteNonQuery(
+                    "UPDATE dbo.TaiKhoan SET MatKhauMaHoa = @mh WHERE " + dieuKienWhere,
+                    new SqlParameter("@mh", PasswordVault.Encrypt(matKhau)),
+                    thamSoId);
+            }
+            catch
+            {
+                // Tính năng xem mật khẩu chỉ là phụ. Nếu lỗi (không có quyền ALTER...), admin sẽ thấy "(chưa có...)"
+            }
+        }
+
+        // Admin xem mật khẩu hiện tại của tài khoản (null nếu chưa có bản lưu)
+        public static string GetPlainPassword(string maTaiKhoan)
+        {
+            KiemTraQuyenQuanLy(); // chỉ người có quyền quản lý tài khoản mới xem được
+
+            try
+            {
+                object v = DatabaseHelper.ExecuteScalar(
+                    "SELECT MatKhauMaHoa FROM dbo.TaiKhoan WHERE MaTaiKhoan = @tk",
+                    new SqlParameter("@tk", maTaiKhoan));
+
+                if (v == null || v == DBNull.Value)
+                    return null;
+                return PasswordVault.Decrypt(v.ToString());
+            }
+            catch (SqlException)
+            {
+                return null; // DB chưa có cột MatKhauMaHoa
+            }
         }
 
         private static void KiemTraQuyenQuanLy()
         {
+            RequireValidSession();
             if (AuthorizationService.HasPermission(Permission.ManageAccounts) == false)
                 throw new Exception("Bạn không có quyền quản lý tài khoản.");
         }

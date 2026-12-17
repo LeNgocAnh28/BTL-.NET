@@ -86,6 +86,7 @@ namespace QuanLyQuanCaPhe.Functions
                 throw new Exception("Bạn không có quyền mở ca.");
             if (UserSession.IsLoggedIn == false)
                 throw new Exception("Bạn chưa đăng nhập.");
+            AccountService.RequireValidSession();
             if (string.IsNullOrEmpty(maCa))
                 throw new Exception("Vui lòng chọn loại ca cần mở.");
 
@@ -103,8 +104,10 @@ namespace QuanLyQuanCaPhe.Functions
                     + ". Hãy đóng ca này trước khi mở ca mới.");
             }
 
-            object lastClose = DatabaseHelper.ExecuteScalar("SELECT MAX(ThoiGianDong) FROM dbo.PhienCa");
-            if (lastClose != null && lastClose != DBNull.Value && Convert.ToDateTime(lastClose) > DateTime.Now.AddMinutes(1))
+            // So sánh ngay trong SQL để cùng một đồng hồ (giờ server) với lúc đóng/mở ca
+            int dongCaTuongLai = Convert.ToInt32(DatabaseHelper.ExecuteScalar(
+                "SELECT COUNT(1) FROM dbo.PhienCa WHERE ThoiGianDong > DATEADD(MINUTE, 1, GETDATE())"));
+            if (dongCaTuongLai > 0)
                 throw new Exception("Thời gian hệ thống sớm hơn thời điểm đóng ca gần nhất, không thể mở ca mới.");
 
             string id = TaoMaPhienCa(maCa);
@@ -154,6 +157,7 @@ namespace QuanLyQuanCaPhe.Functions
                 throw new Exception("Bạn không có quyền đóng ca.");
             if (UserSession.IsLoggedIn == false)
                 throw new Exception("Bạn chưa đăng nhập.");
+            AccountService.RequireValidSession();
 
             if (maPhienCa == null)
                 maPhienCa = "";
@@ -291,6 +295,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             if (AuthorizationService.HasPermission(Permission.ManageShiftTypes) == false)
                 throw new Exception("Chỉ Admin mới được quản lý danh mục loại ca.");
+            AccountService.RequireValidSession();
         }
     }
 }

@@ -36,7 +36,7 @@ namespace QuanLyQuanCaPhe.UserControls
             dtpNgayVaoLam.CustomFormat = "dd/MM/yyyy";
             dtpNgaySinh.MaxDate = DateTime.Today;
             dtpNgayVaoLam.MaxDate = DateTime.Today;
-            txtMatKhau.UseSystemPasswordChar = true;
+            txtMatKhau.UseSystemPasswordChar = false; // hiện chữ thường để admin xem được
 
             PhanQuyenGiaoDien();
             FillComboVaiTro();
@@ -452,10 +452,11 @@ namespace QuanLyQuanCaPhe.UserControls
             txtMatKhau.TabStop = false;
             txtMatKhau.BackColor = Color.FromArgb(238, 238, 238);
             txtMatKhau.Enabled = true;
-            if (row.Cells["MatKhau"].Value != null)
-                txtMatKhau.Text = row.Cells["MatKhau"].Value.ToString();
-            else
-                txtMatKhau.Text = "";
+            // Admin xem mật khẩu hiện tại của tài khoản được chọn
+            string mkHienTai;
+            try { mkHienTai = AccountService.GetPlainPassword(row.Cells["MaTaiKhoan"].Value.ToString()); }
+            catch { mkHienTai = null; }
+            txtMatKhau.Text = string.IsNullOrEmpty(mkHienTai) ? "(chưa có - hãy đặt lại mật khẩu)" : mkHienTai;
             btnDatLaiMK.Enabled = AuthorizationService.HasPermission(Permission.ManageAccounts);
         }
 
@@ -492,12 +493,20 @@ namespace QuanLyQuanCaPhe.UserControls
                         return;
                     }
 
+                    // Giữ lại để hiện sau khi tạo (form sẽ bị xóa trắng ngay sau đó)
+                    string tenDN = txtTenDN.Text.Trim().ToLower(); // service lưu tên đăng nhập dạng chữ thường
+                    string matKhauVuaNhap = txtMatKhau.Text;
+
                     string maTK = AccountService.CreateAccount(maNV, txtTenDN.Text, txtMatKhau.Text, maVT);
                     if (chkHoatDong.Checked == false)
                         AccountService.SetActive(maTK, false);
 
-                    MessageBox.Show("Đã cấp tài khoản " + maTK, "Thông báo",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(
+                        "Đã cấp tài khoản " + maTK +
+                        "\nTên đăng nhập: " + tenDN +
+                        "\nMật khẩu: " + matKhauVuaNhap +
+                        "\n\nHãy gửi cho nhân viên. Nhân viên có thể tự đổi mật khẩu bằng nút Đổi mật khẩu.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
@@ -540,16 +549,22 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
 
             DialogResult hoi = MessageBox.Show(
-                "Đặt lại mật khẩu về mặc định (123456) cho tài khoản " + txtTenDN.Text + "?",
+                "Đặt lại mật khẩu ngẫu nhiên cho tài khoản " + txtTenDN.Text + "?",
                 "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (hoi == DialogResult.No)
                 return;
 
             try
             {
-                AccountService.ResetPassword(txtMaTK.Text, "123456");
-                MessageBox.Show("Đã đặt lại mật khẩu về 123456!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                string mkMoi = AccountService.ResetPasswordRandom(txtMaTK.Text);
+
+                // Hiện mật khẩu mới ở ô Mật khẩu để admin xem và sao chép
+                txtMatKhau.Text = mkMoi;
+
+                MessageBox.Show(
+                    "Tên đăng nhập: " + txtTenDN.Text + "\nMật khẩu mới: " + mkMoi +
+                    "\n\nHãy gửi cho nhân viên. Nhân viên có thể tự đổi mật khẩu bằng nút Đổi mật khẩu.",
+                    "Đã đặt lại mật khẩu", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

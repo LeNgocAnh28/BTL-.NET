@@ -120,8 +120,22 @@ namespace QuanLyQuanCaPhe.Functions
             if (!UserSession.IsLoggedIn)
                 return false;
 
-            string roleName = NormalizeRoleName(
-                UserSession.TenVaiTro);
+            return TryParseRole(UserSession.TenVaiTro, out role);
+        }
+
+        // Vai trò (theo tên) có được hệ thống hỗ trợ không - dùng cho màn hình đăng nhập
+        public static bool IsKnownRole(string tenVaiTro)
+        {
+            UserRole role;
+            return TryParseRole(tenVaiTro, out role);
+        }
+
+        // Chuyển tên vai trò thành UserRole (một nơi duy nhất để đăng nhập và phân quyền dùng chung)
+        private static bool TryParseRole(string tenVaiTro, out UserRole role)
+        {
+            role = UserRole.Admin;
+
+            string roleName = NormalizeRoleName(tenVaiTro);
 
             switch (roleName)
             {

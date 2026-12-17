@@ -82,6 +82,12 @@
     <Compile Include="Forms\FrmDangNhap.Designer.cs">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmDoiMatKhau.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDoiMatKhau.Designer.cs">
+      <DependentUpon>FrmDoiMatKhau.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -96,6 +102,7 @@
     <Compile Include="Functions\InvoiceService.cs" />
     <Compile Include="Functions\OrderService.cs" />
     <Compile Include="Functions\PasswordHelper.cs" />
+    <Compile Include="Functions\PasswordVault.cs" />
     <Compile Include="Functions\RecipeService.cs" />
     <Compile Include="Functions\ShiftService.cs" />
     <Compile Include="Functions\ThongKeBaoCaoService.cs" />
