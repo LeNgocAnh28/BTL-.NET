@@ -11,7 +11,6 @@ namespace QuanLyQuanCaPhe.UserControls
 {
     public partial class UcBan : UserControl
     {
-        // Biến dùng chung trong UcBan (giống DataTable toàn cục trong giáo trình)
         private DataTable tblBan;
         private string maBanDangChon = "";
         private string tenBanDangChon = "";
@@ -22,6 +21,7 @@ namespace QuanLyQuanCaPhe.UserControls
         public UcBan()
         {
             InitializeComponent();
+            UiTheme.ApplyButtonTheme(this);
         }
 
         private void UcBan_Load(object sender, EventArgs e)
@@ -53,7 +53,7 @@ namespace QuanLyQuanCaPhe.UserControls
             dangSuDungBanChon = false;
 
             label2.Text = "THÔNG TIN BÀN";
-            txtMaBan.Text = "";
+            txtMaBan.Text = TaoMaBanMoi();
             txtTenBan.Text = "";
 
             dgvPhieuTam.DataSource = null;
@@ -62,7 +62,33 @@ namespace QuanLyQuanCaPhe.UserControls
 
             PhanQuyenNut(false, false);
         }
+        // Tự động sinh mã bàn mới dạng B001, B002, ... B016
+        private string TaoMaBanMoi()
+        {
+            try
+            {
+                string sql = "SELECT MaBan FROM dbo.Ban WHERE MaBan LIKE 'B%'";
+                DataTable dt = DatabaseHelper.GetData(sql);
 
+                int max = 0;
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    string ma = dt.Rows[i]["MaBan"].ToString().Trim();
+                    if (ma.Length > 1)
+                    {
+                        int so;
+                        if (int.TryParse(ma.Substring(1), out so) && so > max)
+                            max = so;
+                    }
+                }
+
+                return "B" + (max + 1).ToString("D3");
+            }
+            catch
+            {
+                return "B001";
+            }
+        }
         // Bật / tắt nút theo quyền của người đang đăng nhập
         private void PhanQuyenNut(bool dangChonBan, bool dangSuDung)
         {
@@ -79,11 +105,10 @@ namespace QuanLyQuanCaPhe.UserControls
 
                 if (dangChonBan == true)
                 {
-                    txtMaBan.ReadOnly = true; // Đang chọn bàn cũ thì không cho sửa mã bàn
+                    txtMaBan.ReadOnly = true; 
                     btnThem.Enabled = false;
                     btnSua.Enabled = true;
 
-                    // Bàn đang sử dụng thì khóa luôn nút Xóa cho dễ nhìn
                     if (dangSuDung == true)
                         btnXoa.Enabled = false;
                     else
@@ -91,7 +116,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 }
                 else
                 {
-                    txtMaBan.ReadOnly = false; // Chưa chọn bàn thì cho nhập mã để thêm mới
+                    txtMaBan.ReadOnly = true; 
                     btnThem.Enabled = true;
                     btnSua.Enabled = false;
                     btnXoa.Enabled = false;
@@ -160,6 +185,10 @@ namespace QuanLyQuanCaPhe.UserControls
                 if (cboLoc.SelectedItem != null)
                     boLoc = cboLoc.SelectedItem.ToString();
 
+                int tongBan = tblBan.Rows.Count;
+                int soBanTrong = 0;
+                int soBanDangPhucVu = 0;
+
                 DataRow dongDangChon = null;
 
                 for (int i = 0; i < tblBan.Rows.Count; i++)
@@ -171,6 +200,12 @@ namespace QuanLyQuanCaPhe.UserControls
                     string maPhieu = "";
                     if (row["MaPhieuDangMo"] != DBNull.Value)
                         maPhieu = row["MaPhieuDangMo"].ToString();
+
+                    // Đếm số bàn trống và đang phục vụ trước khi lọc tìm kiếm / trạng thái
+                    if (dangSuDung == true)
+                        soBanDangPhucVu++;
+                    else
+                        soBanTrong++;
 
                     if (maBan == maBanDangChon)
                         dongDangChon = row;
@@ -227,6 +262,11 @@ namespace QuanLyQuanCaPhe.UserControls
                     btn.Click += BtnBan_Click;
                     flpSoDoBan.Controls.Add(btn);
                 }
+
+                // Cập nhật thống kê số bàn lên thanh trên cùng (chỉ hiển thị, không bấm)
+                lblTongBan.Text = "Tổng: " + tongBan;
+                lblBanTrong.Text = "Trống: " + soBanTrong;
+                lblBanDangPhucVu.Text = "Đang phục vụ: " + soBanDangPhucVu;
 
                 if (dongDangChon != null)
                     HienThiThongTinBan(dongDangChon);
@@ -408,7 +448,7 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             ResetValues();
             LoadSoDoBan();
-            txtMaBan.Focus();
+            txtTenBan.Focus();
         }
 
         // Thêm bàn mới vào CSDL

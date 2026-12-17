@@ -30,6 +30,10 @@
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pblTop = new System.Windows.Forms.Panel();
+            this.flpThongKeBan = new System.Windows.Forms.FlowLayoutPanel();
+            this.lblTongBan = new System.Windows.Forms.Label();
+            this.lblBanTrong = new System.Windows.Forms.Label();
+            this.lblBanDangPhucVu = new System.Windows.Forms.Label();
             this.btnLamMoi = new System.Windows.Forms.Button();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -55,6 +59,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.pblTop.SuspendLayout();
+            this.flpThongKeBan.SuspendLayout();
             this.tlpMain.SuspendLayout();
             this.pnlThongTin.SuspendLayout();
             this.tabBan.SuspendLayout();
@@ -67,6 +72,7 @@
             // 
             this.pblTop.BackColor = System.Drawing.Color.White;
             this.pblTop.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pblTop.Controls.Add(this.flpThongKeBan);
             this.pblTop.Controls.Add(this.btnLamMoi);
             this.pblTop.Controls.Add(this.txtTimKiem);
             this.pblTop.Controls.Add(this.label1);
@@ -78,6 +84,65 @@
             this.pblTop.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
             this.pblTop.Size = new System.Drawing.Size(900, 54);
             this.pblTop.TabIndex = 1;
+            // 
+            // btnLamMoi
+            // 
+            this.flpThongKeBan.AutoSize = true;
+            this.flpThongKeBan.Controls.Add(this.lblTongBan);
+            this.flpThongKeBan.Controls.Add(this.lblBanTrong);
+            this.flpThongKeBan.Controls.Add(this.lblBanDangPhucVu);
+            this.flpThongKeBan.Dock = System.Windows.Forms.DockStyle.Right;
+            this.flpThongKeBan.Location = new System.Drawing.Point(600, 5);
+            this.flpThongKeBan.Name = "flpThongKeBan";
+            this.flpThongKeBan.Padding = new System.Windows.Forms.Padding(0, 7, 0, 0);
+            this.flpThongKeBan.Size = new System.Drawing.Size(290, 44);
+            this.flpThongKeBan.TabIndex = 5;
+            this.flpThongKeBan.WrapContents = false;
+            // 
+            // lblTongBan
+            // 
+            this.lblTongBan.AutoSize = true;
+            this.lblTongBan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(246)))));
+            this.lblTongBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblTongBan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongBan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(78)))), ((int)(((byte)(52)))), ((int)(((byte)(46)))));
+            this.lblTongBan.Location = new System.Drawing.Point(3, 7);
+            this.lblTongBan.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.lblTongBan.Name = "lblTongBan";
+            this.lblTongBan.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
+            this.lblTongBan.Size = new System.Drawing.Size(65, 25);
+            this.lblTongBan.TabIndex = 0;
+            this.lblTongBan.Text = "Tổng: 0";
+            // 
+            // lblBanTrong
+            // 
+            this.lblBanTrong.AutoSize = true;
+            this.lblBanTrong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(201)))));
+            this.lblBanTrong.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblBanTrong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBanTrong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(94)))), ((int)(((byte)(32)))));
+            this.lblBanTrong.Location = new System.Drawing.Point(74, 7);
+            this.lblBanTrong.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.lblBanTrong.Name = "lblBanTrong";
+            this.lblBanTrong.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
+            this.lblBanTrong.Size = new System.Drawing.Size(70, 25);
+            this.lblBanTrong.TabIndex = 1;
+            this.lblBanTrong.Text = "Trống: 0";
+            // 
+            // lblBanDangPhucVu
+            // 
+            this.lblBanDangPhucVu.AutoSize = true;
+            this.lblBanDangPhucVu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(178)))));
+            this.lblBanDangPhucVu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblBanDangPhucVu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBanDangPhucVu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(81)))), ((int)(((byte)(0)))));
+            this.lblBanDangPhucVu.Location = new System.Drawing.Point(150, 7);
+            this.lblBanDangPhucVu.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            this.lblBanDangPhucVu.Name = "lblBanDangPhucVu";
+            this.lblBanDangPhucVu.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
+            this.lblBanDangPhucVu.Size = new System.Drawing.Size(116, 25);
+            this.lblBanDangPhucVu.TabIndex = 2;
+            this.lblBanDangPhucVu.Text = "Đang phục vụ: 0";
             // 
             // btnLamMoi
             // 
@@ -157,10 +222,10 @@
             // 
             this.flpSoDoBan.AutoScroll = true;
             this.flpSoDoBan.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flpSoDoBan.Location = new System.Drawing.Point(3, 3);
+            this.flpSoDoBan.Location = new System.Drawing.Point(9, 9);
             this.flpSoDoBan.Name = "flpSoDoBan";
             this.flpSoDoBan.Padding = new System.Windows.Forms.Padding(10);
-            this.flpSoDoBan.Size = new System.Drawing.Size(544, 445);
+            this.flpSoDoBan.Size = new System.Drawing.Size(514, 435);
             this.flpSoDoBan.TabIndex = 0;
             // 
             // pnlThongTin
@@ -178,8 +243,8 @@
             // 
             // tabBan
             // 
-            this.tabBan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.tabBan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabBan.Controls.Add(this.tpPhieuDangMo);
             this.tabBan.Controls.Add(this.tpQuanLyBan);
@@ -231,7 +296,7 @@
             // 
             // lblTongTamTinh
             // 
-            this.lblTongTamTinh.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            this.lblTongTamTinh.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTongTamTinh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(246)))));
             this.lblTongTamTinh.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -249,15 +314,14 @@
             this.dgvPhieuTam.AllowUserToAddRows = false;
             this.dgvPhieuTam.AllowUserToDeleteRows = false;
             this.dgvPhieuTam.AllowUserToResizeRows = false;
-            this.dgvPhieuTam.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.dgvPhieuTam.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvPhieuTam.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvPhieuTam.BackgroundColor = System.Drawing.Color.White;
-            this.dgvPhieuTam.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(39)))), ((int)(((byte)(35)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(39)))), ((int)(((byte)(35)))));
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
@@ -335,7 +399,7 @@
             // 
             // txtTenBan
             // 
-            this.txtTenBan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            this.txtTenBan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtTenBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTenBan.Location = new System.Drawing.Point(10, 94);
@@ -354,7 +418,7 @@
             // 
             // txtMaBan
             // 
-            this.txtMaBan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            this.txtMaBan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtMaBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMaBan.Location = new System.Drawing.Point(10, 36);
@@ -396,6 +460,8 @@
             this.Load += new System.EventHandler(this.UcBan_Load);
             this.pblTop.ResumeLayout(false);
             this.pblTop.PerformLayout();
+            this.flpThongKeBan.ResumeLayout(false);
+            this.flpThongKeBan.PerformLayout();
             this.tlpMain.ResumeLayout(false);
             this.pnlThongTin.ResumeLayout(false);
             this.pnlThongTin.PerformLayout();
@@ -411,6 +477,10 @@
         #endregion
 
         private System.Windows.Forms.Panel pblTop;
+        private System.Windows.Forms.FlowLayoutPanel flpThongKeBan;
+        private System.Windows.Forms.Label lblTongBan;
+        private System.Windows.Forms.Label lblBanTrong;
+        private System.Windows.Forms.Label lblBanDangPhucVu;
         private System.Windows.Forms.TableLayoutPanel tlpMain;
         private System.Windows.Forms.FlowLayoutPanel flpSoDoBan;
         private System.Windows.Forms.Panel pnlThongTin;

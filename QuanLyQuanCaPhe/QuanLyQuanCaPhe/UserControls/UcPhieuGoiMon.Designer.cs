@@ -84,9 +84,9 @@
             // btnHuyPhieu
             // 
             this.btnHuyPhieu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnHuyPhieu.Location = new System.Drawing.Point(762, 14);
+            this.btnHuyPhieu.Location = new System.Drawing.Point(742, 14);
             this.btnHuyPhieu.Name = "btnHuyPhieu";
-            this.btnHuyPhieu.Size = new System.Drawing.Size(128, 34);
+            this.btnHuyPhieu.Size = new System.Drawing.Size(138, 34);
             this.btnHuyPhieu.TabIndex = 6;
             this.btnHuyPhieu.Text = "Hủy toàn bộ phiếu";
             this.btnHuyPhieu.UseVisualStyleBackColor = true;
@@ -95,7 +95,7 @@
             // btnThanhToan
             // 
             this.btnThanhToan.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnThanhToan.Location = new System.Drawing.Point(654, 14);
+            this.btnThanhToan.Location = new System.Drawing.Point(636, 14);
             this.btnThanhToan.Name = "btnThanhToan";
             this.btnThanhToan.Size = new System.Drawing.Size(100, 34);
             this.btnThanhToan.TabIndex = 5;
@@ -110,7 +110,7 @@
             this.lblThoiGianLap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
             this.lblThoiGianLap.Location = new System.Drawing.Point(335, 34);
             this.lblThoiGianLap.Name = "lblThoiGianLap";
-            this.lblThoiGianLap.Size = new System.Drawing.Size(65, 15);
+            this.lblThoiGianLap.Size = new System.Drawing.Size(62, 15);
             this.lblThoiGianLap.TabIndex = 4;
             this.lblThoiGianLap.Text = "Giờ lập: —";
             // 
@@ -121,7 +121,7 @@
             this.lblNhanVienLap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
             this.lblNhanVienLap.Location = new System.Drawing.Point(132, 34);
             this.lblNhanVienLap.Name = "lblNhanVienLap";
-            this.lblNhanVienLap.Size = new System.Drawing.Size(62, 15);
+            this.lblNhanVienLap.Size = new System.Drawing.Size(60, 15);
             this.lblNhanVienLap.TabIndex = 3;
             this.lblNhanVienLap.Text = "NV lập: —";
             // 
@@ -189,16 +189,16 @@
             this.pnlThucDon.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlThucDon.Location = new System.Drawing.Point(9, 9);
             this.pnlThucDon.Name = "pnlThucDon";
-            this.pnlThucDon.Size = new System.Drawing.Size(367, 427);
+            this.pnlThucDon.Size = new System.Drawing.Size(366, 427);
             this.pnlThucDon.TabIndex = 0;
             // 
             // btnThemMon
             // 
-            this.btnThemMon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            this.btnThemMon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnThemMon.Location = new System.Drawing.Point(10, 376);
             this.btnThemMon.Name = "btnThemMon";
-            this.btnThemMon.Size = new System.Drawing.Size(345, 36);
+            this.btnThemMon.Size = new System.Drawing.Size(344, 36);
             this.btnThemMon.TabIndex = 8;
             this.btnThemMon.Text = "Thêm món vào phiếu";
             this.btnThemMon.UseVisualStyleBackColor = true;
@@ -206,12 +206,12 @@
             // 
             // txtGhiChu
             // 
-            this.txtGhiChu.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            this.txtGhiChu.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtGhiChu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGhiChu.Location = new System.Drawing.Point(204, 340);
             this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.Size = new System.Drawing.Size(151, 25);
+            this.txtGhiChu.Size = new System.Drawing.Size(150, 25);
             this.txtGhiChu.TabIndex = 7;
             // 
             // lblGhiChu
@@ -220,7 +220,7 @@
             this.lblGhiChu.AutoSize = true;
             this.lblGhiChu.Location = new System.Drawing.Point(144, 343);
             this.lblGhiChu.Name = "lblGhiChu";
-            this.lblGhiChu.Size = new System.Drawing.Size(56, 17);
+            this.lblGhiChu.Size = new System.Drawing.Size(54, 17);
             this.lblGhiChu.TabIndex = 6;
             this.lblGhiChu.Text = "Ghi chú:";
             // 
@@ -241,31 +241,31 @@
             this.lblSoLuong.AutoSize = true;
             this.lblSoLuong.Location = new System.Drawing.Point(10, 343);
             this.lblSoLuong.Name = "lblSoLuong";
-            this.lblSoLuong.Size = new System.Drawing.Size(65, 17);
+            this.lblSoLuong.Size = new System.Drawing.Size(64, 17);
             this.lblSoLuong.TabIndex = 4;
             this.lblSoLuong.Text = "Số lượng:";
             // 
             // dgvThucDon
             // 
-            this.dgvThucDon.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.dgvThucDon.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvThucDon.BackgroundColor = System.Drawing.Color.White;
             this.dgvThucDon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvThucDon.Location = new System.Drawing.Point(10, 64);
             this.dgvThucDon.Name = "dgvThucDon";
-            this.dgvThucDon.Size = new System.Drawing.Size(345, 268);
+            this.dgvThucDon.Size = new System.Drawing.Size(344, 268);
             this.dgvThucDon.TabIndex = 3;
             // 
             // txtTimMon
             // 
-            this.txtTimMon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            this.txtTimMon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtTimMon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTimMon.ForeColor = System.Drawing.Color.Gray;
             this.txtTimMon.Location = new System.Drawing.Point(183, 32);
             this.txtTimMon.Name = "txtTimMon";
-            this.txtTimMon.Size = new System.Drawing.Size(172, 25);
+            this.txtTimMon.Size = new System.Drawing.Size(171, 25);
             this.txtTimMon.TabIndex = 2;
             this.txtTimMon.Text = "Tìm tên món...";
             this.txtTimMon.TextChanged += new System.EventHandler(this.txtTimMon_TextChanged);
@@ -289,7 +289,7 @@
             this.lblTieuDeThucDon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
             this.lblTieuDeThucDon.Location = new System.Drawing.Point(10, 8);
             this.lblTieuDeThucDon.Name = "lblTieuDeThucDon";
-            this.lblTieuDeThucDon.Size = new System.Drawing.Size(147, 19);
+            this.lblTieuDeThucDon.Size = new System.Drawing.Size(152, 19);
             this.lblTieuDeThucDon.TabIndex = 0;
             this.lblTieuDeThucDon.Text = "THỰC ĐƠN GỌI MÓN";
             // 
@@ -306,15 +306,15 @@
             this.pnlChiTiet.Controls.Add(this.dgvChiTietMon);
             this.pnlChiTiet.Controls.Add(this.lblTieuDeChiTiet);
             this.pnlChiTiet.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlChiTiet.Location = new System.Drawing.Point(382, 9);
+            this.pnlChiTiet.Location = new System.Drawing.Point(381, 9);
             this.pnlChiTiet.Name = "pnlChiTiet";
-            this.pnlChiTiet.Size = new System.Drawing.Size(509, 427);
+            this.pnlChiTiet.Size = new System.Drawing.Size(510, 427);
             this.pnlChiTiet.TabIndex = 1;
             // 
             // btnHuyMon
             // 
             this.btnHuyMon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnHuyMon.Location = new System.Drawing.Point(392, 376);
+            this.btnHuyMon.Location = new System.Drawing.Point(393, 376);
             this.btnHuyMon.Name = "btnHuyMon";
             this.btnHuyMon.Size = new System.Drawing.Size(105, 36);
             this.btnHuyMon.TabIndex = 7;
@@ -325,7 +325,7 @@
             // btnSuaSoLuong
             // 
             this.btnSuaSoLuong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSuaSoLuong.Location = new System.Drawing.Point(306, 376);
+            this.btnSuaSoLuong.Location = new System.Drawing.Point(307, 376);
             this.btnSuaSoLuong.Name = "btnSuaSoLuong";
             this.btnSuaSoLuong.Size = new System.Drawing.Size(80, 36);
             this.btnSuaSoLuong.TabIndex = 6;
@@ -337,7 +337,7 @@
             // 
             this.txtSuaSL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSuaSL.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtSuaSL.Location = new System.Drawing.Point(254, 382);
+            this.txtSuaSL.Location = new System.Drawing.Point(255, 382);
             this.txtSuaSL.Name = "txtSuaSL";
             this.txtSuaSL.Size = new System.Drawing.Size(46, 25);
             this.txtSuaSL.TabIndex = 5;
@@ -348,9 +348,9 @@
             // 
             this.lblSuaSL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSuaSL.AutoSize = true;
-            this.lblSuaSL.Location = new System.Drawing.Point(198, 385);
+            this.lblSuaSL.Location = new System.Drawing.Point(199, 385);
             this.lblSuaSL.Name = "lblSuaSL";
-            this.lblSuaSL.Size = new System.Drawing.Size(52, 17);
+            this.lblSuaSL.Size = new System.Drawing.Size(50, 17);
             this.lblSuaSL.TabIndex = 4;
             this.lblSuaSL.Text = "SL mới:";
             // 
@@ -367,7 +367,7 @@
             // 
             // lblTongTien
             // 
-            this.lblTongTien.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            this.lblTongTien.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTongTien.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(246)))));
             this.lblTongTien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -375,21 +375,21 @@
             this.lblTongTien.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
             this.lblTongTien.Location = new System.Drawing.Point(10, 340);
             this.lblTongTien.Name = "lblTongTien";
-            this.lblTongTien.Size = new System.Drawing.Size(487, 26);
+            this.lblTongTien.Size = new System.Drawing.Size(488, 26);
             this.lblTongTien.TabIndex = 2;
             this.lblTongTien.Text = "Đã chế biến: 0 đ";
             this.lblTongTien.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // dgvChiTietMon
             // 
-            this.dgvChiTietMon.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.dgvChiTietMon.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvChiTietMon.BackgroundColor = System.Drawing.Color.White;
             this.dgvChiTietMon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvChiTietMon.Location = new System.Drawing.Point(10, 32);
             this.dgvChiTietMon.Name = "dgvChiTietMon";
-            this.dgvChiTietMon.Size = new System.Drawing.Size(487, 300);
+            this.dgvChiTietMon.Size = new System.Drawing.Size(488, 300);
             this.dgvChiTietMon.TabIndex = 1;
             this.dgvChiTietMon.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvChiTietMon_CellClick);
             // 
@@ -400,7 +400,7 @@
             this.lblTieuDeChiTiet.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
             this.lblTieuDeChiTiet.Location = new System.Drawing.Point(10, 8);
             this.lblTieuDeChiTiet.Name = "lblTieuDeChiTiet";
-            this.lblTieuDeChiTiet.Size = new System.Drawing.Size(166, 19);
+            this.lblTieuDeChiTiet.Size = new System.Drawing.Size(156, 19);
             this.lblTieuDeChiTiet.TabIndex = 0;
             this.lblTieuDeChiTiet.Text = "CHI TIẾT MÓN ĐÃ GỌI";
             // 

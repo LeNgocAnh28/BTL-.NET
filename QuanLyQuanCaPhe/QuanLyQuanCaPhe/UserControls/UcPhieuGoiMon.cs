@@ -17,6 +17,7 @@ namespace QuanLyQuanCaPhe.UserControls
         public UcPhieuGoiMon()
         {
             InitializeComponent();
+            UiTheme.ApplyButtonTheme(this);
         }
 
         private void UcPhieuGoiMon_Load(object sender, EventArgs e)
