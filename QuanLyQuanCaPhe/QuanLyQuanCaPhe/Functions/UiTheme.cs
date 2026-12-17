@@ -194,6 +194,7 @@ namespace QuanLyQuanCaPhe.Functions
         }
 
         // Áp dụng màu cho các nút trong Form hoặc UserControl
+
         public static void ApplyButtonTheme(Control parent)
         {
             foreach (Control control in parent.Controls)
@@ -205,22 +206,45 @@ namespace QuanLyQuanCaPhe.Functions
                     string ten = (btn.Name + " " + btn.Text).ToLower();
                     Color mau;
 
+                    // Nút xóa, hủy, ngừng kinh doanh, đóng ca
                     if (ten.Contains("xoa") || ten.Contains("xóa") ||
                         ten.Contains("huy") || ten.Contains("hủy") ||
-                        ten.Contains("ngung") || ten.Contains("ngừng"))
+                        ten.Contains("ngung") || ten.Contains("ngừng") ||
+                        ten.Contains("dongca") || ten.Contains("dangxuat") ||
+                        ten.Contains("thoat") || ten.Contains("thoát"))
+                    {
                         mau = Red;
-
-                    else if (ten.Contains("luu") || ten.Contains("lưu") ||
-                             ten.Contains("xacnhan") || ten.Contains("xác nhận"))
-                        mau = Green;
-
-                    else if (ten.Contains("nhapmoi") || ten.Contains("nhập mới") ||
-                             ten.Contains("lammoi") || ten.Contains("làm mới") ||
-                             ten.Contains("datlai") || ten.Contains("đặt lại"))
+                    }
+                    // Nút làm mới, nhập mới, đặt lại, quay lại
+                    else if (ten.Contains("lammoi") || ten.Contains("làm mới") ||
+                             ten.Contains("nhapmoi") || ten.Contains("nhập mới") ||
+                             ten.Contains("datlai") || ten.Contains("đặt lại") ||
+                             ten.Contains("quaylai") || ten.Contains("quay lại"))
+                    {
                         mau = Grey;
-
+                    }
+                    // Nút in báo cáo, xuất Excel
+                    else if (ten.Contains("inbaocao") ||
+                             ten.Contains("xuatexcel") ||
+                             ten.Contains("in báo cáo"))
+                    {
+                        mau = Green;
+                    }
+                    // Nút lưu, thêm, tạo mới, xác nhận, thanh toán, mở ca
+                    else if (ten.Contains("luu") || ten.Contains("lưu") ||
+                             ten.Contains("them") || ten.Contains("thêm") ||
+                             ten.Contains("tao") || ten.Contains("tạo") ||
+                             ten.Contains("xacnhan") || ten.Contains("xác nhận") ||
+                             ten.Contains("thanhtoan") || ten.Contains("thanh toán") ||
+                             ten.Contains("moca"))
+                    {
+                        mau = Green;
+                    }
+                    // Các nút sửa, thống kê, tìm kiếm, tra cứu, xem chi tiết
                     else
+                    {
                         mau = Brown;
+                    }
 
                     StyleButton(btn, mau);
                 }
@@ -229,6 +253,7 @@ namespace QuanLyQuanCaPhe.Functions
                     ApplyButtonTheme(control);
             }
         }
+
 
         // Định dạng chung cho nút
         public static void StyleButton(Button btn, Color mau)
