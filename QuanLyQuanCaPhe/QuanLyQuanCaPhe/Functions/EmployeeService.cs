@@ -22,7 +22,7 @@ namespace QuanLyQuanCaPhe.Functions
         public const string TamNghi = "TAM_NGHI";
         public const string NghiViec = "NGHI_VIEC";
 
-        private const string AdminRoleId = "VT01";
+        private const string AdminRoleId = AccountService.AdminRoleId;
 
         // Tìm kiếm theo mã, họ tên hoặc số điện thoại và lọc theo trạng thái
         public static DataTable Search(string keyword, string status)
@@ -53,6 +53,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             if (AuthorizationService.HasPermission(Permission.ManageEmployees) == false)
                 throw new Exception("Bạn không có quyền quản lý nhân viên.");
+            AccountService.RequireValidSession();
 
             KiemTraDuLieu(nv);
 

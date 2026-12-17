@@ -92,7 +92,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Cấu hình bảng DataGridView đồng bộ với giao diện của Ánh
         private void CauHinhBang(DataGridView dgv)
         {
             dgv.BackgroundColor = Color.White;
@@ -128,9 +127,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // =========================================================
         // 1. TAB DOANH THU CA / NGÀY
-        // =========================================================
         private void NapBoLocDoanhThu()
         {
             DateTime ngayDauThang = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
@@ -313,9 +310,8 @@ namespace QuanLyQuanCaPhe.UserControls
             chartDoanhThu.Series.Clear();
             chartDoanhThu.Titles.Clear();
         }
-        // =========================================================
+
         // 2. TAB MÓN BÁN CHẠY
-        // =========================================================
 
         private void NapBoLocMonBanChay()
         {
@@ -470,9 +466,8 @@ namespace QuanLyQuanCaPhe.UserControls
             chartTopMonBanChay.Series.Clear();
             chartTopMonBanChay.Titles.Clear();
         }
-        // =========================================================
+
         // 3. TAB HÓA ĐƠN THEO TRẠNG THÁI
-        // =========================================================
 
         private void NapBoLocHoaDon()
         {
@@ -649,9 +644,8 @@ namespace QuanLyQuanCaPhe.UserControls
             chartTrangThaiHoaDon.Series.Clear();
             chartTrangThaiHoaDon.Titles.Clear();
         }
-        // =========================================================
+
         // 4. TAB NGUYÊN LIỆU SẮP HẾT
-        // =========================================================
 
         private void NapBoLocNguyenLieu()
         {
@@ -776,9 +770,8 @@ namespace QuanLyQuanCaPhe.UserControls
             lblSoNLCanNhap.Text = "0";
             lblSoNLHetHang.Text = "0";
         }
-        // =========================================================
-        // 5. IN BÁO CÁO DÙNG CHUNG CHO CẢ 4 TAB
-        // =========================================================
+
+        // 5. IN BÁO CÁO 
         private void btnInBaoCaoDT_Click(object sender, EventArgs e)
         {
             string dieuKien = "Từ ngày: " + dtpTuNgayDT.Value.ToString("dd/MM/yyyy")

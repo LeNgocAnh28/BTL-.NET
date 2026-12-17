@@ -535,7 +535,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.txtMatKhau.MaxLength = 50;
             this.txtMatKhau.Name = "txtMatKhau";
             this.txtMatKhau.TabIndex = 8;
-            this.txtMatKhau.UseSystemPasswordChar = true;
+            this.txtMatKhau.UseSystemPasswordChar = false;
 
             this.lblChonNV.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblChonNV.AutoSize = true;

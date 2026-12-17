@@ -33,7 +33,7 @@ namespace QuanLyQuanCaPhe.Forms
             // Kiểm tra tên đăng nhập
             if (string.IsNullOrWhiteSpace(tenDangNhap))
             {
-                MessageBox.Show("Vui lòng nhập tên đăng nhập!","Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng nhập tên đăng nhập!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtTenDangNhap.Focus();
                 return;
             }
@@ -120,9 +120,8 @@ namespace QuanLyQuanCaPhe.Forms
                 string maVaiTro = Convert.ToString(row["MaVaiTro"]);
                 string tenVaiTro = Convert.ToString(row["TenVaiTro"]);
 
-                // Kiểm tra vai trò hợp lệ
-                if (maVaiTro != "VT01" && maVaiTro != "VT02" &&
-                    maVaiTro != "VT03" && maVaiTro != "VT04")
+                // Kiểm tra vai trò hợp lệ (cùng cách nhận diện với phân quyền)
+                if (!AuthorizationService.IsKnownRole(tenVaiTro))
                 {
                     MessageBox.Show("Vai trò tài khoản không hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;

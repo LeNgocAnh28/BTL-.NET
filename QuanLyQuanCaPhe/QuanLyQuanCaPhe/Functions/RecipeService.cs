@@ -37,7 +37,7 @@ namespace QuanLyQuanCaPhe.Functions
             return DatabaseHelper.GetData(sql, new SqlParameter("@MaMon", maMon.Trim()));
         }
 
-        // Lấy danh sách nguyên liệu cần dùng khi xác nhận chế biến (dùng chung connection & transaction với OrderService)
+        // Lấy danh sách nguyên liệu cần dùng khi xác nhận chế biến 
         public DataTable GetRecipeForProcessing(
             string maMon,
             int soLuongMon,

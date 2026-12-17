@@ -34,9 +34,7 @@ namespace QuanLyQuanCaPhe.UserControls
             recipeService = new RecipeService();
             this.Load += UcQuanLyMon_Load;
         }
-        // =========================================================
         // 1. KHỞI ĐỘNG & PHÂN QUYỀN
-        // =========================================================
 
         private void UcQuanLyMon_Load(object sender, EventArgs e)
         {
@@ -60,7 +58,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Cấu hình bảng DataGridView đồng bộ với sơ đồ bàn và phiếu gọi món
         private void CauHinhBang(DataGridView dgv)
         {
             dgv.BackgroundColor = Color.White;
@@ -116,9 +113,7 @@ namespace QuanLyQuanCaPhe.UserControls
 
             KhoaThongTinMon();
         }
-        // =========================================================
         // 2. TẢI DANH SÁCH NHÓM MÓN VÀ ĐỒ UỐNG
-        // =========================================================
 
         private void LoadDanhSachNhomMon()
         {
@@ -209,9 +204,7 @@ namespace QuanLyQuanCaPhe.UserControls
             ApDungBoLocMon();
         }
 
-        // =========================================================
         // 3. TÌM KIẾM VÀ LỌC ĐỒ UỐNG / NHÓM MÓN
-        // =========================================================
 
         private void txtTimkiem_TextChanged(object sender, EventArgs e)
         {
@@ -291,9 +284,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 "MaNhom LIKE '%" + tuKhoa + "%' OR TenNhom LIKE '%" + tuKhoa + "%'";
         }
 
-        // =========================================================
         // 4. CHỌN MỘT MÓN TRÊN BẢNG
-        // =========================================================
         private void DataGridViewDanhSach_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -346,9 +337,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // =========================================================
         // 5. THÊM / SỬA / LƯU / HỦY MÓN
-        // =========================================================
         private void btnThemMon_Click(object sender, EventArgs e)
         {
             if (!AuthorizationService.HasPermission(Permission.ManageMenuGroups))
@@ -359,10 +348,22 @@ namespace QuanLyQuanCaPhe.UserControls
             }
 
             ResetValues();
+
+            try
+            {
+                txtMaMon.Text = TaoMaMonMoi();
+            }
+            catch
+            {
+                txtMaMon.Clear();
+                MessageBox.Show("Không thể tạo mã món mới!");
+                return;
+            }
+
             dangThemMon = true;
             dangSuaMon = false;
 
-            txtMaMon.Enabled = true;
+            txtMaMon.Enabled = false;
             txtTenMon.Enabled = true;
             cboNhomMon.Enabled = true;
             numGiaBan.Enabled = true;
@@ -383,7 +384,19 @@ namespace QuanLyQuanCaPhe.UserControls
             tabChiTietMon.SelectedTab = tpThongTinMon;
             dangChuyenTabBangCode = false;
 
-            txtMaMon.Focus();
+            txtTenMon.Focus();
+        }
+
+        // hàm tự sinh mã khi thêm món mới
+        private string TaoMaMonMoi()
+        {
+            string sql = @"
+        SELECT ISNULL(MAX(TRY_CONVERT(INT, SUBSTRING(MaMon, 2, 18))), 0)
+        FROM dbo.Mon
+        WHERE MaMon LIKE 'M[0-9]%'";
+
+            int soLonNhat = Convert.ToInt32(DatabaseHelper.ExecuteScalar(sql));
+            return "M" + (soLonNhat + 1).ToString("D3");
         }
 
         private void btnSuaMon_Click(object sender, EventArgs e)
@@ -581,9 +594,7 @@ namespace QuanLyQuanCaPhe.UserControls
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        // =========================================================
         // 6. NGỪNG KINH DOANH / XÓA MÓN
-        // =========================================================
         private void btnNgungKinhDoanh_Click(object sender, EventArgs e)
         {
             if (!AuthorizationService.HasPermission(Permission.ManageMenuGroups))
@@ -647,9 +658,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 "Không thể xóa món", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        // =========================================================
         // 7. XEM / TẠO / SỬA / HỦY CÔNG THỨC
-        // =========================================================
         private void btnXemCongThuc_Click(object sender, EventArgs e)
         {
             if (maMonDangChon == "")
@@ -970,9 +979,7 @@ namespace QuanLyQuanCaPhe.UserControls
             if (CoQuyenXemCongThuc())
                 TaiCongThucLenBang();
         }
-        // =========================================================
         // 8. RESET & KHÓA THÔNG TIN MÓN
-        // =========================================================
 
         private void ResetValues()
         {
@@ -1024,9 +1031,7 @@ namespace QuanLyQuanCaPhe.UserControls
             btnHuyMon.Enabled = false;
         }
 
-        // =========================================================
         // 9. QUẢN LÝ NHÓM MÓN
-        // =========================================================
         private void btnNhapMoiNhom_Click(object sender, EventArgs e)
         {
             if (!AuthorizationService.HasPermission(Permission.ManageMenuGroups))
@@ -1036,11 +1041,22 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
-            txtMaNhom.Clear();
+            try
+            {
+                txtMaNhom.Text = TaoMaNhomMoi();
+            }
+            catch
+            {
+                MessageBox.Show("Không thể tạo mã nhóm mới!");
+                return;
+            }
+
             txtTennhom.Clear();
             chkTrangThaiHoatDong.Checked = true;
 
             txtMaNhom.Enabled = true;
+            txtMaNhom.ReadOnly = true;
+
             txtTennhom.Enabled = true;
             chkTrangThaiHoatDong.Enabled = true;
 
@@ -1050,9 +1066,21 @@ namespace QuanLyQuanCaPhe.UserControls
             btnXoaNhom.Enabled = false;
 
             DataGridViewDSNhommon.ClearSelection();
-            txtMaNhom.Focus();
+            txtTennhom.Focus();
         }
 
+        // Sinh mã tự động cho nhóm món
+        private string TaoMaNhomMoi()
+        {
+            string sql = @"
+        SELECT ISNULL(MAX(TRY_CONVERT(INT, SUBSTRING(MaNhom, 3, 18))), 0)
+        FROM dbo.NhomMon
+        WHERE MaNhom LIKE 'NM[0-9]%'";
+
+            int soLonNhat = Convert.ToInt32(DatabaseHelper.ExecuteScalar(sql));
+
+            return "NM" + (soLonNhat + 1).ToString("D3");
+        }
         private void DataGridViewDSNhommon_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -1131,9 +1159,9 @@ namespace QuanLyQuanCaPhe.UserControls
 
                     if (Convert.ToInt32(ketQuaMa) > 0)
                     {
-                        MessageBox.Show("Mã nhóm đã tồn tại! Bạn hãy nhập mã khác.",
-                            "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtMaNhom.Focus();
+                        MessageBox.Show(
+                        "Mã nhóm đã tồn tại.Hhãy nhấn Nhập mới nhóm để tạo mã khác!",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
                 }
@@ -1193,6 +1221,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 Load_DataGridView();
 
                 txtMaNhom.Clear();
+                txtMaNhom.ReadOnly = false;
                 txtTennhom.Clear();
                 chkTrangThaiHoatDong.Checked = true;
 

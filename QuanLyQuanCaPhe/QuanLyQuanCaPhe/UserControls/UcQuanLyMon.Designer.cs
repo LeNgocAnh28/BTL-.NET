@@ -133,7 +133,7 @@
             this.lblMonDangChon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
             this.lblMonDangChon.Location = new System.Drawing.Point(8, 4);
             this.lblMonDangChon.Name = "lblMonDangChon";
-            this.lblMonDangChon.Size = new System.Drawing.Size(304, 28);
+            this.lblMonDangChon.Size = new System.Drawing.Size(282, 28);
             this.lblMonDangChon.TabIndex = 3;
             this.lblMonDangChon.Text = "Món:";
             this.lblMonDangChon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -265,7 +265,7 @@
             this.btnTaoCongThuc.Location = new System.Drawing.Point(0, 0);
             this.btnTaoCongThuc.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
             this.btnTaoCongThuc.Name = "btnTaoCongThuc";
-            this.btnTaoCongThuc.Size = new System.Drawing.Size(103, 38);
+            this.btnTaoCongThuc.Size = new System.Drawing.Size(95, 38);
             this.btnTaoCongThuc.TabIndex = 4;
             this.btnTaoCongThuc.Text = "Tạo mới";
             this.btnTaoCongThuc.UseVisualStyleBackColor = true;
@@ -274,10 +274,10 @@
             // btnSuaCongThuc
             // 
             this.btnSuaCongThuc.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnSuaCongThuc.Location = new System.Drawing.Point(109, 0);
+            this.btnSuaCongThuc.Location = new System.Drawing.Point(101, 0);
             this.btnSuaCongThuc.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.btnSuaCongThuc.Name = "btnSuaCongThuc";
-            this.btnSuaCongThuc.Size = new System.Drawing.Size(103, 38);
+            this.btnSuaCongThuc.Size = new System.Drawing.Size(95, 38);
             this.btnSuaCongThuc.TabIndex = 5;
             this.btnSuaCongThuc.Text = "Sửa";
             this.btnSuaCongThuc.UseVisualStyleBackColor = true;
@@ -286,10 +286,10 @@
             // btnHuyCongThuc
             // 
             this.btnHuyCongThuc.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnHuyCongThuc.Location = new System.Drawing.Point(218, 0);
+            this.btnHuyCongThuc.Location = new System.Drawing.Point(202, 0);
             this.btnHuyCongThuc.Margin = new System.Windows.Forms.Padding(4, 0, 0, 0);
             this.btnHuyCongThuc.Name = "btnHuyCongThuc";
-            this.btnHuyCongThuc.Size = new System.Drawing.Size(104, 38);
+            this.btnHuyCongThuc.Size = new System.Drawing.Size(98, 38);
             this.btnHuyCongThuc.TabIndex = 6;
             this.btnHuyCongThuc.Text = "Hủy";
             this.btnHuyCongThuc.UseVisualStyleBackColor = true;
@@ -309,7 +309,7 @@
             this.tlpNutCongThuc.Name = "tlpNutCongThuc";
             this.tlpNutCongThuc.RowCount = 1;
             this.tlpNutCongThuc.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpNutCongThuc.Size = new System.Drawing.Size(322, 38);
+            this.tlpNutCongThuc.Size = new System.Drawing.Size(300, 38);
             this.tlpNutCongThuc.TabIndex = 0;
             // 
             // dataGridView1
@@ -321,7 +321,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(322, 524);
+            this.dataGridView1.Size = new System.Drawing.Size(300, 524);
             this.dataGridView1.TabIndex = 8;
             // 
             // panel1
@@ -333,7 +333,7 @@
             this.panel1.Location = new System.Drawing.Point(4, 4);
             this.panel1.Name = "panel1";
             this.panel1.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
-            this.panel1.Size = new System.Drawing.Size(322, 38);
+            this.panel1.Size = new System.Drawing.Size(300, 38);
             this.panel1.TabIndex = 7;
             // 
             // tpNhomMon
@@ -608,7 +608,7 @@
             this.pnlNutCongThuc.Location = new System.Drawing.Point(4, 566);
             this.pnlNutCongThuc.Name = "pnlNutCongThuc";
             this.pnlNutCongThuc.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.pnlNutCongThuc.Size = new System.Drawing.Size(322, 46);
+            this.pnlNutCongThuc.Size = new System.Drawing.Size(300, 46);
             this.pnlNutCongThuc.TabIndex = 9;
             // 
             // tableLayoutPanel2
@@ -974,7 +974,7 @@
             this.tpCongThuc.Location = new System.Drawing.Point(4, 36);
             this.tpCongThuc.Name = "tpCongThuc";
             this.tpCongThuc.Padding = new System.Windows.Forms.Padding(6);
-            this.tpCongThuc.Size = new System.Drawing.Size(342, 628);
+            this.tpCongThuc.Size = new System.Drawing.Size(320, 628);
             this.tpCongThuc.TabIndex = 1;
             this.tpCongThuc.Text = "Công thức";
             // 
@@ -987,7 +987,7 @@
             this.pnlNoidungCongThuc.Location = new System.Drawing.Point(6, 6);
             this.pnlNoidungCongThuc.Name = "pnlNoidungCongThuc";
             this.pnlNoidungCongThuc.Padding = new System.Windows.Forms.Padding(4);
-            this.pnlNoidungCongThuc.Size = new System.Drawing.Size(330, 616);
+            this.pnlNoidungCongThuc.Size = new System.Drawing.Size(308, 616);
             this.pnlNoidungCongThuc.TabIndex = 0;
             // 
             // UcQuanLyMon
