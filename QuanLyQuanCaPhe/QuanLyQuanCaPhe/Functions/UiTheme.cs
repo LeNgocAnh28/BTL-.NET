@@ -85,12 +85,24 @@ namespace QuanLyQuanCaPhe.Functions
             btn.Font = BoldFont;
             btn.Cursor = Cursors.Hand;
             btn.UseVisualStyleBackColor = false;
-            btn.EnabledChanged += delegate
-            {
-                btn.BackColor = btn.Enabled ? color : Color.FromArgb(190, 184, 180);
-                btn.Cursor = btn.Enabled ? Cursors.Hand : Cursors.Default;
-            };
+            btn.Tag = color;
+            btn.EnabledChanged += BtnTheme_EnabledChanged;
             return btn;
+        }
+
+        private static void BtnTheme_EnabledChanged(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            if (btn.Enabled && btn.Tag is Color)
+            {
+                btn.BackColor = (Color)btn.Tag;
+                btn.Cursor = Cursors.Hand;
+            }
+            else
+            {
+                btn.BackColor = Color.FromArgb(190, 184, 180);
+                btn.Cursor = Cursors.Default;
+            }
         }
 
         public static Label CreateLabel(string text)

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Text.RegularExpressions;
 using QuanLyQuanCaPhe.Data;
 
 namespace QuanLyQuanCaPhe.Functions
@@ -16,197 +15,231 @@ namespace QuanLyQuanCaPhe.Functions
         public string TrangThaiLamViec { get; set; }
     }
 
-    // Nghiệp vụ nhân viên (FrmNhanVien). Nhân viên không bị xóa vì còn liên kết dữ liệu;
-    // muốn ngừng sử dụng thì chuyển trạng thái NGHI_VIEC.
+    // Nghiệp vụ nhân viên: tìm kiếm, thêm mới, cập nhật và khóa tài khoản khi nhân viên nghỉ
     internal static class EmployeeService
     {
         public const string DangLam = "DANG_LAM";
         public const string TamNghi = "TAM_NGHI";
         public const string NghiViec = "NGHI_VIEC";
-        public static readonly string[] Statuses = { DangLam, TamNghi, NghiViec };
 
         private const string AdminRoleId = "VT01";
 
-        // Tìm kiếm theo mã / họ tên / số điện thoại và lọc theo trạng thái
+        // Tìm kiếm theo mã, họ tên hoặc số điện thoại và lọc theo trạng thái
         public static DataTable Search(string keyword, string status)
         {
-            keyword = (keyword ?? "").Trim();
-            string like = "%" + keyword.Replace("[", "[[]")
-                                       .Replace("%", "[%]")
-                                       .Replace("_", "[_]") + "%";
+            if (keyword == null)
+                keyword = "";
+            else
+                keyword = keyword.Trim();
 
-            return DatabaseHelper.GetData(
-                @"SELECT MaNhanVien, HoTen, SoDienThoai, NgaySinh, NgayVaoLam, TrangThaiLamViec
-                  FROM dbo.NhanVien
-                  WHERE (@kw = N'' OR MaNhanVien LIKE @like OR HoTen LIKE @like OR SoDienThoai LIKE @like)
-                    AND (@st = '' OR TrangThaiLamViec = @st)
-                  ORDER BY MaNhanVien",
+            if (status == null)
+                status = "";
+
+            string sql = @"SELECT MaNhanVien, HoTen, SoDienThoai, NgaySinh, NgayVaoLam, TrangThaiLamViec
+                           FROM dbo.NhanVien
+                           WHERE (@kw = N'' OR MaNhanVien LIKE N'%' + @kw + N'%'
+                                            OR HoTen LIKE N'%' + @kw + N'%'
+                                            OR SoDienThoai LIKE '%' + @kw + '%')
+                             AND (@st = '' OR TrangThaiLamViec = @st)
+                           ORDER BY MaNhanVien";
+
+            return DatabaseHelper.GetData(sql,
                 new SqlParameter("@kw", keyword),
-                new SqlParameter("@like", like),
-                new SqlParameter("@st", status ?? ""));
+                new SqlParameter("@st", status));
         }
 
-        // Thêm mới hoặc cập nhật. Trả về mã nhân viên.
-        public static string Save(EmployeeInfo e, bool isNew)
+        // Thêm mới hoặc cập nhật thông tin nhân viên (trả về mã nhân viên)
+        public static string Save(EmployeeInfo nv, bool isNew)
         {
-            if (!AuthorizationService.HasPermission(Permission.ManageEmployees))
-                throw new BusinessException("Bạn không có quyền quản lý nhân viên.");
+            if (AuthorizationService.HasPermission(Permission.ManageEmployees) == false)
+                throw new Exception("Bạn không có quyền quản lý nhân viên.");
 
-            Validate(e);
+            KiemTraDuLieu(nv);
 
             using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
-                using (SqlTransaction tx = conn.BeginTransaction(IsolationLevel.Serializable))
+                SqlTransaction tx = conn.BeginTransaction();
+                try
                 {
-                    try
-                    {
-                        string id = isNew ? Insert(conn, tx, e) : Update(conn, tx, e);
-                        tx.Commit();
-                        return id;
-                    }
-                    catch (SqlException ex)
-                    {
-                        tx.Rollback();
-                        if (ex.Number == 2627 || ex.Number == 2601)
-                            throw new BusinessException("Số điện thoại đã được nhân viên khác sử dụng.");
-                        throw;
-                    }
-                    catch (Exception)
-                    {
-                        tx.Rollback();
-                        throw;
-                    }
+                    string maNV;
+                    if (isNew == true)
+                        maNV = ThemMoi(conn, tx, nv);
+                    else
+                        maNV = CapNhat(conn, tx, nv);
+
+                    tx.Commit();
+                    return maNV;
+                }
+                catch (SqlException ex)
+                {
+                    tx.Rollback();
+                    if (ex.Number == 2627 || ex.Number == 2601)
+                        throw new Exception("Số điện thoại đã được nhân viên khác sử dụng.");
+                    throw;
+                }
+                catch
+                {
+                    tx.Rollback();
+                    throw;
                 }
             }
         }
 
-        // ---------- Kiểm tra dữ liệu đầu vào ----------
-        private static void Validate(EmployeeInfo e)
+        // Kiểm tra họ tên, số điện thoại, ngày sinh, ngày vào làm và trạng thái
+        private static void KiemTraDuLieu(EmployeeInfo nv)
         {
-            e.HoTen = Regex.Replace((e.HoTen ?? "").Trim(), @"\s+", " ");
-            e.SoDienThoai = (e.SoDienThoai ?? "").Trim();
+            if (nv.HoTen == null)
+                nv.HoTen = "";
+            else
+                nv.HoTen = nv.HoTen.Trim();
 
-            if (e.HoTen.Length == 0)
-                throw new BusinessException("Vui lòng nhập họ tên nhân viên.");
-            if (e.HoTen.Length < 2 || e.HoTen.Length > 100 ||
-                !Regex.IsMatch(e.HoTen, @"^[\p{L} .'-]+$"))
-                throw new BusinessException("Họ tên không hợp lệ (chỉ gồm chữ cái và khoảng trắng, tối đa 100 ký tự).");
+            if (nv.SoDienThoai == null)
+                nv.SoDienThoai = "";
+            else
+                nv.SoDienThoai = nv.SoDienThoai.Trim();
 
-            if (!Regex.IsMatch(e.SoDienThoai, @"^0\d{9}$"))
-                throw new BusinessException("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.");
+            if (nv.HoTen.Length < 2 || nv.HoTen.Length > 100)
+                throw new Exception("Họ tên nhân viên phải từ 2 đến 100 ký tự.");
+
+            for (int i = 0; i < nv.HoTen.Length; i++)
+            {
+                char c = nv.HoTen[i];
+                if (!char.IsLetter(c) && c != ' ' && c != '.' && c != '-' && c != '\'')
+                    throw new Exception("Họ tên chỉ được chứa chữ cái và khoảng trắng.");
+            }
+
+            if (nv.SoDienThoai.Length != 10 || nv.SoDienThoai[0] != '0')
+                throw new Exception("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.");
+
+            for (int i = 0; i < nv.SoDienThoai.Length; i++)
+            {
+                if (!char.IsDigit(nv.SoDienThoai[i]))
+                    throw new Exception("Số điện thoại chỉ được chứa chữ số.");
+            }
 
             DateTime today = DateTime.Today;
-            if (e.NgaySinh.Date > today.AddYears(-16))
-                throw new BusinessException("Nhân viên phải đủ 16 tuổi trở lên.");
-            if (e.NgayVaoLam.Date > today)
-                throw new BusinessException("Ngày vào làm không được lớn hơn ngày hiện tại.");
-            if (e.NgayVaoLam.Date < e.NgaySinh.Date.AddYears(16))
-                throw new BusinessException("Ngày vào làm phải sau ngày nhân viên đủ 16 tuổi.");
+            if (nv.NgaySinh.Date > today.AddYears(-16))
+                throw new Exception("Nhân viên phải đủ 16 tuổi trở lên.");
+            if (nv.NgayVaoLam.Date > today)
+                throw new Exception("Ngày vào làm không được lớn hơn ngày hiện tại.");
+            if (nv.NgayVaoLam.Date < nv.NgaySinh.Date.AddYears(16))
+                throw new Exception("Ngày vào làm phải sau ngày nhân viên đủ 16 tuổi.");
 
-            if (Array.IndexOf(Statuses, e.TrangThaiLamViec) < 0)
-                throw new BusinessException("Trạng thái làm việc không hợp lệ.");
+            if (nv.TrangThaiLamViec != DangLam && nv.TrangThaiLamViec != TamNghi && nv.TrangThaiLamViec != NghiViec)
+                throw new Exception("Trạng thái làm việc không hợp lệ.");
         }
 
-        // ---------- Thêm / sửa (cùng một transaction) ----------
-        private static string Insert(SqlConnection conn, SqlTransaction tx, EmployeeInfo e)
+        public static string GetNextEmployeeId()
         {
-            if (Scalar<int>(conn, tx,
-                "SELECT COUNT(1) FROM dbo.NhanVien WITH (UPDLOCK, HOLDLOCK) WHERE SoDienThoai = @sdt",
-                new SqlParameter("@sdt", e.SoDienThoai)) > 0)
-                throw new BusinessException("Số điện thoại đã được nhân viên khác sử dụng.");
+            using (SqlConnection conn = DatabaseHelper.GetConnection())
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(
+                    "SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(MaNhanVien, 3, 18) AS INT)), 0) + 1 " +
+                    "FROM dbo.NhanVien WHERE MaNhanVien LIKE 'NV[0-9]%'",
+                    conn);
+                int next = Convert.ToInt32(cmd.ExecuteScalar());
+                return "NV" + next.ToString("000");
+            }
+        }
 
-            int next = Scalar<int>(conn, tx,
-                @"SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(MaNhanVien, 3, 18) AS INT)), 0) + 1
-                  FROM dbo.NhanVien WITH (UPDLOCK, HOLDLOCK)");
+        private static string ThemMoi(SqlConnection conn, SqlTransaction tx, EmployeeInfo nv)
+        {
+            SqlCommand cmdCheckSDT = new SqlCommand(
+                "SELECT COUNT(1) FROM dbo.NhanVien WITH (UPDLOCK, HOLDLOCK) WHERE SoDienThoai = @sdt",
+                conn, tx);
+            cmdCheckSDT.Parameters.AddWithValue("@sdt", nv.SoDienThoai);
+            if (Convert.ToInt32(cmdCheckSDT.ExecuteScalar()) > 0)
+                throw new Exception("Số điện thoại đã được nhân viên khác sử dụng.");
+
+            SqlCommand cmdMax = new SqlCommand(
+                "SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(MaNhanVien, 3, 18) AS INT)), 0) + 1 FROM dbo.NhanVien WITH (UPDLOCK, HOLDLOCK)",
+                conn, tx);
+            int next = Convert.ToInt32(cmdMax.ExecuteScalar());
             string id = "NV" + next.ToString("000");
 
-            Exec(conn, tx,
+            SqlCommand cmdInsert = new SqlCommand(
                 @"INSERT INTO dbo.NhanVien (MaNhanVien, HoTen, SoDienThoai, NgaySinh, NgayVaoLam, TrangThaiLamViec)
                   VALUES (@id, @ten, @sdt, @ns, @nvl, @tt)",
-                new SqlParameter("@id", id),
-                new SqlParameter("@ten", e.HoTen),
-                new SqlParameter("@sdt", e.SoDienThoai),
-                new SqlParameter("@ns", e.NgaySinh.Date),
-                new SqlParameter("@nvl", e.NgayVaoLam.Date),
-                new SqlParameter("@tt", e.TrangThaiLamViec));
+                conn, tx);
+            cmdInsert.Parameters.AddWithValue("@id", id);
+            cmdInsert.Parameters.AddWithValue("@ten", nv.HoTen);
+            cmdInsert.Parameters.AddWithValue("@sdt", nv.SoDienThoai);
+            cmdInsert.Parameters.AddWithValue("@ns", nv.NgaySinh.Date);
+            cmdInsert.Parameters.AddWithValue("@nvl", nv.NgayVaoLam.Date);
+            cmdInsert.Parameters.AddWithValue("@tt", nv.TrangThaiLamViec);
+            cmdInsert.ExecuteNonQuery();
+
             return id;
         }
 
-        private static string Update(SqlConnection conn, SqlTransaction tx, EmployeeInfo e)
+        private static string CapNhat(SqlConnection conn, SqlTransaction tx, EmployeeInfo nv)
         {
-            if (Scalar<int>(conn, tx,
+            SqlCommand cmdTonTai = new SqlCommand(
                 "SELECT COUNT(1) FROM dbo.NhanVien WHERE MaNhanVien = @id",
-                new SqlParameter("@id", e.MaNhanVien)) == 0)
-                throw new BusinessException("Không tìm thấy nhân viên " + e.MaNhanVien + ".");
+                conn, tx);
+            cmdTonTai.Parameters.AddWithValue("@id", nv.MaNhanVien);
+            if (Convert.ToInt32(cmdTonTai.ExecuteScalar()) == 0)
+                throw new Exception("Không tìm thấy nhân viên " + nv.MaNhanVien + ".");
 
-            if (Scalar<int>(conn, tx,
+            SqlCommand cmdTrungSDT = new SqlCommand(
                 "SELECT COUNT(1) FROM dbo.NhanVien WITH (UPDLOCK, HOLDLOCK) WHERE SoDienThoai = @sdt AND MaNhanVien <> @id",
-                new SqlParameter("@sdt", e.SoDienThoai),
-                new SqlParameter("@id", e.MaNhanVien)) > 0)
-                throw new BusinessException("Số điện thoại đã được nhân viên khác sử dụng.");
+                conn, tx);
+            cmdTrungSDT.Parameters.AddWithValue("@sdt", nv.SoDienThoai);
+            cmdTrungSDT.Parameters.AddWithValue("@id", nv.MaNhanVien);
+            if (Convert.ToInt32(cmdTrungSDT.ExecuteScalar()) > 0)
+                throw new Exception("Số điện thoại đã được nhân viên khác sử dụng.");
 
-            bool leaving = e.TrangThaiLamViec != DangLam;
-            if (leaving)
+            bool nghiLam = (nv.TrangThaiLamViec != DangLam);
+            if (nghiLam == true)
             {
-                if (e.MaNhanVien == UserSession.MaNhanVien)
-                    throw new BusinessException("Không thể chuyển chính tài khoản đang đăng nhập sang trạng thái nghỉ.");
+                if (nv.MaNhanVien == UserSession.MaNhanVien)
+                    throw new Exception("Không thể chuyển chính tài khoản đang đăng nhập sang trạng thái nghỉ.");
 
-                // Không được làm mất Admin cuối cùng đang hoạt động
-                bool isActiveAdmin = Scalar<int>(conn, tx,
-                    @"SELECT COUNT(1) FROM dbo.TaiKhoan
-                      WHERE MaNhanVien = @id AND MaVaiTro = @admin AND TrangThaiTaiKhoan = 1",
-                    new SqlParameter("@id", e.MaNhanVien),
-                    new SqlParameter("@admin", AdminRoleId)) > 0;
-                if (isActiveAdmin)
+                SqlCommand cmdIsAdmin = new SqlCommand(
+                    "SELECT COUNT(1) FROM dbo.TaiKhoan WHERE MaNhanVien = @id AND MaVaiTro = @admin AND TrangThaiTaiKhoan = 1",
+                    conn, tx);
+                cmdIsAdmin.Parameters.AddWithValue("@id", nv.MaNhanVien);
+                cmdIsAdmin.Parameters.AddWithValue("@admin", AdminRoleId);
+                bool laAdmin = Convert.ToInt32(cmdIsAdmin.ExecuteScalar()) > 0;
+
+                if (laAdmin == true)
                 {
-                    int others = Scalar<int>(conn, tx,
-                        @"SELECT COUNT(1) FROM dbo.TaiKhoan
-                          WHERE MaVaiTro = @admin AND TrangThaiTaiKhoan = 1 AND MaNhanVien <> @id",
-                        new SqlParameter("@admin", AdminRoleId),
-                        new SqlParameter("@id", e.MaNhanVien));
-                    if (others == 0)
-                        throw new BusinessException("Đây là Admin đang hoạt động cuối cùng, không thể cho nghỉ.");
+                    SqlCommand cmdOtherAdmin = new SqlCommand(
+                        "SELECT COUNT(1) FROM dbo.TaiKhoan WHERE MaVaiTro = @admin AND TrangThaiTaiKhoan = 1 AND MaNhanVien <> @id",
+                        conn, tx);
+                    cmdOtherAdmin.Parameters.AddWithValue("@admin", AdminRoleId);
+                    cmdOtherAdmin.Parameters.AddWithValue("@id", nv.MaNhanVien);
+                    if (Convert.ToInt32(cmdOtherAdmin.ExecuteScalar()) == 0)
+                        throw new Exception("Đây là Admin đang hoạt động cuối cùng, không thể cho nghỉ.");
                 }
             }
 
-            Exec(conn, tx,
+            SqlCommand cmdUpdate = new SqlCommand(
                 @"UPDATE dbo.NhanVien
                   SET HoTen = @ten, SoDienThoai = @sdt, NgaySinh = @ns, NgayVaoLam = @nvl, TrangThaiLamViec = @tt
                   WHERE MaNhanVien = @id",
-                new SqlParameter("@id", e.MaNhanVien),
-                new SqlParameter("@ten", e.HoTen),
-                new SqlParameter("@sdt", e.SoDienThoai),
-                new SqlParameter("@ns", e.NgaySinh.Date),
-                new SqlParameter("@nvl", e.NgayVaoLam.Date),
-                new SqlParameter("@tt", e.TrangThaiLamViec));
+                conn, tx);
+            cmdUpdate.Parameters.AddWithValue("@id", nv.MaNhanVien);
+            cmdUpdate.Parameters.AddWithValue("@ten", nv.HoTen);
+            cmdUpdate.Parameters.AddWithValue("@sdt", nv.SoDienThoai);
+            cmdUpdate.Parameters.AddWithValue("@ns", nv.NgaySinh.Date);
+            cmdUpdate.Parameters.AddWithValue("@nvl", nv.NgayVaoLam.Date);
+            cmdUpdate.Parameters.AddWithValue("@tt", nv.TrangThaiLamViec);
+            cmdUpdate.ExecuteNonQuery();
 
-            // Nhân viên tạm nghỉ / nghỉ việc thì khóa luôn tài khoản (mở lại do Admin thực hiện ở tab Tài khoản)
-            if (leaving)
-                Exec(conn, tx,
+            // Nếu nhân viên nghỉ việc/tạm nghỉ thì tự khóa tài khoản đăng nhập
+            if (nghiLam == true)
+            {
+                SqlCommand cmdKhoaTK = new SqlCommand(
                     "UPDATE dbo.TaiKhoan SET TrangThaiTaiKhoan = 0 WHERE MaNhanVien = @id",
-                    new SqlParameter("@id", e.MaNhanVien));
-
-            return e.MaNhanVien;
-        }
-
-        // ---------- Hàm trợ giúp chạy lệnh trong transaction ----------
-        private static T Scalar<T>(SqlConnection conn, SqlTransaction tx, string sql, params SqlParameter[] p)
-        {
-            using (SqlCommand cmd = new SqlCommand(sql, conn, tx))
-            {
-                cmd.Parameters.AddRange(p);
-                return (T)Convert.ChangeType(cmd.ExecuteScalar(), typeof(T));
+                    conn, tx);
+                cmdKhoaTK.Parameters.AddWithValue("@id", nv.MaNhanVien);
+                cmdKhoaTK.ExecuteNonQuery();
             }
-        }
 
-        private static void Exec(SqlConnection conn, SqlTransaction tx, string sql, params SqlParameter[] p)
-        {
-            using (SqlCommand cmd = new SqlCommand(sql, conn, tx))
-            {
-                cmd.Parameters.AddRange(p);
-                cmd.ExecuteNonQuery();
-            }
+            return nv.MaNhanVien;
         }
     }
 }
