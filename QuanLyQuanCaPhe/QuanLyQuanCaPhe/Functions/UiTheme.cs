@@ -192,5 +192,62 @@ namespace QuanLyQuanCaPhe.Functions
                 MessageBox.Show(owner, "Đã xảy ra lỗi hệ thống:\n" + ex.Message,
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
+        // Áp dụng màu cho các nút trong Form hoặc UserControl
+        public static void ApplyButtonTheme(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                Button btn = control as Button;
+
+                if (btn != null && (btn.Tag == null || btn.Tag is Color))
+                {
+                    string ten = (btn.Name + " " + btn.Text).ToLower();
+                    Color mau;
+
+                    if (ten.Contains("xoa") || ten.Contains("xóa") ||
+                        ten.Contains("huy") || ten.Contains("hủy") ||
+                        ten.Contains("ngung") || ten.Contains("ngừng"))
+                        mau = Red;
+
+                    else if (ten.Contains("luu") || ten.Contains("lưu") ||
+                             ten.Contains("xacnhan") || ten.Contains("xác nhận"))
+                        mau = Green;
+
+                    else if (ten.Contains("nhapmoi") || ten.Contains("nhập mới") ||
+                             ten.Contains("lammoi") || ten.Contains("làm mới") ||
+                             ten.Contains("datlai") || ten.Contains("đặt lại"))
+                        mau = Grey;
+
+                    else
+                        mau = Brown;
+
+                    StyleButton(btn, mau);
+                }
+
+                if (control.HasChildren)
+                    ApplyButtonTheme(control);
+            }
+        }
+
+        // Định dạng chung cho nút
+        public static void StyleButton(Button btn, Color mau)
+        {
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseOverBackColor = ControlPaint.Light(mau);
+            btn.FlatAppearance.MouseDownBackColor = ControlPaint.Dark(mau);
+            btn.BackColor = mau;
+            btn.ForeColor = Color.White;
+            btn.Font = BoldFont;
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+            btn.Tag = mau;
+
+            btn.EnabledChanged -= BtnTheme_EnabledChanged;
+            btn.EnabledChanged += BtnTheme_EnabledChanged;
+            BtnTheme_EnabledChanged(btn, EventArgs.Empty);
+        }
+
     }
 }

@@ -31,6 +31,7 @@ namespace QuanLyQuanCaPhe.UserControls
         public UcQuanLyMon()
         {
             InitializeComponent();
+            UiTheme.ApplyButtonTheme(this);
             recipeService = new RecipeService();
             this.Load += UcQuanLyMon_Load;
         }
@@ -831,6 +832,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 dangSuaCongThuc = false;
 
                 btnTaoCongThuc.Text = "Lưu công thức";
+                UiTheme.StyleButton(btnTaoCongThuc, UiTheme.Green);
                 btnSuaCongThuc.Enabled = false;
                 btnHuyCongThuc.Enabled = true;
 
@@ -927,6 +929,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 dangTaoCongThuc = false;
 
                 btnSuaCongThuc.Text = "Lưu sửa";
+                UiTheme.StyleButton(btnSuaCongThuc, UiTheme.Green);
                 btnTaoCongThuc.Enabled = false;
                 btnHuyCongThuc.Enabled = true;
 
@@ -956,6 +959,8 @@ namespace QuanLyQuanCaPhe.UserControls
 
             btnTaoCongThuc.Text = "Tạo mới";
             btnSuaCongThuc.Text = "Sửa";
+            UiTheme.StyleButton(btnTaoCongThuc, UiTheme.Brown);
+            UiTheme.StyleButton(btnSuaCongThuc, UiTheme.Brown);
 
             bool coQuyen = AuthorizationService.HasPermission(Permission.ManageRecipes) && maMonDangChon != "";
             btnTaoCongThuc.Enabled = coQuyen;

@@ -28,15 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea7 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend7 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series7 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea8 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend8 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series8 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea9 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend9 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series9 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.btnDatLaiNL = new System.Windows.Forms.Button();
             this.lblTieuDeHoaDonDaHuy = new System.Windows.Forms.Label();
             this.lblSoHoaDonDaHuy = new System.Windows.Forms.Label();
@@ -555,17 +555,17 @@
             // 
             // chartTrangThaiHoaDon
             // 
-            chartArea1.Name = "ChartArea1";
-            this.chartTrangThaiHoaDon.ChartAreas.Add(chartArea1);
+            chartArea7.Name = "ChartArea1";
+            this.chartTrangThaiHoaDon.ChartAreas.Add(chartArea7);
             this.chartTrangThaiHoaDon.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend1.Name = "Legend1";
-            this.chartTrangThaiHoaDon.Legends.Add(legend1);
+            legend7.Name = "Legend1";
+            this.chartTrangThaiHoaDon.Legends.Add(legend7);
             this.chartTrangThaiHoaDon.Location = new System.Drawing.Point(6, 6);
             this.chartTrangThaiHoaDon.Name = "chartTrangThaiHoaDon";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            this.chartTrangThaiHoaDon.Series.Add(series1);
+            series7.ChartArea = "ChartArea1";
+            series7.Legend = "Legend1";
+            series7.Name = "Series1";
+            this.chartTrangThaiHoaDon.Series.Add(series7);
             this.chartTrangThaiHoaDon.Size = new System.Drawing.Size(1160, 231);
             this.chartTrangThaiHoaDon.TabIndex = 3;
             // 
@@ -616,9 +616,9 @@
             // btnThongKeHD
             // 
             this.btnThongKeHD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnThongKeHD.Location = new System.Drawing.Point(804, 4);
+            this.btnThongKeHD.Location = new System.Drawing.Point(756, 4);
             this.btnThongKeHD.Name = "btnThongKeHD";
-            this.btnThongKeHD.Size = new System.Drawing.Size(115, 38);
+            this.btnThongKeHD.Size = new System.Drawing.Size(155, 38);
             this.btnThongKeHD.TabIndex = 5;
             this.btnThongKeHD.Text = "Thống kê";
             this.btnThongKeHD.UseVisualStyleBackColor = true;
@@ -660,9 +660,9 @@
             // btnThongKeMBC
             // 
             this.btnThongKeMBC.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnThongKeMBC.Location = new System.Drawing.Point(804, 4);
+            this.btnThongKeMBC.Location = new System.Drawing.Point(761, 4);
             this.btnThongKeMBC.Name = "btnThongKeMBC";
-            this.btnThongKeMBC.Size = new System.Drawing.Size(115, 38);
+            this.btnThongKeMBC.Size = new System.Drawing.Size(155, 38);
             this.btnThongKeMBC.TabIndex = 4;
             this.btnThongKeMBC.Text = "Thống kê";
             this.btnThongKeMBC.UseVisualStyleBackColor = true;
@@ -1045,17 +1045,17 @@
             // 
             // chartDoanhThu
             // 
-            chartArea2.Name = "ChartArea1";
-            this.chartDoanhThu.ChartAreas.Add(chartArea2);
+            chartArea8.Name = "ChartArea1";
+            this.chartDoanhThu.ChartAreas.Add(chartArea8);
             this.chartDoanhThu.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend2.Name = "Legend1";
-            this.chartDoanhThu.Legends.Add(legend2);
+            legend8.Name = "Legend1";
+            this.chartDoanhThu.Legends.Add(legend8);
             this.chartDoanhThu.Location = new System.Drawing.Point(6, 6);
             this.chartDoanhThu.Name = "chartDoanhThu";
-            series2.ChartArea = "ChartArea1";
-            series2.Legend = "Legend1";
-            series2.Name = "Series1";
-            this.chartDoanhThu.Series.Add(series2);
+            series8.ChartArea = "ChartArea1";
+            series8.Legend = "Legend1";
+            series8.Name = "Series1";
+            this.chartDoanhThu.Series.Add(series8);
             this.chartDoanhThu.Size = new System.Drawing.Size(1160, 231);
             this.chartDoanhThu.TabIndex = 3;
             // 
@@ -1254,9 +1254,9 @@
             // btnThongKeDT
             // 
             this.btnThongKeDT.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnThongKeDT.Location = new System.Drawing.Point(804, 4);
+            this.btnThongKeDT.Location = new System.Drawing.Point(764, 4);
             this.btnThongKeDT.Name = "btnThongKeDT";
-            this.btnThongKeDT.Size = new System.Drawing.Size(115, 38);
+            this.btnThongKeDT.Size = new System.Drawing.Size(155, 38);
             this.btnThongKeDT.TabIndex = 4;
             this.btnThongKeDT.Text = "Thống kê";
             this.btnThongKeDT.UseVisualStyleBackColor = true;
@@ -1818,17 +1818,17 @@
             // 
             // chartTopMonBanChay
             // 
-            chartArea3.Name = "ChartArea1";
-            this.chartTopMonBanChay.ChartAreas.Add(chartArea3);
+            chartArea9.Name = "ChartArea1";
+            this.chartTopMonBanChay.ChartAreas.Add(chartArea9);
             this.chartTopMonBanChay.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend3.Name = "Legend1";
-            this.chartTopMonBanChay.Legends.Add(legend3);
+            legend9.Name = "Legend1";
+            this.chartTopMonBanChay.Legends.Add(legend9);
             this.chartTopMonBanChay.Location = new System.Drawing.Point(6, 6);
             this.chartTopMonBanChay.Name = "chartTopMonBanChay";
-            series3.ChartArea = "ChartArea1";
-            series3.Legend = "Legend1";
-            series3.Name = "Series1";
-            this.chartTopMonBanChay.Series.Add(series3);
+            series9.ChartArea = "ChartArea1";
+            series9.Legend = "Legend1";
+            series9.Name = "Series1";
+            this.chartTopMonBanChay.Series.Add(series9);
             this.chartTopMonBanChay.Size = new System.Drawing.Size(1160, 231);
             this.chartTopMonBanChay.TabIndex = 3;
             // 

@@ -17,6 +17,7 @@ namespace QuanLyQuanCaPhe.UserControls
         public UcThongKeBaoCao()
         {
             InitializeComponent();
+            UiTheme.ApplyButtonTheme(this);
             thongKeService = new ThongKeBaoCaoService();
             this.Load += UcThongKeBaoCao_Load;
         }
