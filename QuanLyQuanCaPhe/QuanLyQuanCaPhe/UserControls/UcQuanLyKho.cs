@@ -21,6 +21,7 @@ namespace QuanLyQuanCaPhe
         public UcQuanLyKho()
         {
             InitializeComponent();
+            UiTheme.ApplyButtonTheme(this);
         }
 
         private void UcQuanLyKho_Load(object sender, EventArgs e)
