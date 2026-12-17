@@ -851,7 +851,7 @@ namespace QuanLyQuanCaPhe.UserControls
                         if (cot.Visible) soCot++;
 
                     // Tiêu đề báo cáo
-                    ws.Cell(1, 1).Value = "AURA COFFEE SHOP";
+                    ws.Cell(1, 1).Value = "AURA COFFEE";
                     ws.Range(1, 1, 1, soCot).Merge();
                     ws.Cell(1, 1).Style.Font.Bold = true;
                     ws.Cell(1, 1).Style.Font.FontSize = 18;
