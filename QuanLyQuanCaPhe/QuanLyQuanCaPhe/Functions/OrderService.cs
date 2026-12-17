@@ -11,6 +11,8 @@ namespace QuanLyQuanCaPhe.Functions
         // Lấy danh sách nhóm món đang hoạt động để đổ vào ComboBox
         public static DataTable LayNhomMon()
         {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ViewMenu);
             string sql = @"SELECT MaNhom, TenNhom
                            FROM dbo.NhomMon
                            WHERE TrangThaiHoatDong = 1
@@ -21,6 +23,8 @@ namespace QuanLyQuanCaPhe.Functions
         // Lấy danh sách món đang kinh doanh (có thể lọc theo nhóm và tên món)
         public static DataTable LayThucDon(string maNhom, string tuKhoa)
         {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ViewMenu);
             if (maNhom == null)
                 maNhom = "";
 
@@ -46,6 +50,8 @@ namespace QuanLyQuanCaPhe.Functions
         // Lấy thông tin đầu phiếu của phiếu gọi món
         public static DataRow LayThongTinPhieu(string maPhieu)
         {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.LookupOrders);
             string sql = @"SELECT p.MaPhieu, p.ThoiGianLap, p.TrangThaiPhieu, p.MaBan, b.TenBan,
                                   p.MaNhanVien, nv.HoTen AS TenNhanVien
                            FROM dbo.PhieuGoiMon p
@@ -63,6 +69,8 @@ namespace QuanLyQuanCaPhe.Functions
         // Lấy danh sách các dòng món đã gọi trong 1 phiếu
         public static DataTable LayChiTietPhieu(string maPhieu)
         {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.LookupOrders);
             string sql = @"SELECT ct.MaMon,
                                   m.TenMon,
                                   ct.LanGoi,
@@ -117,7 +125,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             if (AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders) == false)
                 throw new Exception("Bạn không có quyền lập phiếu gọi món.");
-
+            AccountService.RequireValidSession();
             using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
@@ -172,7 +180,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             if (AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders) == false)
                 throw new Exception("Bạn không có quyền gọi món.");
-
+            AccountService.RequireValidSession();
             if (soLuong <= 0)
                 throw new Exception("Số lượng món phải lớn hơn 0.");
 
@@ -255,7 +263,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             if (AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders) == false)
                 throw new Exception("Bạn không có quyền sửa số lượng món.");
-
+            AccountService.RequireValidSession();
             if (soLuongMoi <= 0)
                 throw new Exception("Số lượng mới phải lớn hơn 0.");
 
@@ -329,7 +337,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             if (AuthorizationService.HasPermission(Permission.ConfirmPreparation) == false)
                 throw new Exception("Bạn không có quyền xác nhận chế biến.");
-
+            AccountService.RequireValidSession();
             using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();

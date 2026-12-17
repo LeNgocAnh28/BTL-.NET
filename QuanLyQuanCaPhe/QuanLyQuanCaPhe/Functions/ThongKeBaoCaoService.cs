@@ -21,17 +21,30 @@ namespace QuanLyQuanCaPhe.Functions
         // 2. Lấy danh sách thu ngân
         public DataTable LayDanhSachThuNgan()
         {
+            AccountService.RequireValidSession();
+            bool xemToanQuan = AuthorizationService.HasPermission(Permission.ViewWholeRestaurantRevenue);
+            bool xemTheoCa = AuthorizationService.HasPermission(Permission.ViewRevenueByCashierAndShift);
+            if (!xemToanQuan && !xemTheoCa)
+            {
+                throw new UnauthorizedAccessException("Bạn không có quyền xem danh sách thu ngân.");
+            }
+            string maNV = UserSession.MaNhanVien;
+            if (!xemToanQuan && string.IsNullOrWhiteSpace(maNV))
+            {
+                throw new UnauthorizedAccessException("Không xác định được thu ngân đang đăng nhập.");
+            }
             string sql = @"
-                SELECT DISTINCT NV.MaNhanVien, NV.HoTen
-                FROM dbo.NhanVien NV
-                INNER JOIN dbo.TaiKhoan TK ON NV.MaNhanVien = TK.MaNhanVien
-                INNER JOIN dbo.VaiTro VT ON TK.MaVaiTro = VT.MaVaiTro
-                WHERE VT.TenVaiTro = N'Thu ngân'
-                  AND NV.TrangThaiLamViec = 'DANG_LAM'
-                  AND TK.TrangThaiTaiKhoan = 1
-                ORDER BY NV.HoTen";
+        SELECT DISTINCT NV.MaNhanVien, NV.HoTen
+        FROM dbo.NhanVien NV
+        INNER JOIN dbo.TaiKhoan TK ON NV.MaNhanVien = TK.MaNhanVien
+        INNER JOIN dbo.VaiTro VT ON TK.MaVaiTro = VT.MaVaiTro
+        WHERE VT.TenVaiTro = N'Thu ngân'
+          AND NV.TrangThaiLamViec = 'DANG_LAM'
+          AND TK.TrangThaiTaiKhoan = 1
+          AND (@XemToanQuan = 1 OR NV.MaNhanVien = @MaNhanVien)
+        ORDER BY NV.HoTen";
 
-            return DatabaseHelper.GetData(sql);
+            return DatabaseHelper.GetData(sql, new SqlParameter("@XemToanQuan", xemToanQuan), new SqlParameter("@MaNhanVien", maNV ?? ""));
         }
 
         // 3. Lấy danh sách nhóm món

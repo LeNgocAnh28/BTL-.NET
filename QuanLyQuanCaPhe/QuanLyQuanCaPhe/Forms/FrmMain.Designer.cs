@@ -34,8 +34,8 @@
             this.lblTenNhanVien = new System.Windows.Forms.Label();
             this.pnlVienHeader = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
+            this.lblGioiThieu = new System.Windows.Forms.Label();
+            this.lblTenQuan = new System.Windows.Forms.Label();
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.pnlThanhChon = new System.Windows.Forms.Panel();
@@ -63,8 +63,8 @@
             this.pnlHeader.Controls.Add(this.pnlThongTinNguoiDung);
             this.pnlHeader.Controls.Add(this.pnlVienHeader);
             this.pnlHeader.Controls.Add(this.picLogo);
-            this.pnlHeader.Controls.Add(this.label2);
-            this.pnlHeader.Controls.Add(this.label1);
+            this.pnlHeader.Controls.Add(this.lblGioiThieu);
+            this.pnlHeader.Controls.Add(this.lblTenQuan);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
@@ -126,27 +126,27 @@
             this.picLogo.TabIndex = 3;
             this.picLogo.TabStop = false;
             // 
-            // label2
+            // lblGioiThieu
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(200)))));
-            this.label2.Location = new System.Drawing.Point(83, 50);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(268, 16);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Quản lý quán cà phê dễ dàng hơn mỗi ngày!";
+            this.lblGioiThieu.AutoSize = true;
+            this.lblGioiThieu.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGioiThieu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(200)))));
+            this.lblGioiThieu.Location = new System.Drawing.Point(83, 50);
+            this.lblGioiThieu.Name = "lblGioiThieu";
+            this.lblGioiThieu.Size = new System.Drawing.Size(268, 16);
+            this.lblGioiThieu.TabIndex = 1;
+            this.lblGioiThieu.Text = "Quản lý quán cà phê dễ dàng hơn mỗi ngày!";
             // 
-            // label1
+            // lblTenQuan
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(245)))), ((int)(((byte)(236)))));
-            this.label1.Location = new System.Drawing.Point(82, 16);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(134, 25);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Aura Coffee ";
+            this.lblTenQuan.AutoSize = true;
+            this.lblTenQuan.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenQuan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(245)))), ((int)(((byte)(236)))));
+            this.lblTenQuan.Location = new System.Drawing.Point(82, 16);
+            this.lblTenQuan.Name = "lblTenQuan";
+            this.lblTenQuan.Size = new System.Drawing.Size(134, 25);
+            this.lblTenQuan.TabIndex = 0;
+            this.lblTenQuan.Text = "Aura Coffee ";
             // 
             // tlpMain
             // 
@@ -401,8 +401,8 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlHeader;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblTenQuan;
+        private System.Windows.Forms.Label lblGioiThieu;
         private System.Windows.Forms.Panel pnlThongTinNguoiDung;
         private System.Windows.Forms.Label lblTenNhanVien;
         private System.Windows.Forms.Label lblVaiTro;

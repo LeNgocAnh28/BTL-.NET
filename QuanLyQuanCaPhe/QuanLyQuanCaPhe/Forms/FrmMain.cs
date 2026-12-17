@@ -24,7 +24,7 @@ namespace QuanLyQuanCaPhe.Forms
         {
             InitializeComponent();
             TaoNutDoiMatKhau();
-            UiTheme.StyleButton(btnDangXuat, UiTheme.Red);
+            this.Load += FrmMain_Load;
         }
 
         private void FrmMain_Load(object sender, EventArgs e)
@@ -92,6 +92,65 @@ namespace QuanLyQuanCaPhe.Forms
                     return null;
             }
         }
+        // Kiểm tra quyền truy cập từng màn hình
+        private bool CoQuyenMoManHinh(string tenUC)
+        {
+            switch (tenUC)
+            {
+                case "BanHang":
+                    return AuthorizationService.HasAnyPermission(
+                        Permission.ViewTableStatus,
+                        Permission.CreateOrUpdateOrders,
+                        Permission.LookupOrders,
+                        Permission.PayInvoices
+                    );
+
+                case "ThucDon":
+                    return AuthorizationService.HasAnyPermission(
+                        Permission.ManageMenuGroups,
+                        Permission.ManageRecipes
+                    );
+
+                case "NhanSu":
+                    return AuthorizationService.HasAnyPermission(
+                        Permission.ManageEmployees,
+                        Permission.ManageAccounts
+                    );
+
+                case "CaLamViec":
+                    return AuthorizationService.HasAnyPermission(
+                        Permission.ManageShiftTypes,
+                        Permission.ViewShiftTypes,
+                        Permission.ViewShiftSessions,
+                        Permission.OpenCloseShift
+                    );
+
+                case "QuanLyKho":
+                    return AuthorizationService.HasAnyPermission(
+                        Permission.ManageIngredients,
+                        Permission.ManageUnconfirmedReceipts,
+                        Permission.ViewProducts,
+                        Permission.ViewStockMovements,
+                        Permission.ViewIngredientReports,
+                        Permission.ViewInventoryWasteReports,
+                        Permission.ManageStocktaking,
+                        Permission.ViewStocktakingHistory
+                    );
+
+                case "ThongKe":
+                    return AuthorizationService.HasAnyPermission(
+                        Permission.ViewRevenueByCashierAndShift,
+                        Permission.ViewWholeRestaurantRevenue,
+                        Permission.ViewBestSellingItems,
+                        Permission.ViewIngredientReports,
+                        Permission.ViewInventoryWasteReports,
+                        Permission.ViewStocktakingHistory
+                    );
+
+                default:
+                    return false;
+            }
+        }
         private void HienThiNoiDung(string tenUC)
         {
             // Mỗi lần đổi màn hình, kiểm tra tài khoản hợp lệ 
@@ -103,6 +162,13 @@ namespace QuanLyQuanCaPhe.Forms
                 this.Close(); 
                 return;
             }
+
+            // Kiểm tra quyền truy cập màn hình
+            if (!CoQuyenMoManHinh(tenUC))
+            {
+                MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            } 
 
             // Nhân sự và Ca làm việc tạo mới để dữ liệu và quyền không bị cũ
             if ((tenUC == "NhanSu" || tenUC == "CaLamViec") && danhSachUC.ContainsKey(tenUC))
@@ -146,6 +212,19 @@ namespace QuanLyQuanCaPhe.Forms
 
         public void MoPhieuGoiMon(string maBan, string tenBan, string maPhieu)
         {
+            string lyDo;
+            if (!AccountService.RefreshSession(out lyDo))
+            {
+                MessageBox.Show(lyDo, "Phiên đăng nhập không còn hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+            // Thu ngân được xem phiếu, phục vụ được xem và cập nhật phiếu
+            if (!AuthorizationService.HasAnyPermission(Permission.LookupOrders, Permission.CreateOrUpdateOrders))
+            {
+                MessageBox.Show("Bạn không có quyền truy cập phiếu gọi món!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (!danhSachUC.ContainsKey("PhieuGoiMon"))
                 danhSachUC.Add("PhieuGoiMon", new UcPhieuGoiMon());
             UcPhieuGoiMon ucPhieu = (UcPhieuGoiMon)danhSachUC["PhieuGoiMon"];
@@ -169,6 +248,14 @@ namespace QuanLyQuanCaPhe.Forms
 
         public void MoThanhToan(string maBan, string tenBan, string maPhieu)
         {
+            string lyDo;
+            if (!AccountService.RefreshSession(out lyDo))
+            {
+                MessageBox.Show(lyDo, "Phiên đăng nhập không còn hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+            AuthorizationService.RequirePermission(Permission.PayInvoices);
             if (!danhSachUC.ContainsKey("ThanhToan"))
                 danhSachUC.Add("ThanhToan", new UcThanhToan());
             UcThanhToan ucThanhToan = (UcThanhToan)danhSachUC["ThanhToan"];
@@ -278,47 +365,12 @@ namespace QuanLyQuanCaPhe.Forms
         }
         private void ApDungQuyenMenu()
         {
-            btnBanHang.Visible = AuthorizationService.HasAnyPermission(
-                    Permission.ViewTableStatus,
-                    Permission.CreateOrUpdateOrders,
-                    Permission.PayInvoices,
-                    Permission.LookupOrders
-                );
-
-            btnThucDon.Visible = AuthorizationService.HasAnyPermission(
-                    Permission.ManageMenuGroups,
-                    Permission.ManageRecipes,
-                    Permission.LookupRecipes
-                );
-
-            btnNhanSu.Visible = AuthorizationService.HasAnyPermission(
-                    Permission.ManageEmployees,
-                    Permission.ManageAccounts
-                );
-
-            btnCaLamViec.Visible = AuthorizationService.HasAnyPermission(
-                    Permission.ManageShiftTypes,
-                    Permission.ViewShiftSessions,
-                    Permission.OpenCloseShift
-                );
-
-            btnQuanLyKho.Visible = AuthorizationService.HasAnyPermission(
-                    Permission.ManageIngredients,
-                    Permission.ManageUnconfirmedReceipts,
-                    Permission.LookupRecipes,
-                    Permission.ViewIngredientReports,
-                    Permission.ViewInventoryWasteReports,
-                    Permission.ManageStocktaking,
-                    Permission.ViewStocktakingHistory
-                );
-
-            btnThongKe.Visible = AuthorizationService.HasAnyPermission(
-                    Permission.ViewRevenueByCashierAndShift,
-                    Permission.ViewWholeRestaurantRevenue,
-                    Permission.ViewBestSellingItems,
-                    Permission.ViewIngredientReports,
-                    Permission.ViewInventoryWasteReports
-                );
+            btnBanHang.Visible = CoQuyenMoManHinh("BanHang");
+            btnThucDon.Visible = CoQuyenMoManHinh("ThucDon");
+            btnNhanSu.Visible = CoQuyenMoManHinh("NhanSu");
+            btnCaLamViec.Visible = CoQuyenMoManHinh("CaLamViec");
+            btnQuanLyKho.Visible = CoQuyenMoManHinh("QuanLyKho");
+            btnThongKe.Visible = CoQuyenMoManHinh("ThongKe");
 
             pnlSidebar.PerformLayout();
         }

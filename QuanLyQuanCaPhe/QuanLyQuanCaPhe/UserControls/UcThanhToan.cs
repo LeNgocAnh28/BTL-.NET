@@ -29,6 +29,7 @@ namespace QuanLyQuanCaPhe.UserControls
         public UcThanhToan()
         {
             InitializeComponent();
+            UiTheme.ApplyButtonTheme(this);
         }
 
         private void UcThanhToan_Load(object sender, EventArgs e)
@@ -304,7 +305,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 }
                 if (dgvChiTietMon.Columns.Contains("LanGoi"))
                 {
-                    dgvChiTietMon.Columns["LanGoi"].HeaderText = "Lần";
+                    dgvChiTietMon.Columns["LanGoi"].HeaderText = "Lần gọi";
                     dgvChiTietMon.Columns["LanGoi"].FillWeight = 24;
                 }
                 if (dgvChiTietMon.Columns.Contains("SoLuong"))
@@ -656,7 +657,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 }
                 if (dvgChiTietHoaDon.Columns.Contains("LanGoi"))
                 {
-                    dvgChiTietHoaDon.Columns["LanGoi"].HeaderText = "Lần";
+                    dvgChiTietHoaDon.Columns["LanGoi"].HeaderText = "Lần gọi";
                     dvgChiTietHoaDon.Columns["LanGoi"].FillWeight = 25;
                 }
                 if (dvgChiTietHoaDon.Columns.Contains("SoLuong"))

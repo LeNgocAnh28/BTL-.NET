@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using QuanLyQuanCaPhe.Functions;
 
 namespace QuanLyQuanCaPhe.Data
 {
@@ -9,6 +10,8 @@ namespace QuanLyQuanCaPhe.Data
         // Lấy danh sách biến động kho theo khoảng ngày và loại biến động
         public static DataTable LayDanhSachBienDongKho(DateTime tuNgay, DateTime denNgay, string loaiBienDong)
         {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ViewStockMovements);
             if (loaiBienDong == null || loaiBienDong == "Tất cả")
                 loaiBienDong = "";
 

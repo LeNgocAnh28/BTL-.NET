@@ -37,6 +37,7 @@ namespace QuanLyQuanCaPhe.Functions
         // Hủy 1 dòng món trong phiếu gọi món (tự phân biệt trước hay sau chế biến)
         public static void CancelOrderItem(string maPhieu, string maMon, int lanGoi, string maNhanVien, string lyDoHuy)
         {
+            AccountService.RequireValidSession();
             if (string.IsNullOrWhiteSpace(lyDoHuy))
                 throw new Exception("Bạn phải nhập lý do hủy món.");
 
@@ -143,6 +144,7 @@ namespace QuanLyQuanCaPhe.Functions
         // Hủy toàn bộ phiếu gọi món và trả bàn về trạng thái Trống
         public static void CancelOrder(string maPhieu, string maNhanVien, string lyDoHuy)
         {
+            AccountService.RequireValidSession();
             if (string.IsNullOrWhiteSpace(lyDoHuy))
                 throw new Exception("Bạn phải nhập lý do hủy toàn bộ phiếu.");
 

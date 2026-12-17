@@ -1,14 +1,30 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using QuanLyQuanCaPhe.Functions;
 
 namespace QuanLyQuanCaPhe.Data
 {
     public static class NguyenLieuDAL
     {
+        private static void KiemTraQuyenXem()
+        {
+            AccountService.RequireValidSession();
+            if (!AuthorizationService.HasAnyPermission(Permission.ViewIngredients, Permission.ManageIngredients))
+            {
+                throw new UnauthorizedAccessException("Bạn không có quyền xem danh sách nguyên liệu.");
+            }
+        }
+
+        private static void KiemTraQuyenQuanLy()
+        {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ManageIngredients);
+        }
         // Lấy danh sách, tìm kiếm và lọc nguyên liệu sắp hết
         public static DataTable LayDanhSach(string tuKhoa, bool chiSapHet)
         {
+            KiemTraQuyenXem();
             if (tuKhoa == null)
                 tuKhoa = "";
             else
@@ -41,6 +57,7 @@ namespace QuanLyQuanCaPhe.Data
         // Tạo mã nguyên liệu tự động dạng NL001, NL002...
         public static string TaoMaMoi()
         {
+            KiemTraQuyenQuanLy();
             string sql = @"
                 SELECT ISNULL(MAX(TRY_CONVERT(INT, SUBSTRING(MaNguyenLieu, 3, 18))), 0)
                 FROM dbo.NguyenLieu
@@ -53,6 +70,7 @@ namespace QuanLyQuanCaPhe.Data
         // Thêm nguyên liệu mới
         public static void Them(string ma, string ten, string donVi, decimal soLuongTon, decimal mucToiThieu, bool trangThai)
         {
+            KiemTraQuyenQuanLy();
             string sql = @"
                 INSERT INTO dbo.NguyenLieu
                     (MaNguyenLieu, TenNguyenLieu, DonViTinh, SoLuongTon, MucTonToiThieu, TrangThaiSuDung)
@@ -77,6 +95,7 @@ namespace QuanLyQuanCaPhe.Data
         // Cập nhật thông tin nguyên liệu (không sửa tồn kho trực tiếp)
         public static void CapNhat(string ma, string ten, string donVi, decimal mucToiThieu, bool trangThai)
         {
+            KiemTraQuyenQuanLy();
             string sql = @"
                 UPDATE dbo.NguyenLieu
                 SET TenNguyenLieu = @Ten,
@@ -104,6 +123,7 @@ namespace QuanLyQuanCaPhe.Data
         // Chuyển nguyên liệu sang trạng thái ngừng sử dụng
         public static void NgungSuDung(string ma)
         {
+            KiemTraQuyenQuanLy();
             string sql = "UPDATE dbo.NguyenLieu SET TrangThaiSuDung = 0 WHERE MaNguyenLieu = @Ma";
 
             int rows = DatabaseHelper.ExecuteNonQuery(sql, new SqlParameter("@Ma", ma));

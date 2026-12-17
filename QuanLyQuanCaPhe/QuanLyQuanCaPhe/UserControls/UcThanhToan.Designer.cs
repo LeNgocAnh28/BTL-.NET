@@ -35,7 +35,7 @@
             this.tabThanhToan = new System.Windows.Forms.TabControl();
             this.tabLapThanhToan = new System.Windows.Forms.TabPage();
             this.tlpNoiDung = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlTrai = new System.Windows.Forms.Panel();
+            this.pnlThongTinPGM = new System.Windows.Forms.Panel();
             this.dgvChiTietMon = new System.Windows.Forms.DataGridView();
             this.btnMoLaiPhieu = new System.Windows.Forms.Button();
             this.cboBanPhieu = new System.Windows.Forms.ComboBox();
@@ -46,12 +46,12 @@
             this.rdoThe = new System.Windows.Forms.RadioButton();
             this.rdoChuyenKhoan = new System.Windows.Forms.RadioButton();
             this.rdoTienMat = new System.Windows.Forms.RadioButton();
-            this.lblPTTitle = new System.Windows.Forms.Label();
+            this.lblPhuongThucThanhToan = new System.Windows.Forms.Label();
             this.lblTongTien = new System.Windows.Forms.Label();
             this.lblTrangThai = new System.Windows.Forms.Label();
             this.lblTrangThaiTitle = new System.Windows.Forms.Label();
             this.lblThoiGianLap = new System.Windows.Forms.Label();
-            this.lblGioLapTitle = new System.Windows.Forms.Label();
+            this.lblGioLap = new System.Windows.Forms.Label();
             this.lblThuNgan = new System.Windows.Forms.Label();
             this.lblThuNganTitle = new System.Windows.Forms.Label();
             this.lblPhienCa = new System.Windows.Forms.Label();
@@ -72,7 +72,7 @@
             this.btnLamMoiHD = new System.Windows.Forms.Button();
             this.btnTimKiemHD = new System.Windows.Forms.Button();
             this.cboTrangThaiHD = new System.Windows.Forms.ComboBox();
-            this.lblTrangThaiHDTitle = new System.Windows.Forms.Label();
+            this.lblTrangThaiHD = new System.Windows.Forms.Label();
             this.cboPhuongThucHD = new System.Windows.Forms.ComboBox();
             this.lblPhuongThuc = new System.Windows.Forms.Label();
             this.dtbDenNgay = new System.Windows.Forms.DateTimePicker();
@@ -81,11 +81,12 @@
             this.lblTuNgay = new System.Windows.Forms.Label();
             this.txtMaHoaDonTim = new System.Windows.Forms.TextBox();
             this.lblTimHD = new System.Windows.Forms.Label();
+            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
             this.pnlTop.SuspendLayout();
             this.tabThanhToan.SuspendLayout();
             this.tabLapThanhToan.SuspendLayout();
             this.tlpNoiDung.SuspendLayout();
-            this.pnlTrai.SuspendLayout();
+            this.pnlThongTinPGM.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvChiTietMon)).BeginInit();
             this.pnlThongTinHD.SuspendLayout();
             this.tabTraCuuHoaDon.SuspendLayout();
@@ -173,7 +174,7 @@
             this.tlpNoiDung.ColumnCount = 2;
             this.tlpNoiDung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpNoiDung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 360F));
-            this.tlpNoiDung.Controls.Add(this.pnlTrai, 0, 0);
+            this.tlpNoiDung.Controls.Add(this.pnlThongTinPGM, 0, 0);
             this.tlpNoiDung.Controls.Add(this.pnlThongTinHD, 1, 0);
             this.tlpNoiDung.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpNoiDung.Location = new System.Drawing.Point(6, 6);
@@ -183,19 +184,19 @@
             this.tlpNoiDung.Size = new System.Drawing.Size(880, 395);
             this.tlpNoiDung.TabIndex = 0;
             // 
-            // pnlTrai
+            // pnlThongTinPGM
             // 
-            this.pnlTrai.BackColor = System.Drawing.Color.White;
-            this.pnlTrai.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlTrai.Controls.Add(this.dgvChiTietMon);
-            this.pnlTrai.Controls.Add(this.btnMoLaiPhieu);
-            this.pnlTrai.Controls.Add(this.cboBanPhieu);
-            this.pnlTrai.Controls.Add(this.lblChonBan);
-            this.pnlTrai.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlTrai.Location = new System.Drawing.Point(3, 3);
-            this.pnlTrai.Name = "pnlTrai";
-            this.pnlTrai.Size = new System.Drawing.Size(514, 389);
-            this.pnlTrai.TabIndex = 0;
+            this.pnlThongTinPGM.BackColor = System.Drawing.Color.White;
+            this.pnlThongTinPGM.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlThongTinPGM.Controls.Add(this.dgvChiTietMon);
+            this.pnlThongTinPGM.Controls.Add(this.btnMoLaiPhieu);
+            this.pnlThongTinPGM.Controls.Add(this.cboBanPhieu);
+            this.pnlThongTinPGM.Controls.Add(this.lblChonBan);
+            this.pnlThongTinPGM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlThongTinPGM.Location = new System.Drawing.Point(3, 3);
+            this.pnlThongTinPGM.Name = "pnlThongTinPGM";
+            this.pnlThongTinPGM.Size = new System.Drawing.Size(514, 389);
+            this.pnlThongTinPGM.TabIndex = 0;
             // 
             // dgvChiTietMon
             // 
@@ -251,12 +252,12 @@
             this.pnlThongTinHD.Controls.Add(this.rdoThe);
             this.pnlThongTinHD.Controls.Add(this.rdoChuyenKhoan);
             this.pnlThongTinHD.Controls.Add(this.rdoTienMat);
-            this.pnlThongTinHD.Controls.Add(this.lblPTTitle);
+            this.pnlThongTinHD.Controls.Add(this.lblPhuongThucThanhToan);
             this.pnlThongTinHD.Controls.Add(this.lblTongTien);
             this.pnlThongTinHD.Controls.Add(this.lblTrangThai);
             this.pnlThongTinHD.Controls.Add(this.lblTrangThaiTitle);
             this.pnlThongTinHD.Controls.Add(this.lblThoiGianLap);
-            this.pnlThongTinHD.Controls.Add(this.lblGioLapTitle);
+            this.pnlThongTinHD.Controls.Add(this.lblGioLap);
             this.pnlThongTinHD.Controls.Add(this.lblThuNgan);
             this.pnlThongTinHD.Controls.Add(this.lblThuNganTitle);
             this.pnlThongTinHD.Controls.Add(this.lblPhienCa);
@@ -326,14 +327,14 @@
             this.rdoTienMat.Text = "Tiền mặt";
             this.rdoTienMat.UseVisualStyleBackColor = true;
             // 
-            // lblPTTitle
+            // lblPhuongThucThanhToan
             // 
-            this.lblPTTitle.AutoSize = true;
-            this.lblPTTitle.Location = new System.Drawing.Point(12, 237);
-            this.lblPTTitle.Name = "lblPTTitle";
-            this.lblPTTitle.Size = new System.Drawing.Size(151, 17);
-            this.lblPTTitle.TabIndex = 14;
-            this.lblPTTitle.Text = "Phương thức thanh toán:";
+            this.lblPhuongThucThanhToan.AutoSize = true;
+            this.lblPhuongThucThanhToan.Location = new System.Drawing.Point(12, 237);
+            this.lblPhuongThucThanhToan.Name = "lblPhuongThucThanhToan";
+            this.lblPhuongThucThanhToan.Size = new System.Drawing.Size(151, 17);
+            this.lblPhuongThucThanhToan.TabIndex = 14;
+            this.lblPhuongThucThanhToan.Text = "Phương thức thanh toán:";
             // 
             // lblTongTien
             // 
@@ -378,15 +379,15 @@
             this.lblThoiGianLap.Text = "—";
             this.lblThoiGianLap.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // lblGioLapTitle
+            // lblGioLap
             // 
-            this.lblGioLapTitle.AutoSize = true;
-            this.lblGioLapTitle.ForeColor = System.Drawing.Color.DimGray;
-            this.lblGioLapTitle.Location = new System.Drawing.Point(12, 137);
-            this.lblGioLapTitle.Name = "lblGioLapTitle";
-            this.lblGioLapTitle.Size = new System.Drawing.Size(89, 17);
-            this.lblGioLapTitle.TabIndex = 9;
-            this.lblGioLapTitle.Text = "Giờ lập phiếu:";
+            this.lblGioLap.AutoSize = true;
+            this.lblGioLap.ForeColor = System.Drawing.Color.DimGray;
+            this.lblGioLap.Location = new System.Drawing.Point(12, 137);
+            this.lblGioLap.Name = "lblGioLap";
+            this.lblGioLap.Size = new System.Drawing.Size(89, 17);
+            this.lblGioLap.TabIndex = 9;
+            this.lblGioLap.Text = "Giờ lập phiếu:";
             // 
             // lblThuNgan
             // 
@@ -573,7 +574,7 @@
             this.pnlLocHD.Controls.Add(this.btnLamMoiHD);
             this.pnlLocHD.Controls.Add(this.btnTimKiemHD);
             this.pnlLocHD.Controls.Add(this.cboTrangThaiHD);
-            this.pnlLocHD.Controls.Add(this.lblTrangThaiHDTitle);
+            this.pnlLocHD.Controls.Add(this.lblTrangThaiHD);
             this.pnlLocHD.Controls.Add(this.cboPhuongThucHD);
             this.pnlLocHD.Controls.Add(this.lblPhuongThuc);
             this.pnlLocHD.Controls.Add(this.dtbDenNgay);
@@ -617,15 +618,15 @@
             this.cboTrangThaiHD.Size = new System.Drawing.Size(166, 25);
             this.cboTrangThaiHD.TabIndex = 9;
             // 
-            // lblTrangThaiHDTitle
+            // lblTrangThaiHD
             // 
-            this.lblTrangThaiHDTitle.AutoSize = true;
-            this.lblTrangThaiHDTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.lblTrangThaiHDTitle.Location = new System.Drawing.Point(314, 45);
-            this.lblTrangThaiHDTitle.Name = "lblTrangThaiHDTitle";
-            this.lblTrangThaiHDTitle.Size = new System.Drawing.Size(69, 17);
-            this.lblTrangThaiHDTitle.TabIndex = 8;
-            this.lblTrangThaiHDTitle.Text = "Trạng thái:";
+            this.lblTrangThaiHD.AutoSize = true;
+            this.lblTrangThaiHD.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
+            this.lblTrangThaiHD.Location = new System.Drawing.Point(314, 45);
+            this.lblTrangThaiHD.Name = "lblTrangThaiHD";
+            this.lblTrangThaiHD.Size = new System.Drawing.Size(69, 17);
+            this.lblTrangThaiHD.TabIndex = 8;
+            this.lblTrangThaiHD.Text = "Trạng thái:";
             // 
             // cboPhuongThucHD
             // 
@@ -702,6 +703,13 @@
             this.lblTimHD.TabIndex = 0;
             this.lblTimHD.Text = "Mã HD / Mã phiếu:";
             // 
+            // dateTimePicker1
+            // 
+            this.dateTimePicker1.Location = new System.Drawing.Point(51, 99);
+            this.dateTimePicker1.Name = "dateTimePicker1";
+            this.dateTimePicker1.Size = new System.Drawing.Size(200, 20);
+            this.dateTimePicker1.TabIndex = 1;
+            // 
             // UcThanhToan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
@@ -719,8 +727,8 @@
             this.tabThanhToan.ResumeLayout(false);
             this.tabLapThanhToan.ResumeLayout(false);
             this.tlpNoiDung.ResumeLayout(false);
-            this.pnlTrai.ResumeLayout(false);
-            this.pnlTrai.PerformLayout();
+            this.pnlThongTinPGM.ResumeLayout(false);
+            this.pnlThongTinPGM.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvChiTietMon)).EndInit();
             this.pnlThongTinHD.ResumeLayout(false);
             this.pnlThongTinHD.PerformLayout();
@@ -745,7 +753,7 @@
         private System.Windows.Forms.TabPage tabLapThanhToan;
         private System.Windows.Forms.TabPage tabTraCuuHoaDon;
         private System.Windows.Forms.TableLayoutPanel tlpNoiDung;
-        private System.Windows.Forms.Panel pnlTrai;
+        private System.Windows.Forms.Panel pnlThongTinPGM;
         private System.Windows.Forms.Label lblChonBan;
         private System.Windows.Forms.ComboBox cboBanPhieu;
         private System.Windows.Forms.Button btnMoLaiPhieu;
@@ -760,12 +768,12 @@
         private System.Windows.Forms.Label lblPhienCa;
         private System.Windows.Forms.Label lblThuNganTitle;
         private System.Windows.Forms.Label lblThuNgan;
-        private System.Windows.Forms.Label lblGioLapTitle;
+        private System.Windows.Forms.Label lblGioLap;
         private System.Windows.Forms.Label lblThoiGianLap;
         private System.Windows.Forms.Label lblTrangThaiTitle;
         private System.Windows.Forms.Label lblTrangThai;
         private System.Windows.Forms.Label lblTongTien;
-        private System.Windows.Forms.Label lblPTTitle;
+        private System.Windows.Forms.Label lblPhuongThucThanhToan;
         private System.Windows.Forms.RadioButton rdoTienMat;
         private System.Windows.Forms.RadioButton rdoChuyenKhoan;
         private System.Windows.Forms.RadioButton rdoThe;
@@ -780,7 +788,7 @@
         private System.Windows.Forms.DateTimePicker dtbDenNgay;
         private System.Windows.Forms.Label lblPhuongThuc;
         private System.Windows.Forms.ComboBox cboPhuongThucHD;
-        private System.Windows.Forms.Label lblTrangThaiHDTitle;
+        private System.Windows.Forms.Label lblTrangThaiHD;
         private System.Windows.Forms.ComboBox cboTrangThaiHD;
         private System.Windows.Forms.Button btnTimKiemHD;
         private System.Windows.Forms.Button btnLamMoiHD;
@@ -791,5 +799,6 @@
         private System.Windows.Forms.Label lblTieuDeChiTietHD;
         private System.Windows.Forms.DataGridView dvgChiTietHoaDon;
         protected internal System.Windows.Forms.Label lblTieuDe;
+        private System.Windows.Forms.DateTimePicker dateTimePicker1;
     }
 }

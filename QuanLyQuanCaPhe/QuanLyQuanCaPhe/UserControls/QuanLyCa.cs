@@ -189,6 +189,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnMoCa_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.OpenCloseShift))
+            {
+                MessageBox.Show("Bạn không có quyền mở ca!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (cboLoaiCa.SelectedValue == null)
             {
                 MessageBox.Show("Bạn phải chọn loại ca cần mở!", "Thông báo",
@@ -214,6 +219,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnDongCa_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.OpenCloseShift))
+            {
+                MessageBox.Show("Bạn không có quyền đóng ca!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (maPhienDangMo == null)
             {
                 MessageBox.Show("Hiện không có phiên ca nào đang mở!", "Thông báo",
@@ -321,11 +331,21 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnNhapMoiLoaiCa_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.ManageShiftTypes))
+            {
+                MessageBox.Show("Bạn không có quyền quản lý loại ca!");
+                return;
+            }
             ResetValuesLoaiCa();
         }
 
         private void btnLuuLoaiCa_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.ManageShiftTypes))
+            {
+                MessageBox.Show("Bạn không có quyền thêm hoặc sửa loại ca!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (txtTenCa.Text.Trim().Length == 0)
             {
                 MessageBox.Show("Bạn phải nhập tên ca!", "Thông báo",

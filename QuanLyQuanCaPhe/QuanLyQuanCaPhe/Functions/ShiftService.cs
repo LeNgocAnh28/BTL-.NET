@@ -22,6 +22,11 @@ namespace QuanLyQuanCaPhe.Functions
         // Lấy thông tin phiên ca đang mở hiện tại (trả về null nếu chưa có ca nào mở)
         public static ShiftInfo GetCurrentShift()
         {
+            AccountService.RequireValidSession();
+            if (!AuthorizationService.HasAnyPermission(Permission.OpenCloseShift, Permission.ViewShiftSessions))
+            {
+                throw new UnauthorizedAccessException("Bạn không có quyền xem phiên ca.");
+            }
             string sql = @"SELECT TOP 1 p.MaPhienCa, p.MaCa, c.TenCa, p.ThoiGianMo, n.HoTen AS TenNhanVienMo,
                                   (SELECT COUNT(*) FROM dbo.HoaDon h
                                    WHERE h.MaPhienCa = p.MaPhienCa AND h.TrangThaiThanhToan = 'DA_THANH_TOAN') AS SoHD,
@@ -65,6 +70,9 @@ namespace QuanLyQuanCaPhe.Functions
         // Lấy danh sách lịch sử phiên ca
         public static DataTable GetSessions()
         {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ViewShiftSessions);
+
             string sql = @"SELECT p.MaPhienCa, c.TenCa, nm.HoTen AS MoCa, p.ThoiGianMo,
                                   ISNULL(nd.HoTen, N'-') AS DongCa, p.ThoiGianDong, p.TrangThaiPhien,
                                   COUNT(h.MaHoaDon) AS SoHD, ISNULL(SUM(h.TongTien), 0) AS DoanhThu

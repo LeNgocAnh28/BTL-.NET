@@ -323,7 +323,7 @@ namespace QuanLyQuanCaPhe.UserControls
             btnLuuMon.Enabled = false;
             btnHuyMon.Enabled = false;
             btnNgungKinhDoanh.Enabled = laQuanLyMon && chkTrangThaiKinhDoanh.Checked;
-            btnXoamon.Enabled = laQuanLyMon;
+            btnXoamon.Enabled = false;
 
             btnXemCongThuc.Enabled = CoQuyenXemCongThuc();
             btnTaoCongThuc.Enabled = laQuanLyCongThuc;
@@ -662,6 +662,11 @@ namespace QuanLyQuanCaPhe.UserControls
         // 7. XEM / TẠO / SỬA / HỦY CÔNG THỨC
         private void btnXemCongThuc_Click(object sender, EventArgs e)
         {
+            if (!CoQuyenXemCongThuc())
+            {
+                MessageBox.Show("Bạn không có quyền xem công thức!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (maMonDangChon == "")
             {
                 MessageBox.Show("Bạn hãy chọn một món trước khi xem công thức!", "Thông báo",
@@ -767,6 +772,11 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (dangTaoCongThuc)
             {
+                if (!AuthorizationService.HasPermission(Permission.ManageRecipes))
+                {
+                    MessageBox.Show("Bạn không có quyền lưu công thức!");
+                    return;
+                }
                 try
                 {
                     DataGridViewDSCongthuc.EndEdit();
@@ -850,6 +860,11 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (dangSuaCongThuc)
             {
+                if (!AuthorizationService.HasPermission(Permission.ManageRecipes))
+                {
+                    MessageBox.Show("Bạn không có quyền cập nhật công thức!");
+                    return;
+                }
                 try
                 {
                     DataGridViewDSCongthuc.EndEdit();

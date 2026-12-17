@@ -14,7 +14,7 @@ namespace QuanLyQuanCaPhe.Functions
             if (string.IsNullOrWhiteSpace(maMon))
                 throw new Exception("Mã món không được để trống.");
 
-            KiemTraQuyenXemCongThuc(maVaiTro);
+            KiemTraQuyenXemCongThuc();
 
             string sql = @"
                 SELECT
@@ -51,7 +51,7 @@ namespace QuanLyQuanCaPhe.Functions
             if (soLuongMon <= 0)
                 throw new Exception("Số lượng món phải lớn hơn 0.");
 
-            KiemTraQuyenXemCongThuc(maVaiTro);
+            KiemTraQuyenXemCongThuc();
 
             string sql = @"
                 SELECT
@@ -85,7 +85,7 @@ namespace QuanLyQuanCaPhe.Functions
         // Lấy danh sách nguyên liệu đang sử dụng để chọn khi tạo/sửa công thức
         public DataTable GetActiveIngredients(string maVaiTro)
         {
-            KiemTraQuyenSuaCongThuc(maVaiTro);
+            KiemTraQuyenSuaCongThuc();
 
             string sql = @"
                 SELECT MaNguyenLieu, TenNguyenLieu, DonViTinh, SoLuongTon, MucTonToiThieu
@@ -99,7 +99,7 @@ namespace QuanLyQuanCaPhe.Functions
         // Tạo mới hoặc cập nhật công thức cho 1 món
         public string SaveRecipe(string maMon, DataTable chiTietCongThuc, string maVaiTro)
         {
-            KiemTraQuyenSuaCongThuc(maVaiTro);
+            KiemTraQuyenSuaCongThuc();
 
             if (string.IsNullOrWhiteSpace(maMon))
                 throw new Exception("Mã món không được để trống.");
@@ -243,33 +243,20 @@ namespace QuanLyQuanCaPhe.Functions
             return "CT" + soMoi.ToString("D3");
         }
 
-        private void KiemTraQuyenXemCongThuc(string maVaiTro)
+        private void KiemTraQuyenXemCongThuc()
         {
-            if (AuthorizationService.HasAnyPermission(
-                Permission.LookupRecipes,
-                Permission.ManageRecipes,
-                Permission.ConfirmPreparation))
-            {
-                return;
-            }
+            AccountService.RequireValidSession();
 
-            string role = "";
-            if (maVaiTro != null)
-                role = maVaiTro.Trim().ToUpper();
-            if (role != "VT01" && role != "VT03" && role != "VT04")
-                throw new UnauthorizedAccessException("Vai trò hiện tại không có quyền tra cứu công thức.");
+            if (!AuthorizationService.HasAnyPermission(Permission.LookupRecipes, Permission.ManageRecipes, Permission.ConfirmPreparation))
+            {
+                throw new UnauthorizedAccessException("Bạn không có quyền tra cứu công thức.");
+            }
         }
 
-        private void KiemTraQuyenSuaCongThuc(string maVaiTro)
+        private void KiemTraQuyenSuaCongThuc()
         {
-            if (AuthorizationService.HasPermission(Permission.ManageRecipes))
-                return;
-
-            string role = "";
-            if (maVaiTro != null)
-                role = maVaiTro.Trim().ToUpper();
-            if (role != "VT01")
-                throw new UnauthorizedAccessException("Chỉ Admin mới được tạo hoặc cập nhật công thức.");
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ManageRecipes);
         }
     }
 }

@@ -45,44 +45,73 @@ namespace QuanLyQuanCaPhe.Functions
         OpenCloseShift,
         ViewInventoryWasteReports,
         ManageStocktaking,
-        ViewStocktakingHistory
+        ViewStocktakingHistory,
+        ViewMenu,
+        ViewProducts,
+        ViewIngredients,
+        ViewStockMovements,
+        ViewCancellationHistory,
+        ViewShiftTypes
     }
 
     public static class AuthorizationService
     {
         // Danh sách quyền của Thu ngân
-        private static readonly HashSet<Permission> CashierPermissions =
-            new HashSet<Permission>
+        private static readonly HashSet<Permission> CashierPermissions = new HashSet<Permission>
             {
+                // Ca làm việc
+                Permission.ViewShiftTypes,
                 Permission.ViewShiftSessions,
+                Permission.OpenCloseShift,
+
+                // Bán hàng
+                Permission.ViewMenu,
                 Permission.ViewTableStatus,
                 Permission.LookupOrders,
                 Permission.PayInvoices,
                 Permission.LookupInvoices,
-                Permission.ViewRevenueByCashierAndShift,
-                Permission.OpenCloseShift
+
+                // Báo cáo
+                Permission.ViewRevenueByCashierAndShift
             };
 
         // Danh sách quyền của Phục vụ
-        private static readonly HashSet<Permission> ServicePermissions =
-            new HashSet<Permission>
+        private static readonly HashSet<Permission> ServicePermissions = new HashSet<Permission>
             {
+                // Xem dữ liệu
+                Permission.ViewMenu,
                 Permission.ViewTableStatus,
+                Permission.ViewIngredients,
+                Permission.LookupRecipes,
+                Permission.ViewCancellationHistory,
+
+                // Phiếu gọi món
                 Permission.CreateOrUpdateOrders,
                 Permission.LookupOrders,
+
+                // Chế biến và hủy món
                 Permission.ConfirmPreparation,
                 Permission.CancelUnpreparedItems
             };
 
         // Danh sách quyền của Quản lý kho
-        private static readonly HashSet<Permission> WarehousePermissions =
-            new HashSet<Permission>
+        private static readonly HashSet<Permission> WarehousePermissions = new HashSet<Permission>
             {
-                Permission.ManageIngredients,
+                // Xem dữ liệu
+                Permission.ViewProducts,
                 Permission.LookupRecipes,
+                Permission.ViewStockMovements,
+                Permission.ViewCancellationHistory,
+
+                // Quản lý kho
+                Permission.ManageIngredients,
                 Permission.ManageUnconfirmedReceipts,
+
+                // Báo cáo
                 Permission.ViewIngredientReports,
                 Permission.ViewInventoryWasteReports,
+
+                // Kiểm kê
                 Permission.ManageStocktaking,
                 Permission.ViewStocktakingHistory
             };
@@ -205,6 +234,18 @@ namespace QuanLyQuanCaPhe.Functions
             {
                 throw new UnauthorizedAccessException(
                     "Bạn không có quyền thực hiện chức năng này!"
+                );
+            }
+        }
+
+        // Bắt buộc người dùng phải có ít nhất một quyền
+        public static void RequireAnyPermission(
+            params Permission[] permissions)
+        {
+            if (!HasAnyPermission(permissions))
+            {
+                throw new UnauthorizedAccessException(
+                    "Bạn không có quyền truy cập chức năng này!"
                 );
             }
         }

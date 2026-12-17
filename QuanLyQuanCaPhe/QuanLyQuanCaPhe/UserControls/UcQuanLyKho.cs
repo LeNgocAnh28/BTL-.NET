@@ -101,6 +101,15 @@ namespace QuanLyQuanCaPhe
             btnPhieukiemmoi.Enabled = quyenKiemKe;
         }
 
+        // Kiểm tra quyền trước khi thực hiện thao tác
+        private bool KiemTraQuyenKho(Permission permission, string thongBao)
+        {
+            if (AuthorizationService.HasPermission(permission))
+                return true;
+            MessageBox.Show(thongBao, "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+
         // ============================================================
         // TAB 1: NGUYÊN LIỆU & TỒN KHO
         // ============================================================
@@ -216,6 +225,10 @@ namespace QuanLyQuanCaPhe
 
         private void btnNhapmoi_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageIngredients, "Bạn không có quyền thêm nguyên liệu!"))
+            {
+                return;
+            }
             LamMoiThongTinNguyenLieu();
             txtTennl.Focus();
         }
@@ -493,7 +506,10 @@ namespace QuanLyQuanCaPhe
         {
             if (phieuNhapDangMo == false || string.IsNullOrWhiteSpace(maPhieuNhapDangChon))
                 return;
-
+            if (!KiemTraQuyenKho(Permission.ManageUnconfirmedReceipts, "Bạn không có quyền cập nhật phiếu nhập!"))
+            {
+                return;
+            }
             try
             {
                 PhieuNhapDAL.CapNhatGhiChu(maPhieuNhapDangChon, txtGhichuphieu.Text.Trim());
@@ -580,6 +596,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnThemdong_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageUnconfirmedReceipts, "Bạn không có quyền thêm nguyên liệu vào phiếu nhập!"))
+            {
+                return;
+            }
             try
             {
                 if (string.IsNullOrWhiteSpace(maPhieuNhapDangChon))
@@ -647,6 +667,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnXoadong_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageUnconfirmedReceipts, "Bạn không có quyền xóa chi tiết phiếu nhập!"))
+            {
+                return;
+            }
             try
             {
                 if (string.IsNullOrWhiteSpace(maPhieuNhapDangChon))
@@ -692,6 +716,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnXacnhannhap_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageUnconfirmedReceipts, "Bạn không có quyền xác nhận phiếu nhập!"))
+            {
+                return;
+            }
             if (string.IsNullOrWhiteSpace(maPhieuNhapDangChon) || phieuNhapDangMo == false)
             {
                 MessageBox.Show("Vui lòng chọn một phiếu nhập đang ở trạng thái NHAP!", "Thông báo",
@@ -737,6 +765,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnHuyphieunhap_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageUnconfirmedReceipts, "Bạn không có quyền hủy phiếu nhập!"))
+            {
+                return;
+            }
             if (string.IsNullOrWhiteSpace(maPhieuNhapDangChon) || phieuNhapDangMo == false)
             {
                 MessageBox.Show("Vui lòng chọn một phiếu nhập đang ở trạng thái NHAP!", "Thông báo",
@@ -946,6 +978,10 @@ namespace QuanLyQuanCaPhe
 
         private void btnPhieukiemmoi_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageStocktaking, "Bạn không có quyền thực hiện nghiệp vụ kiểm kê!"))
+            {
+                return;
+            }
             try
             {
                 if (string.IsNullOrWhiteSpace(UserSession.MaNhanVien))
@@ -981,6 +1017,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnThemcapnhat_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageStocktaking, "Bạn không có quyền thực hiện nghiệp vụ kiểm kê!"))
+            {
+                return;
+            }
             try
             {
                 if (string.IsNullOrWhiteSpace(maPhieuKiemKeDangChon))
@@ -1052,6 +1092,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnXoadongkk_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageStocktaking, "Bạn không có quyền thực hiện nghiệp vụ kiểm kê!"))
+            {
+                return;
+            }
             try
             {
                 if (string.IsNullOrWhiteSpace(maPhieuKiemKeDangChon))
@@ -1094,9 +1138,12 @@ namespace QuanLyQuanCaPhe
 
         private void TxtGhichukk_Leave(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageStocktaking, "Bạn không có quyền thực hiện nghiệp vụ kiểm kê!"))
+            {
+                return;
+            }
             if (phieuKiemKeDangMo == false || string.IsNullOrWhiteSpace(maPhieuKiemKeDangChon))
                 return;
-
             try
             {
                 KiemKeDAL.CapNhatGhiChu(maPhieuKiemKeDangChon, txtGhichukk.Text.Trim(), UserSession.MaNhanVien);
@@ -1110,6 +1157,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnXacNhanKiemKe_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageStocktaking, "Bạn không có quyền thực hiện nghiệp vụ kiểm kê!"))
+            {
+                return;
+            }
             try
             {
                 if (string.IsNullOrWhiteSpace(maPhieuKiemKeDangChon))
@@ -1165,6 +1216,10 @@ namespace QuanLyQuanCaPhe
 
         private void BtnHuykk_Click(object sender, EventArgs e)
         {
+            if (!KiemTraQuyenKho(Permission.ManageStocktaking, "Bạn không có quyền thực hiện nghiệp vụ kiểm kê!"))
+            {
+                return;
+            }
             if (string.IsNullOrWhiteSpace(maPhieuKiemKeDangChon) || phieuKiemKeDangMo == false)
             {
                 MessageBox.Show("Vui lòng chọn một phiếu kiểm kê đang ở trạng thái NHAP!", "Thông báo",
@@ -1220,6 +1275,11 @@ namespace QuanLyQuanCaPhe
 
         private void NapDanhSachBienDongKho()
         {
+            if (!AuthorizationService.HasPermission(Permission.ViewStockMovements))
+            {
+                dataGridViewBiendongkho.DataSource = null;
+                return;
+            }
             try
             {
                 DateTime tuNgay = dtpTungay.Value.Date;
@@ -1248,6 +1308,11 @@ namespace QuanLyQuanCaPhe
 
         private void BtnTracuu_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.ViewStockMovements))
+            {
+                MessageBox.Show("Bạn không có quyền xem biến động kho!");
+                return;
+            }
             if (dtpTungay.Value.Date > dtpDenngay.Value.Date)
             {
                 MessageBox.Show("Ngày bắt đầu không được lớn hơn ngày kết thúc!", "Cảnh báo",

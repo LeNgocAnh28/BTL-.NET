@@ -166,6 +166,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnThongKeDT_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasAnyPermission(Permission.ViewWholeRestaurantRevenue, Permission.ViewRevenueByCashierAndShift))
+            {
+                MessageBox.Show("Bạn không có quyền xem báo cáo doanh thu!");
+                return;
+            }
             try
             {
                 DateTime tuNgay = dtpTuNgayDT.Value.Date;
@@ -185,6 +190,17 @@ namespace QuanLyQuanCaPhe.UserControls
                 string maThuNgan = "";
                 if (cboThuNganDT.SelectedValue != null)
                     maThuNgan = cboThuNganDT.SelectedValue.ToString();
+
+                // Thu ngân chỉ được xem doanh thu của chính mình
+                if (!AuthorizationService.HasPermission(Permission.ViewWholeRestaurantRevenue))
+                {
+                    if (string.IsNullOrWhiteSpace(UserSession.MaNhanVien))
+                    {
+                        MessageBox.Show("Không xác định được nhân viên đang đăng nhập!");
+                        return;
+                    }
+                    maThuNgan = UserSession.MaNhanVien;
+                }
 
                 DataTable dt = thongKeService.LayDoanhThuTheoNgay(tuNgay, denNgay, maCa, maThuNgan);
                 DataGridViewDoanhthucangay.DataSource = dt;
@@ -340,6 +356,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnThongKeMBC_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.ViewBestSellingItems))
+            {
+                MessageBox.Show("Bạn không có quyền xem báo cáo món bán chạy!");
+                return;
+            }
             try
             {
                 DateTime tuNgay = dtpTuNgayMBC.Value.Date;
@@ -509,6 +530,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnThongKeHD_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.LookupInvoices))
+            {
+                MessageBox.Show("Bạn không có quyền tra cứu hóa đơn!");
+                return;
+            }
             try
             {
                 DateTime tuNgay = dtpTuNgayHD.Value.Date;
@@ -680,6 +706,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnLocNguyenLieuBC_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.ViewIngredientReports))
+            {
+                MessageBox.Show("Bạn không có quyền xem báo cáo nguyên liệu!");
+                return;
+            }
             try
             {
                 if (cboNguyenLieuBC.SelectedIndex < 0)
@@ -769,6 +800,11 @@ namespace QuanLyQuanCaPhe.UserControls
         // 5. IN BÁO CÁO 
         private void btnInBaoCaoDT_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasAnyPermission(Permission.ViewWholeRestaurantRevenue, Permission.ViewRevenueByCashierAndShift))
+            {
+                MessageBox.Show("Bạn không có quyền xuất báo cáo doanh thu!");
+                return;
+            }
             string dieuKien = "Từ ngày: " + dtpTuNgayDT.Value.ToString("dd/MM/yyyy")
                 + "   -   Đến ngày: " + dtpDenNgayDT.Value.ToString("dd/MM/yyyy")
                 + "   |   Ca làm: " + cboCaLamViecDT.Text
@@ -783,6 +819,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnInBaoCaoMBC_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.ViewBestSellingItems))
+            {
+                MessageBox.Show("Bạn không có quyền xuất báo cáo món bán chạy!");
+                return;
+            }
             string dieuKien = "Từ ngày: " + dtpTuNgayMBC.Value.ToString("dd/MM/yyyy")
                 + "   -   Đến ngày: " + dtpDenNgayMBC.Value.ToString("dd/MM/yyyy")
                 + "   |   Nhóm món: " + cboNhomMonMBC.Text
@@ -797,6 +838,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnInBaoCaoHD_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.LookupInvoices))
+            {
+                MessageBox.Show("Bạn không có quyền xuất báo cáo hóa đơn!");
+                return;
+            }
             string dieuKien = "Từ ngày: " + dtpTuNgayHD.Value.ToString("dd/MM/yyyy")
                 + "   -   Đến ngày: " + dtpDenNgayHD.Value.ToString("dd/MM/yyyy")
                 + "   |   Trạng thái: " + cboTrangThaiHD.Text
@@ -812,6 +858,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnInBaoCaoNL_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.ViewIngredientReports))
+            {
+                MessageBox.Show("Bạn không có quyền xuất báo cáo nguyên liệu!");
+                return;
+            }
             string dieuKien = "Nguyên liệu: " + cboNguyenLieuBC.Text
                + "   |   Mức cảnh báo: " + cboMucCanhBao.Text
                + "   |   Trạng thái: " + cboTrangThaiNL.Text;

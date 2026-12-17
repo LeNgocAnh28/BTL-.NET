@@ -304,9 +304,51 @@ namespace QuanLyQuanCaPhe.UserControls
             btnThemMon.Enabled = (_maBan != "" && AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders));
             btnXacNhanCheBien.Enabled = (coPhieu && AuthorizationService.HasPermission(Permission.ConfirmPreparation));
             btnSuaSoLuong.Enabled = (coPhieu && AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders));
-            btnHuyMon.Enabled = (coPhieu && (AuthorizationService.HasPermission(Permission.CancelUnpreparedItems) || AuthorizationService.HasPermission(Permission.CancelPreparedItems)));
-            btnHuyPhieu.Enabled = (coPhieu && (AuthorizationService.HasPermission(Permission.CancelUnpreparedItems) || AuthorizationService.HasPermission(Permission.CancelOrdersWithPreparedItems)));
+            btnHuyMon.Enabled = (coPhieu && CoQuyenHuyMonDangChon());
+            btnHuyPhieu.Enabled = (coPhieu && CoQuyenHuyPhieu());
             btnThanhToan.Enabled = (coPhieu && AuthorizationService.HasPermission(Permission.PayInvoices));
+        }
+
+        // Kiểm tra quyền hủy một món theo trạng thái chế biến
+        private bool CoQuyenHuyMonDangChon()
+        {
+            if (dgvChiTietMon.CurrentRow == null)
+                return false;
+            string trangThai = Convert.ToString(dgvChiTietMon.CurrentRow.Cells["TrangThaiCheBien"].Value);
+            if (trangThai == "CHO_CHE_BIEN")
+            {
+                return AuthorizationService.HasPermission(Permission.CancelUnpreparedItems);
+            }
+            if (trangThai == "DA_CHE_BIEN")
+            {
+                return AuthorizationService.HasPermission(Permission.CancelPreparedItems);
+            }
+            return false;
+        }
+
+        // Kiểm tra quyền hủy toàn bộ phiếu
+        private bool CoQuyenHuyPhieu()
+        {
+            if (dgvChiTietMon.DataSource == null)
+                return false;
+            DataTable dt = dgvChiTietMon.DataSource as DataTable;
+            if (dt == null || dt.Rows.Count == 0)
+                return false;
+            bool coMonDaCheBien = false;
+            foreach (DataRow row in dt.Rows)
+            {
+                string trangThai = Convert.ToString(row["TrangThaiCheBien"]);
+                if (trangThai == "DA_CHE_BIEN")
+                {
+                    coMonDaCheBien = true;
+                    break;
+                }
+            }
+            if (coMonDaCheBien)
+            {
+                return AuthorizationService.HasPermission(Permission.CancelOrdersWithPreparedItems);
+            }
+            return AuthorizationService.HasPermission(Permission.CancelUnpreparedItems);
         }
 
         // Chỉ cho phép nhập số nguyên dương trong ô số lượng
@@ -354,6 +396,11 @@ namespace QuanLyQuanCaPhe.UserControls
         // Thêm món được chọn từ thực đơn vào phiếu
         private void btnThemMon_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders))
+            {
+                MessageBox.Show("Bạn không có quyền thêm món vào phiếu!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (_maBan == "")
             {
                 MessageBox.Show("Chưa xác định bàn đang gọi món!", "Thông báo",
@@ -406,6 +453,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
 
             txtSuaSL.Text = dgvChiTietMon.CurrentRow.Cells["SoLuong"].Value.ToString();
+            CapNhatTrangThaiNut();
         }
 
         // Xác nhận chế biến 1 dòng món đang chọn
@@ -424,6 +472,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
             try
             {
+                if (!AuthorizationService.HasPermission(Permission.ConfirmPreparation))
+                {
+                    MessageBox.Show("Bạn không có quyền xác nhận chế biến!");
+                    return;
+                }
                 OrderService.ConfirmPreparation(_maPhieu, maMon, lanGoi);
 
                 MessageBox.Show("Đã xác nhận chế biến '" + tenMon + "' (Lần " + lanGoi + ") và trừ kho nguyên liệu!",
@@ -441,6 +494,11 @@ namespace QuanLyQuanCaPhe.UserControls
         // Sửa số lượng của dòng món đang chọn (chỉ khi đang Chờ chế biến)
         private void btnSuaSoLuong_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders))
+            {
+                MessageBox.Show("Bạn không có quyền sửa số lượng món!");
+                return;
+            }
             if (_maPhieu == "" || dgvChiTietMon.CurrentRow == null)
             {
                 MessageBox.Show("Bạn hãy chọn 1 dòng món cần sửa số lượng!", "Thông báo",
@@ -486,6 +544,11 @@ namespace QuanLyQuanCaPhe.UserControls
             string tenMon = dgvChiTietMon.CurrentRow.Cells["TenMon"].Value.ToString();
             int lanGoi = Convert.ToInt32(dgvChiTietMon.CurrentRow.Cells["LanGoi"].Value);
 
+            if (!CoQuyenHuyMonDangChon())
+            {
+                MessageBox.Show("Bạn không có quyền hủy món ở trạng thái hiện tại!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             string lyDo = NhapLyDoHuy("Nhập lý do hủy món '" + tenMon + "' (Lần " + lanGoi + "):");
             if (lyDo == "")
                 return;
@@ -511,7 +574,11 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (_maPhieu == "")
                 return;
-
+            if (!CoQuyenHuyPhieu())
+            {
+                MessageBox.Show("Bạn không có quyền hủy phiếu này vì phiếu có món đã chế biến!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             DialogResult hoi = MessageBox.Show(
                 "Bạn có chắc chắn muốn hủy toàn bộ phiếu " + _maPhieu + " và trả bàn về Trống không?",
                 "Xác nhận hủy phiếu", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -541,6 +608,11 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
+            if (!AuthorizationService.HasPermission(Permission.PayInvoices))
+            {
+                MessageBox.Show("Bạn không có quyền thanh toán hóa đơn!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (_maPhieu == "")
             {
                 MessageBox.Show("Bàn chưa có phiếu gọi món để thanh toán!", "Thông báo",

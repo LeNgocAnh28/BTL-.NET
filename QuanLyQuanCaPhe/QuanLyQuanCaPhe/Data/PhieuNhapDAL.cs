@@ -7,9 +7,15 @@ namespace QuanLyQuanCaPhe.Data
 {
     public static class PhieuNhapDAL
     {
+        private static void KiemTraQuyenNhap()
+        {
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ManageUnconfirmedReceipts);
+        }
         // Lấy danh sách phiếu nhập (có thể lọc theo trạng thái)
         public static DataTable LayDanhSachPhieuNhap(string trangThai)
         {
+            KiemTraQuyenNhap();
             if (trangThai == null || trangThai == "Tất cả")
                 trangThai = "";
 
@@ -33,6 +39,7 @@ namespace QuanLyQuanCaPhe.Data
         // Lấy danh sách nguyên liệu đang sử dụng
         public static DataTable LayDanhSachNguyenLieu()
         {
+            KiemTraQuyenNhap();
             string sql = @"
                 SELECT MaNguyenLieu, TenNguyenLieu, DonViTinh,
                        (MaNguyenLieu + N' - ' + TenNguyenLieu) AS TenHienThi
@@ -46,6 +53,7 @@ namespace QuanLyQuanCaPhe.Data
         // Tạo phiếu nhập mới ở trạng thái NHAP
         public static string TaoPhieuNhapMoi(string maNhanVien, string ghiChu)
         {
+            KiemTraQuyenNhap();
             if (AuthorizationService.HasPermission(Permission.ManageUnconfirmedReceipts) == false)
                 throw new Exception("Bạn không có quyền lập phiếu nhập kho.");
 
@@ -93,6 +101,7 @@ namespace QuanLyQuanCaPhe.Data
         // Lấy chi tiết một phiếu nhập
         public static DataTable LayChiTietPhieuNhap(string maPhieuNhap)
         {
+            KiemTraQuyenNhap();
             string sql = @"
                 SELECT ct.MaNguyenLieu,
                        nl.TenNguyenLieu,
@@ -111,6 +120,7 @@ namespace QuanLyQuanCaPhe.Data
         // Thêm nguyên liệu vào chi tiết phiếu nhập (chỉ khi đang NHAP)
         public static void ThemChiTiet(string maPhieuNhap, string maNguyenLieu, decimal soLuong, decimal donGia)
         {
+            KiemTraQuyenNhap();
             if (AuthorizationService.HasPermission(Permission.ManageUnconfirmedReceipts) == false)
                 throw new Exception("Bạn không có quyền sửa phiếu nhập kho.");
 
@@ -148,6 +158,7 @@ namespace QuanLyQuanCaPhe.Data
         // Xóa một nguyên liệu khỏi phiếu nhập
         public static void XoaChiTiet(string maPhieuNhap, string maNguyenLieu)
         {
+            KiemTraQuyenNhap();
             if (AuthorizationService.HasPermission(Permission.ManageUnconfirmedReceipts) == false)
                 throw new Exception("Bạn không có quyền sửa phiếu nhập kho.");
 
@@ -166,6 +177,7 @@ namespace QuanLyQuanCaPhe.Data
         // Cập nhật ghi chú phiếu nhập (chỉ khi đang NHAP)
         public static void CapNhatGhiChu(string maPhieuNhap, string ghiChu)
         {
+            KiemTraQuyenNhap();
             string sql = @"
                 UPDATE dbo.PhieuNhap
                 SET GhiChu = @GhiChu
@@ -184,6 +196,7 @@ namespace QuanLyQuanCaPhe.Data
 
         public static bool KiemTraPhieuNhapDangNhap(string maPhieuNhap)
         {
+            KiemTraQuyenNhap();
             string sql = "SELECT COUNT(1) FROM dbo.PhieuNhap WHERE MaPhieuNhap = @MaPhieu AND TrangThaiPhieu = 'NHAP'";
             object result = DatabaseHelper.ExecuteScalar(sql, new SqlParameter("@MaPhieu", maPhieuNhap));
             return Convert.ToInt32(result) > 0;
@@ -192,6 +205,7 @@ namespace QuanLyQuanCaPhe.Data
         // Xác nhận nhập kho: cộng tồn kho NguyenLieu, ghi BienDongKho ('NHAP') và đổi trạng thái DA_XAC_NHAN
         public static void XacNhanPhieuNhap(string maPhieuNhap)
         {
+            KiemTraQuyenNhap();
             if (AuthorizationService.HasPermission(Permission.ManageUnconfirmedReceipts) == false)
                 throw new Exception("Bạn không có quyền xác nhận phiếu nhập kho.");
 
@@ -295,6 +309,7 @@ namespace QuanLyQuanCaPhe.Data
         // Hủy phiếu nhập đang ở trạng thái NHAP
         public static void HuyPhieuNhap(string maPhieuNhap)
         {
+            KiemTraQuyenNhap();
             if (AuthorizationService.HasPermission(Permission.ManageUnconfirmedReceipts) == false)
                 throw new Exception("Bạn không có quyền hủy phiếu nhập kho.");
 

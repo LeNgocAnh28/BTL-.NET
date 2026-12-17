@@ -13,13 +13,20 @@ namespace QuanLyQuanCaPhe.Data
             return AuthorizationService.HasPermission(Permission.ManageStocktaking);
         }
 
-        private static void KiemTraQuyen(string maNhanVien)
+        private static string KiemTraQuyen(string maNhanVien)
         {
-            if (string.IsNullOrWhiteSpace(maNhanVien))
-                throw new Exception("Không xác định được nhân viên đăng nhập.");
-
-            if (AuthorizationService.HasPermission(Permission.ManageStocktaking) == false)
-                throw new Exception("Bạn không có quyền thực hiện nghiệp vụ kiểm kê!");
+            AccountService.RequireValidSession();
+            AuthorizationService.RequirePermission(Permission.ManageStocktaking);
+            string maNVHienTai = UserSession.MaNhanVien;
+            if (string.IsNullOrWhiteSpace(maNVHienTai))
+            {
+                throw new UnauthorizedAccessException("Không xác định được nhân viên đang đăng nhập.");
+            }
+            if (!string.IsNullOrWhiteSpace(maNhanVien) && !string.Equals(maNhanVien, maNVHienTai, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new UnauthorizedAccessException("Mã nhân viên không khớp với tài khoản đang đăng nhập.");
+            }
+            return maNVHienTai;
         }
 
         private static SqlParameter TaoThamSoSoLuong(string ten, decimal giaTri)
@@ -34,6 +41,7 @@ namespace QuanLyQuanCaPhe.Data
         // Lấy danh sách phiếu kiểm kê
         public static DataTable LayDanhSachPhieuKiemKe(string trangThai)
         {
+            KiemTraQuyen(UserSession.MaNhanVien);
             if (trangThai == null || trangThai == "Tất cả")
                 trangThai = "";
 
@@ -50,6 +58,7 @@ namespace QuanLyQuanCaPhe.Data
         // Lấy danh sách nguyên liệu đang sử dụng
         public static DataTable LayDanhSachNguyenLieu()
         {
+            KiemTraQuyen(UserSession.MaNhanVien);
             string sql = @"
                 SELECT MaNguyenLieu, TenNguyenLieu, DonViTinh, SoLuongTon,
                        (MaNguyenLieu + N' - ' + TenNguyenLieu) AS TenHienThi
@@ -63,6 +72,7 @@ namespace QuanLyQuanCaPhe.Data
         // Lấy chi tiết một phiếu kiểm kê
         public static DataTable LayChiTietKiemKe(string maPhieuKiemKe)
         {
+            KiemTraQuyen(UserSession.MaNhanVien);
             string sql = @"
                 SELECT ct.MaNguyenLieu,
                        nl.TenNguyenLieu,
@@ -82,7 +92,7 @@ namespace QuanLyQuanCaPhe.Data
         // Tạo phiếu kiểm kê mới ở trạng thái NHAP
         public static string TaoPhieuKiemKeMoi(string maNhanVien, string ghiChu)
         {
-            KiemTraQuyen(maNhanVien);
+            maNhanVien = KiemTraQuyen(maNhanVien);
 
             using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
@@ -129,7 +139,7 @@ namespace QuanLyQuanCaPhe.Data
         public static void ThemHoacCapNhatChiTiet(
             string maPhieuKiemKe, string maNguyenLieu, decimal soLuongThucTe, string lyDo, string maNhanVien)
         {
-            KiemTraQuyen(maNhanVien);
+            maNhanVien = KiemTraQuyen(maNhanVien);
 
             if (soLuongThucTe < 0)
                 throw new Exception("Số lượng thực tế không được âm.");
@@ -234,7 +244,7 @@ namespace QuanLyQuanCaPhe.Data
         // Cập nhật ghi chú phiếu kiểm kê
         public static void CapNhatGhiChu(string maPhieuKiemKe, string ghiChu, string maNhanVien)
         {
-            KiemTraQuyen(maNhanVien);
+            maNhanVien = KiemTraQuyen(maNhanVien);
 
             string sql = @"
                 UPDATE dbo.PhieuKiemKe
@@ -255,7 +265,7 @@ namespace QuanLyQuanCaPhe.Data
         // Xóa một dòng nguyên liệu khỏi phiếu kiểm kê
         public static void XoaChiTiet(string maPhieuKiemKe, string maNguyenLieu, string maNhanVien)
         {
-            KiemTraQuyen(maNhanVien);
+            maNhanVien = KiemTraQuyen(maNhanVien);
 
             string sql = @"
                 DELETE FROM dbo.ChiTietKiemKe
@@ -274,7 +284,7 @@ namespace QuanLyQuanCaPhe.Data
         // Hủy phiếu kiểm kê nháp
         public static void HuyPhieuKiemKe(string maPhieuKiemKe, string maNhanVien)
         {
-            KiemTraQuyen(maNhanVien);
+            maNhanVien = KiemTraQuyen(maNhanVien);
 
             string sql = @"
                 UPDATE dbo.PhieuKiemKe
@@ -291,7 +301,7 @@ namespace QuanLyQuanCaPhe.Data
         // Xác nhận phiếu kiểm kê: cập nhật tồn kho và ghi BienDongKho (đủ các cột theo ràng buộc CK_BDK_Nguon)
         public static void XacNhanPhieuKiemKe(string maPhieuKiemKe, string maNhanVien)
         {
-            KiemTraQuyen(maNhanVien);
+            maNhanVien = KiemTraQuyen(maNhanVien);
 
             using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
