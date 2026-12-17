@@ -24,6 +24,7 @@ namespace QuanLyQuanCaPhe.Forms
         {
             InitializeComponent();
             TaoNutDoiMatKhau();
+            UiTheme.StyleButton(btnDangXuat, UiTheme.Red);
         }
 
         private void FrmMain_Load(object sender, EventArgs e)
@@ -220,27 +221,42 @@ namespace QuanLyQuanCaPhe.Forms
         // Nút Đổi mật khẩu 
         private void TaoNutDoiMatKhau()
         {
+            // Tạo khung chứa nút
+            Panel pnlDoiMatKhau = new Panel();
+            pnlDoiMatKhau.Name = "pnlDoiMatKhau";
+            pnlDoiMatKhau.Dock = DockStyle.Bottom;
+            pnlDoiMatKhau.Height = 60;
+            pnlDoiMatKhau.Padding = new Padding(12, 10, 12, 12);
+            pnlDoiMatKhau.BackColor = Color.Transparent;
+
+            // Tạo nút Đổi mật khẩu
             Button btn = new Button();
             btn.Name = "btnDoiMatKhau";
             btn.Text = "Đổi mật khẩu";
-            btn.Dock = DockStyle.Bottom;
-            btn.Height = 44;
+            btn.Dock = DockStyle.Fill;
+
+            btn.BackColor = Color.FromArgb(46, 125, 80);
+            btn.ForeColor = Color.White;
+
             btn.FlatStyle = FlatStyle.Flat;
-            btn.FlatAppearance.BorderSize = 0;
-            btn.FlatAppearance.MouseDownBackColor = btnThongKe.FlatAppearance.MouseDownBackColor;
-            btn.FlatAppearance.MouseOverBackColor = btnThongKe.FlatAppearance.MouseOverBackColor;
-            btn.BackColor = btnThongKe.BackColor;
-            btn.ForeColor = btnThongKe.ForeColor;
-            btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = Color.FromArgb(31, 95, 60);
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(56, 145, 93);
+            btn.FlatAppearance.MouseDownBackColor = Color.FromArgb(35, 105, 66);
+
+            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btn.Cursor = Cursors.Hand;
-            btn.Padding = new Padding(18, 0, 10, 0);
-            btn.TextAlign = ContentAlignment.MiddleLeft;
+            btn.TextAlign = ContentAlignment.MiddleCenter;
             btn.TabStop = false;
             btn.UseVisualStyleBackColor = false;
+
             btn.Click += btnDoiMatKhau_Click;
 
-            pnlSidebar.Controls.Add(btn);
-            pnlSidebar.Controls.SetChildIndex(btn, 0); // nằm sát phía trên khu vực Đăng xuất
+            pnlDoiMatKhau.Controls.Add(btn);
+
+            // Đưa nút lên phía trên khu vực Đăng xuất
+            pnlSidebar.Controls.Add(pnlDoiMatKhau);
+            pnlSidebar.Controls.SetChildIndex(pnlDoiMatKhau, 0);
         }
 
         private void btnDoiMatKhau_Click(object sender, EventArgs e)
