@@ -8,11 +8,11 @@ namespace QuanLyQuanCaPhe.UserControls
 {
     public partial class QuanLyCa : UserControl
     {
-        DataTable tblPhienCa;
-        DataTable tblLoaiCa;
+        private DataTable tblPhienCa;
+        private DataTable tblLoaiCa;
 
-        string maPhienDangMo = null;   // mã phiên ca đang mở (null nếu chưa có ca nào mở)
-        bool dangSuaLoaiCa = false;    // false: đang thêm mới loại ca, true: đang sửa
+        private string maPhienDangMo = null;
+        private bool dangSuaLoaiCa = false;
 
         public QuanLyCa()
         {
@@ -23,7 +23,8 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void QuanLyCa_Load(object sender, EventArgs e)
         {
-            if (this.DesignMode) return;
+            if (this.DesignMode == true)
+                return;
 
             dtpGioBatDau.CustomFormat = "HH:mm";
             dtpGioKetThuc.CustomFormat = "HH:mm";
@@ -35,29 +36,33 @@ namespace QuanLyQuanCaPhe.UserControls
             ResetValuesLoaiCa();
         }
 
-        // Tab Loại ca chỉ Admin thấy (việc kiểm tra quyền thật nằm trong ShiftService)
         private void PhanQuyenGiaoDien()
         {
-            if (!AuthorizationService.HasPermission(Permission.ManageShiftTypes)
-                && tabCaLamViec.TabPages.Contains(tabLoaiCa))
+            if (AuthorizationService.HasPermission(Permission.ManageShiftTypes) == false)
             {
-                tabCaLamViec.TabPages.Remove(tabLoaiCa);
+                if (tabCaLamViec.TabPages.Contains(tabLoaiCa))
+                    tabCaLamViec.TabPages.Remove(tabLoaiCa);
             }
         }
 
         private void DinhDangBang(DataGridView dgv)
         {
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.RowHeadersVisible = false;
             dgv.EnableHeadersVisualStyles = false;
             dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(62, 39, 35);
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dgv.ColumnHeadersHeight = 36;
-            dgv.RowTemplate.Height = 32;
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 248, 246);
-            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(215, 204, 200);
-            dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(62, 39, 35);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgv.RowTemplate.Height = 28;
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgv.AllowUserToAddRows = false;
+            dgv.AllowUserToDeleteRows = false;
+            dgv.AllowUserToResizeRows = false;
+            dgv.MultiSelect = false;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgv.ReadOnly = true;
         }
 
@@ -73,7 +78,8 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                UiTheme.ShowException(this, ex);
+                MessageBox.Show("Lỗi tải danh sách loại ca: " + ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -84,20 +90,45 @@ namespace QuanLyQuanCaPhe.UserControls
                 tblPhienCa = ShiftService.GetSessions();
                 dgvPhienCa.DataSource = tblPhienCa;
 
-                dgvPhienCa.Columns["ThoiGianMo"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
-                dgvPhienCa.Columns["ThoiGianDong"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
-                dgvPhienCa.Columns["ThoiGianDong"].DefaultCellStyle.NullValue = "-";
-                dgvPhienCa.Columns["DoanhThu"].DefaultCellStyle.Format = "N0";
+                if (dgvPhienCa.Columns.Contains("MaPhienCa"))
+                    dgvPhienCa.Columns["MaPhienCa"].HeaderText = "Mã phiên ca";
+                if (dgvPhienCa.Columns.Contains("TenCa"))
+                    dgvPhienCa.Columns["TenCa"].HeaderText = "Tên ca";
+                if (dgvPhienCa.Columns.Contains("MoCa"))
+                    dgvPhienCa.Columns["MoCa"].HeaderText = "NV mở ca";
+                if (dgvPhienCa.Columns.Contains("ThoiGianMo"))
+                {
+                    dgvPhienCa.Columns["ThoiGianMo"].HeaderText = "Thời gian mở";
+                    dgvPhienCa.Columns["ThoiGianMo"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                }
+                if (dgvPhienCa.Columns.Contains("DongCa"))
+                    dgvPhienCa.Columns["DongCa"].HeaderText = "NV đóng ca";
+                if (dgvPhienCa.Columns.Contains("ThoiGianDong"))
+                {
+                    dgvPhienCa.Columns["ThoiGianDong"].HeaderText = "Thời gian đóng";
+                    dgvPhienCa.Columns["ThoiGianDong"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                    dgvPhienCa.Columns["ThoiGianDong"].DefaultCellStyle.NullValue = "-";
+                }
+                if (dgvPhienCa.Columns.Contains("TrangThaiPhien"))
+                    dgvPhienCa.Columns["TrangThaiPhien"].HeaderText = "Trạng thái";
+                if (dgvPhienCa.Columns.Contains("SoHD"))
+                    dgvPhienCa.Columns["SoHD"].HeaderText = "Số hóa đơn";
+                if (dgvPhienCa.Columns.Contains("DoanhThu"))
+                {
+                    dgvPhienCa.Columns["DoanhThu"].HeaderText = "Doanh thu";
+                    dgvPhienCa.Columns["DoanhThu"].DefaultCellStyle.Format = "N0";
+                    dgvPhienCa.Columns["DoanhThu"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                }
 
                 CapNhatTrangThaiCaMo();
             }
             catch (Exception ex)
             {
-                UiTheme.ShowException(this, ex);
+                MessageBox.Show("Lỗi tải danh sách phiên ca: " + ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        // Cập nhật dòng thông báo ca đang mở và bật/tắt nút Mở ca, Đóng ca
         private void CapNhatTrangThaiCaMo()
         {
             ShiftInfo ca = ShiftService.GetCurrentShift();
@@ -108,25 +139,30 @@ namespace QuanLyQuanCaPhe.UserControls
                 maPhienDangMo = null;
                 lblTrangThaiCaMo.ForeColor = Color.FromArgb(198, 40, 40);
                 lblTrangThaiCaMo.Text = "Hiện chưa có phiên ca nào đang mở";
+
+                btnMoCa.Enabled = coQuyen;
+                cboLoaiCa.Enabled = coQuyen;
+                btnDongCa.Enabled = false;
             }
             else
             {
                 maPhienDangMo = ca.MaPhienCa;
                 lblTrangThaiCaMo.ForeColor = Color.FromArgb(46, 125, 50);
-                lblTrangThaiCaMo.Text = string.Format(
-                    "Đang mở: {0} ({1}) | Mở lúc {2:HH:mm dd/MM} bởi {3} | {4} HĐ ({5:N0} đ)",
-                    ca.MaPhienCa, ca.TenCa, ca.ThoiGianMo, ca.TenNhanVienMo, ca.SoHoaDon, ca.DoanhThu);
-            }
+                lblTrangThaiCaMo.Text = "Đang mở: " + ca.MaPhienCa + " (" + ca.TenCa + ") | Mở lúc "
+                    + ca.ThoiGianMo.ToString("HH:mm dd/MM") + " bởi " + ca.TenNhanVienMo
+                    + " | " + ca.SoHoaDon + " HĐ (" + ca.DoanhThu.ToString("N0") + " đ)";
 
-            btnMoCa.Enabled = coQuyen && ca == null;
-            cboLoaiCa.Enabled = btnMoCa.Enabled;
-            btnDongCa.Enabled = coQuyen && ca != null;
+                btnMoCa.Enabled = false;
+                cboLoaiCa.Enabled = false;
+                btnDongCa.Enabled = coQuyen;
+            }
         }
 
-        // Bấm vào một phiên ca cũ để xem tóm tắt trên dòng thông báo
         private void dgvPhienCa_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
+
             DataGridViewRow row = dgvPhienCa.Rows[e.RowIndex];
 
             if (row.Cells["TrangThaiPhien"].Value.ToString() == "DANG_MO")
@@ -141,18 +177,19 @@ namespace QuanLyQuanCaPhe.UserControls
                 tgDong = Convert.ToDateTime(row.Cells["ThoiGianDong"].Value).ToString("HH:mm dd/MM");
 
             lblTrangThaiCaMo.ForeColor = Color.FromArgb(62, 39, 35);
-            lblTrangThaiCaMo.Text = string.Format(
-                "[Lịch sử] {0} ({1}) | Mở {2:HH:mm dd/MM} ({3}) - Đóng {4} ({5}) | {6} HĐ ({7:N0} đ)",
-                row.Cells["MaPhienCa"].Value, row.Cells["TenCa"].Value, tgMo, row.Cells["MoCa"].Value,
-                tgDong, row.Cells["DongCa"].Value, row.Cells["SoHD"].Value,
-                Convert.ToDecimal(row.Cells["DoanhThu"].Value));
+            lblTrangThaiCaMo.Text = "[Lịch sử] " + row.Cells["MaPhienCa"].Value + " (" + row.Cells["TenCa"].Value
+                + ") | Mở " + tgMo.ToString("HH:mm dd/MM") + " (" + row.Cells["MoCa"].Value
+                + ") - Đóng " + tgDong + " (" + row.Cells["DongCa"].Value
+                + ") | " + row.Cells["SoHD"].Value + " HĐ ("
+                + Convert.ToDecimal(row.Cells["DoanhThu"].Value).ToString("N0") + " đ)";
         }
 
         private void btnMoCa_Click(object sender, EventArgs e)
         {
             if (cboLoaiCa.SelectedValue == null)
             {
-                MessageBox.Show("Bạn phải chọn loại ca cần mở", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Bạn phải chọn loại ca cần mở!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 cboLoaiCa.Focus();
                 return;
             }
@@ -160,12 +197,15 @@ namespace QuanLyQuanCaPhe.UserControls
             try
             {
                 string ma = ShiftService.OpenShift(cboLoaiCa.SelectedValue.ToString());
-                MessageBox.Show("Mở ca thành công! Mã phiên: " + ma, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Mở ca thành công! Mã phiên: " + ma, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                UiTheme.ShowException(this, ex);
+                MessageBox.Show(ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+
             Load_DataGridViewPhienCa();
         }
 
@@ -173,7 +213,8 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (maPhienDangMo == null)
             {
-                MessageBox.Show("Hiện không có phiên ca nào đang mở", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Hiện không có phiên ca nào đang mở!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -182,19 +223,26 @@ namespace QuanLyQuanCaPhe.UserControls
                 string thongBao = "Bạn có muốn đóng phiên ca " + maPhienDangMo + " không?";
                 int soPhieuChuaThanhToan = ShiftService.CountOpenOrders();
                 if (soPhieuChuaThanhToan > 0)
+                {
                     thongBao = thongBao + "\n\nCòn " + soPhieuChuaThanhToan
                         + " phiếu gọi món chưa thanh toán, các phiếu này sẽ không tính vào doanh thu của ca này.";
+                }
 
-                if (MessageBox.Show(thongBao, "Xác nhận đóng ca", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                DialogResult hoi = MessageBox.Show(thongBao, "Xác nhận đóng ca",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (hoi == DialogResult.No)
                     return;
 
                 ShiftService.CloseShift(maPhienDangMo);
-                MessageBox.Show("Đã đóng phiên ca " + maPhienDangMo, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Đã đóng phiên ca " + maPhienDangMo, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                UiTheme.ShowException(this, ex);
+                MessageBox.Show(ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+
             Load_DataGridViewPhienCa();
         }
 
@@ -214,29 +262,50 @@ namespace QuanLyQuanCaPhe.UserControls
             {
                 tblLoaiCa = ShiftService.GetShiftTypes();
                 dgvLoaiCa.DataSource = tblLoaiCa;
-                dgvLoaiCa.Columns["HienThi"].Visible = false;
+                if (dgvLoaiCa.Columns.Contains("MaCa"))
+                    dgvLoaiCa.Columns["MaCa"].HeaderText = "Mã ca";
+                if (dgvLoaiCa.Columns.Contains("TenCa"))
+                    dgvLoaiCa.Columns["TenCa"].HeaderText = "Tên ca";
+                if (dgvLoaiCa.Columns.Contains("GioBatDau"))
+                    dgvLoaiCa.Columns["GioBatDau"].HeaderText = "Giờ bắt đầu";
+                if (dgvLoaiCa.Columns.Contains("GioKetThuc"))
+                    dgvLoaiCa.Columns["GioKetThuc"].HeaderText = "Giờ kết thúc";
+                if (dgvLoaiCa.Columns.Contains("HienThi"))
+                    dgvLoaiCa.Columns["HienThi"].Visible = false;
             }
             catch (Exception ex)
             {
-                UiTheme.ShowException(this, ex);
+                MessageBox.Show("Lỗi tải danh sách loại ca: " + ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void ResetValuesLoaiCa()
         {
             dangSuaLoaiCa = false;
+            txtMaCa.Enabled = false;
             txtMaCa.ReadOnly = true;
-            txtMaCa.BackColor = Color.FromArgb(238, 238, 238);
-            txtMaCa.Text = "(tự sinh)";
+            txtMaCa.TabStop = false;
+            try
+            {
+                txtMaCa.Text = ShiftService.GetNextShiftTypeId();
+            }
+            catch
+            {
+                txtMaCa.Text = "";
+            }
             txtTenCa.Text = "";
             dtpGioBatDau.Value = DateTime.Today.AddHours(7);
             dtpGioKetThuc.Value = DateTime.Today.AddHours(12);
+            btnXoaLoaiCa.Enabled = false;
             txtTenCa.Focus();
         }
 
         private void dgvLoaiCa_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0)
+                return;
+
             DataGridViewRow row = dgvLoaiCa.Rows[e.RowIndex];
 
             dangSuaLoaiCa = true;
@@ -244,6 +313,7 @@ namespace QuanLyQuanCaPhe.UserControls
             txtTenCa.Text = row.Cells["TenCa"].Value.ToString();
             dtpGioBatDau.Value = DateTime.Today + TimeSpan.Parse(row.Cells["GioBatDau"].Value.ToString());
             dtpGioKetThuc.Value = DateTime.Today + TimeSpan.Parse(row.Cells["GioKetThuc"].Value.ToString());
+            btnXoaLoaiCa.Enabled = true;
         }
 
         private void btnNhapMoiLoaiCa_Click(object sender, EventArgs e)
@@ -255,24 +325,35 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             if (txtTenCa.Text.Trim().Length == 0)
             {
-                MessageBox.Show("Bạn phải nhập tên ca", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Bạn phải nhập tên ca!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtTenCa.Focus();
                 return;
             }
 
             try
             {
+                string maInput = null;
+                if (dangSuaLoaiCa == true)
+                    maInput = txtMaCa.Text;
+
                 string ma = ShiftService.SaveShiftType(
-                    dangSuaLoaiCa ? txtMaCa.Text : null,
+                    maInput,
                     txtTenCa.Text,
                     dtpGioBatDau.Value.TimeOfDay,
                     dtpGioKetThuc.Value.TimeOfDay,
                     !dangSuaLoaiCa);
 
-                if (dangSuaLoaiCa)
-                    MessageBox.Show("Đã cập nhật loại ca " + ma, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (dangSuaLoaiCa == true)
+                {
+                    MessageBox.Show("Đã cập nhật loại ca " + ma, "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
                 else
-                    MessageBox.Show("Đã thêm loại ca " + ma, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                {
+                    MessageBox.Show("Đã thêm loại ca " + ma, "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
 
                 Load_DataGridViewLoaiCa();
                 FillComboLoaiCa();
@@ -280,7 +361,37 @@ namespace QuanLyQuanCaPhe.UserControls
             }
             catch (Exception ex)
             {
-                UiTheme.ShowException(this, ex);
+                MessageBox.Show(ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnXoaLoaiCa_Click(object sender, EventArgs e)
+        {
+            if (dangSuaLoaiCa == false)
+                return;
+
+            DialogResult hoi = MessageBox.Show(
+                "Bạn có chắc chắn muốn xóa loại ca '" + txtTenCa.Text + "' (" + txtMaCa.Text + ") không?",
+                "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (hoi != DialogResult.Yes)
+                return;
+
+            try
+            {
+                ShiftService.DeleteShiftType(txtMaCa.Text);
+                MessageBox.Show("Đã xóa loại ca " + txtMaCa.Text, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                Load_DataGridViewLoaiCa();
+                FillComboLoaiCa();
+                ResetValuesLoaiCa();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

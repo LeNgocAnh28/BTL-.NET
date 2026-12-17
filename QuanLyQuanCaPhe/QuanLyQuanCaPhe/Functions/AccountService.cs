@@ -1,147 +1,188 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Text.RegularExpressions;
 using QuanLyQuanCaPhe.Data;
 
 namespace QuanLyQuanCaPhe.Functions
 {
-    // Nghiệp vụ tài khoản (FrmTaiKhoan): cấp tài khoản, đổi vai trò, khóa/mở, đặt lại mật khẩu.
-    // Mọi thao tác đều kiểm tra quyền ở đây, không chỉ ẩn nút trên giao diện.
+    // Nghiệp vụ tài khoản: cấp tài khoản, đổi vai trò, khóa/mở khóa, đặt lại mật khẩu
     internal static class AccountService
     {
         private const string AdminRoleId = "VT01";
 
-        // ---------- Truy vấn ----------
         public static DataTable GetAccounts(string keyword, string maVaiTro)
         {
-            keyword = (keyword ?? "").Trim();
-            string like = "%" + keyword.Replace("[", "[[]")
-                                       .Replace("%", "[%]")
-                                       .Replace("_", "[_]") + "%";
+            if (keyword == null)
+                keyword = "";
+            else
+                keyword = keyword.Trim();
 
-            return DatabaseHelper.GetData(
-                @"SELECT t.MaTaiKhoan, t.TenDangNhap, n.MaNhanVien, n.HoTen, v.TenVaiTro,
-                         CASE WHEN t.TrangThaiTaiKhoan = 1 THEN N'Hoạt động' ELSE N'Bị khóa' END AS TrangThai,
-                         t.MaVaiTro, t.TrangThaiTaiKhoan
-                  FROM dbo.TaiKhoan t
-                  JOIN dbo.NhanVien n ON n.MaNhanVien = t.MaNhanVien
-                  JOIN dbo.VaiTro v ON v.MaVaiTro = t.MaVaiTro
-                  WHERE (@kw = N'' OR t.MaTaiKhoan LIKE @like OR t.TenDangNhap LIKE @like
-                         OR n.HoTen LIKE @like OR n.MaNhanVien LIKE @like)
-                    AND (@vt = '' OR t.MaVaiTro = @vt)
-                  ORDER BY t.MaTaiKhoan",
+            if (maVaiTro == null)
+                maVaiTro = "";
+
+            string sql = @"SELECT t.MaTaiKhoan, t.TenDangNhap, t.MatKhau, n.MaNhanVien, n.HoTen, v.TenVaiTro,
+                                  CASE WHEN t.TrangThaiTaiKhoan = 1 THEN N'Hoạt động' ELSE N'Bị khóa' END AS TrangThai,
+                                  t.MaVaiTro, t.TrangThaiTaiKhoan
+                           FROM dbo.TaiKhoan t
+                           INNER JOIN dbo.NhanVien n ON n.MaNhanVien = t.MaNhanVien
+                           INNER JOIN dbo.VaiTro v ON v.MaVaiTro = t.MaVaiTro
+                           WHERE (@kw = N'' OR t.MaTaiKhoan LIKE N'%' + @kw + N'%'
+                                            OR t.TenDangNhap LIKE N'%' + @kw + N'%'
+                                            OR n.HoTen LIKE N'%' + @kw + N'%'
+                                            OR n.MaNhanVien LIKE N'%' + @kw + N'%')
+                             AND (@vt = '' OR t.MaVaiTro = @vt)
+                           ORDER BY t.MaTaiKhoan";
+
+            return DatabaseHelper.GetData(sql,
                 new SqlParameter("@kw", keyword),
-                new SqlParameter("@like", like),
-                new SqlParameter("@vt", maVaiTro ?? ""));
+                new SqlParameter("@vt", maVaiTro));
         }
 
         public static DataTable GetRoles()
         {
-            return DatabaseHelper.GetData(
-                "SELECT MaVaiTro, TenVaiTro FROM dbo.VaiTro ORDER BY MaVaiTro");
+            return DatabaseHelper.GetData("SELECT MaVaiTro, TenVaiTro FROM dbo.VaiTro ORDER BY MaVaiTro");
         }
 
-        // Nhân viên đang làm việc và chưa có tài khoản
+        // Lấy danh sách nhân viên đang làm việc và chưa có tài khoản
         public static DataTable GetEmployeesWithoutAccount()
         {
-            return DatabaseHelper.GetData(
-                @"SELECT n.MaNhanVien, n.MaNhanVien + N' - ' + n.HoTen AS HienThi
-                  FROM dbo.NhanVien n
-                  WHERE n.TrangThaiLamViec = 'DANG_LAM'
-                    AND NOT EXISTS (SELECT 1 FROM dbo.TaiKhoan t WHERE t.MaNhanVien = n.MaNhanVien)
-                  ORDER BY n.MaNhanVien");
+            string sql = @"SELECT n.MaNhanVien, n.MaNhanVien + N' - ' + n.HoTen AS HienThi
+                           FROM dbo.NhanVien n
+                           WHERE n.TrangThaiLamViec = 'DANG_LAM'
+                             AND NOT EXISTS (SELECT 1 FROM dbo.TaiKhoan t WHERE t.MaNhanVien = n.MaNhanVien)
+                           ORDER BY n.MaNhanVien";
+
+            return DatabaseHelper.GetData(sql);
         }
 
-        // ---------- Cấp tài khoản ----------
-        public static string CreateAccount(string maNhanVien, string tenDangNhap,
-                                           string matKhau, string maVaiTro)
+        // Kiểm tra tên đăng nhập hợp lệ (4-50 ký tự chữ thường, số, dấu chấm hoặc gạch dưới)
+        private static bool TenDangNhapHopLe(string tenDN)
         {
-            RequireManage();
+            if (tenDN.Length < 4 || tenDN.Length > 50)
+                return false;
 
-            tenDangNhap = (tenDangNhap ?? "").Trim().ToLowerInvariant();
+            for (int i = 0; i < tenDN.Length; i++)
+            {
+                char c = tenDN[i];
+                bool laChuThuong = (c >= 'a' && c <= 'z');
+                bool laSo = (c >= '0' && c <= '9');
+                if (!laChuThuong && !laSo && c != '.' && c != '_')
+                    return false;
+            }
+            return true;
+        }
+
+        // Cấp tài khoản mới
+        public static string CreateAccount(string maNhanVien, string tenDangNhap, string matKhau, string maVaiTro)
+        {
+            KiemTraQuyenQuanLy();
+
+            if (tenDangNhap == null)
+                tenDangNhap = "";
+            else
+                tenDangNhap = tenDangNhap.Trim().ToLower();
+
             if (string.IsNullOrEmpty(maNhanVien))
-                throw new BusinessException("Vui lòng chọn nhân viên cần cấp tài khoản.");
-            if (!Regex.IsMatch(tenDangNhap, @"^[a-z0-9._]{4,50}$"))
-                throw new BusinessException("Tên đăng nhập gồm 4–50 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới.");
+                throw new Exception("Vui lòng chọn nhân viên cần cấp tài khoản.");
+            if (TenDangNhapHopLe(tenDangNhap) == false)
+                throw new Exception("Tên đăng nhập gồm 4–50 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới.");
             if (string.IsNullOrEmpty(maVaiTro))
-                throw new BusinessException("Vui lòng chọn vai trò.");
-            CheckPassword(matKhau);
+                throw new Exception("Vui lòng chọn vai trò.");
 
+            KiemTraMatKhau(matKhau);
             string hash = PasswordHelper.HashPassword(matKhau);
 
             using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
-                using (SqlTransaction tx = conn.BeginTransaction(IsolationLevel.Serializable))
+                SqlTransaction tx = conn.BeginTransaction();
+                try
                 {
-                    try
-                    {
-                        object status = Scalar(conn, tx,
-                            "SELECT TrangThaiLamViec FROM dbo.NhanVien WHERE MaNhanVien = @id",
-                            new SqlParameter("@id", maNhanVien));
-                        if (status == null || status == DBNull.Value)
-                            throw new BusinessException("Không tìm thấy nhân viên " + maNhanVien + ".");
-                        if ((string)status != EmployeeService.DangLam)
-                            throw new BusinessException("Chỉ cấp tài khoản cho nhân viên đang làm việc.");
+                    SqlCommand cmdNV = new SqlCommand(
+                        "SELECT TrangThaiLamViec FROM dbo.NhanVien WHERE MaNhanVien = @id",
+                        conn, tx);
+                    cmdNV.Parameters.AddWithValue("@id", maNhanVien);
+                    object status = cmdNV.ExecuteScalar();
 
-                        if (Count(conn, tx, "SELECT COUNT(1) FROM dbo.TaiKhoan WITH (UPDLOCK, HOLDLOCK) WHERE MaNhanVien = @id",
-                                new SqlParameter("@id", maNhanVien)) > 0)
-                            throw new BusinessException("Nhân viên này đã có tài khoản.");
-                        if (Count(conn, tx, "SELECT COUNT(1) FROM dbo.TaiKhoan WITH (UPDLOCK, HOLDLOCK) WHERE TenDangNhap = @u",
-                                new SqlParameter("@u", tenDangNhap)) > 0)
-                            throw new BusinessException("Tên đăng nhập đã tồn tại.");
-                        if (Count(conn, tx, "SELECT COUNT(1) FROM dbo.VaiTro WHERE MaVaiTro = @r",
-                                new SqlParameter("@r", maVaiTro)) == 0)
-                            throw new BusinessException("Vai trò không tồn tại.");
+                    if (status == null || status == DBNull.Value)
+                        throw new Exception("Không tìm thấy nhân viên " + maNhanVien + ".");
+                    if (status.ToString() != EmployeeService.DangLam)
+                        throw new Exception("Chỉ cấp tài khoản cho nhân viên đang làm việc.");
 
-                        int next = Count(conn, tx,
-                            @"SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(MaTaiKhoan, 3, 18) AS INT)), 0) + 1
-                              FROM dbo.TaiKhoan WITH (UPDLOCK, HOLDLOCK)");
-                        string maTK = "TK" + next.ToString("000");
+                    SqlCommand cmdCheckNV = new SqlCommand(
+                        "SELECT COUNT(1) FROM dbo.TaiKhoan WITH (UPDLOCK, HOLDLOCK) WHERE MaNhanVien = @id",
+                        conn, tx);
+                    cmdCheckNV.Parameters.AddWithValue("@id", maNhanVien);
+                    if (Convert.ToInt32(cmdCheckNV.ExecuteScalar()) > 0)
+                        throw new Exception("Nhân viên này đã có tài khoản.");
 
-                        Exec(conn, tx,
-                            @"INSERT INTO dbo.TaiKhoan (MaTaiKhoan, TenDangNhap, MatKhau, TrangThaiTaiKhoan, MaNhanVien, MaVaiTro)
-                              VALUES (@tk, @u, @h, 1, @nv, @vt)",
-                            new SqlParameter("@tk", maTK),
-                            new SqlParameter("@u", tenDangNhap),
-                            new SqlParameter("@h", hash),
-                            new SqlParameter("@nv", maNhanVien),
-                            new SqlParameter("@vt", maVaiTro));
+                    SqlCommand cmdCheckUser = new SqlCommand(
+                        "SELECT COUNT(1) FROM dbo.TaiKhoan WITH (UPDLOCK, HOLDLOCK) WHERE TenDangNhap = @u",
+                        conn, tx);
+                    cmdCheckUser.Parameters.AddWithValue("@u", tenDangNhap);
+                    if (Convert.ToInt32(cmdCheckUser.ExecuteScalar()) > 0)
+                        throw new Exception("Tên đăng nhập đã tồn tại.");
 
-                        tx.Commit();
-                        return maTK;
-                    }
-                    catch (SqlException ex)
-                    {
-                        tx.Rollback();
-                        if (ex.Number == 2627 || ex.Number == 2601)
-                            throw new BusinessException("Tên đăng nhập hoặc nhân viên này đã có tài khoản.");
-                        throw;
-                    }
-                    catch (Exception)
-                    {
-                        tx.Rollback();
-                        throw;
-                    }
+                    SqlCommand cmdCheckRole = new SqlCommand(
+                        "SELECT COUNT(1) FROM dbo.VaiTro WHERE MaVaiTro = @r",
+                        conn, tx);
+                    cmdCheckRole.Parameters.AddWithValue("@r", maVaiTro);
+                    if (Convert.ToInt32(cmdCheckRole.ExecuteScalar()) == 0)
+                        throw new Exception("Vai trò không tồn tại.");
+
+                    SqlCommand cmdMax = new SqlCommand(
+                        "SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(MaTaiKhoan, 3, 18) AS INT)), 0) + 1 FROM dbo.TaiKhoan WITH (UPDLOCK, HOLDLOCK)",
+                        conn, tx);
+                    int next = Convert.ToInt32(cmdMax.ExecuteScalar());
+                    string maTK = "TK" + next.ToString("000");
+
+                    SqlCommand cmdInsert = new SqlCommand(
+                        @"INSERT INTO dbo.TaiKhoan (MaTaiKhoan, TenDangNhap, MatKhau, TrangThaiTaiKhoan, MaNhanVien, MaVaiTro)
+                          VALUES (@tk, @u, @h, 1, @nv, @vt)",
+                        conn, tx);
+                    cmdInsert.Parameters.AddWithValue("@tk", maTK);
+                    cmdInsert.Parameters.AddWithValue("@u", tenDangNhap);
+                    cmdInsert.Parameters.AddWithValue("@h", hash);
+                    cmdInsert.Parameters.AddWithValue("@nv", maNhanVien);
+                    cmdInsert.Parameters.AddWithValue("@vt", maVaiTro);
+                    cmdInsert.ExecuteNonQuery();
+
+                    tx.Commit();
+                    return maTK;
+                }
+                catch (SqlException ex)
+                {
+                    tx.Rollback();
+                    if (ex.Number == 2627 || ex.Number == 2601)
+                        throw new Exception("Tên đăng nhập hoặc nhân viên này đã có tài khoản.");
+                    throw;
+                }
+                catch
+                {
+                    tx.Rollback();
+                    throw;
                 }
             }
         }
 
-        // ---------- Đổi vai trò ----------
+        // Đổi vai trò tài khoản
         public static void ChangeRole(string maTaiKhoan, string maVaiTro)
         {
-            RequireManage();
-            DataRow acc = GetAccountRow(maTaiKhoan);
+            KiemTraQuyenQuanLy();
+            DataRow acc = LayThongTinTaiKhoan(maTaiKhoan);
 
-            if (Count("SELECT COUNT(1) FROM dbo.VaiTro WHERE MaVaiTro = @r", new SqlParameter("@r", maVaiTro)) == 0)
-                throw new BusinessException("Vai trò không tồn tại.");
-            if ((string)acc["MaVaiTro"] == maVaiTro)
-                throw new BusinessException("Tài khoản đã có vai trò này.");
-            if ((string)acc["MaNhanVien"] == UserSession.MaNhanVien)
-                throw new BusinessException("Không thể tự đổi vai trò của chính mình.");
-            if ((string)acc["MaVaiTro"] == AdminRoleId && (bool)acc["TrangThaiTaiKhoan"])
-                EnsureAnotherActiveAdmin(maTaiKhoan);
+            int coVaiTro = Convert.ToInt32(DatabaseHelper.ExecuteScalar(
+                "SELECT COUNT(1) FROM dbo.VaiTro WHERE MaVaiTro = @r",
+                new SqlParameter("@r", maVaiTro)));
+            if (coVaiTro == 0)
+                throw new Exception("Vai trò không tồn tại.");
+
+            if (acc["MaVaiTro"].ToString() == maVaiTro)
+                throw new Exception("Tài khoản đã có vai trò này.");
+            if (acc["MaNhanVien"].ToString() == UserSession.MaNhanVien)
+                throw new Exception("Không thể tự đổi vai trò của chính mình.");
+            if (acc["MaVaiTro"].ToString() == AdminRoleId && Convert.ToBoolean(acc["TrangThaiTaiKhoan"]) == true)
+                KiemTraConAdminKhac(maTaiKhoan);
 
             DatabaseHelper.ExecuteNonQuery(
                 "UPDATE dbo.TaiKhoan SET MaVaiTro = @r WHERE MaTaiKhoan = @tk",
@@ -149,26 +190,26 @@ namespace QuanLyQuanCaPhe.Functions
                 new SqlParameter("@tk", maTaiKhoan));
         }
 
-        // ---------- Khóa / mở khóa ----------
+        // Khóa hoặc mở khóa tài khoản
         public static void SetActive(string maTaiKhoan, bool active)
         {
-            RequireManage();
-            DataRow acc = GetAccountRow(maTaiKhoan);
+            KiemTraQuyenQuanLy();
+            DataRow acc = LayThongTinTaiKhoan(maTaiKhoan);
 
-            if (active)
+            if (active == true)
             {
                 object st = DatabaseHelper.ExecuteScalar(
                     "SELECT TrangThaiLamViec FROM dbo.NhanVien WHERE MaNhanVien = @id",
-                    new SqlParameter("@id", (string)acc["MaNhanVien"]));
-                if ((string)st != EmployeeService.DangLam)
-                    throw new BusinessException("Nhân viên đang tạm nghỉ/nghỉ việc, hãy chuyển trạng thái về DANG_LAM trước khi mở khóa.");
+                    new SqlParameter("@id", acc["MaNhanVien"].ToString()));
+                if (st == null || st.ToString() != EmployeeService.DangLam)
+                    throw new Exception("Nhân viên đang tạm nghỉ/nghỉ việc, hãy chuyển trạng thái về DANG_LAM trước khi mở khóa.");
             }
             else
             {
-                if ((string)acc["MaNhanVien"] == UserSession.MaNhanVien)
-                    throw new BusinessException("Không thể tự khóa tài khoản đang đăng nhập.");
-                if ((string)acc["MaVaiTro"] == AdminRoleId && (bool)acc["TrangThaiTaiKhoan"])
-                    EnsureAnotherActiveAdmin(maTaiKhoan);
+                if (acc["MaNhanVien"].ToString() == UserSession.MaNhanVien)
+                    throw new Exception("Không thể tự khóa tài khoản đang đăng nhập.");
+                if (acc["MaVaiTro"].ToString() == AdminRoleId && Convert.ToBoolean(acc["TrangThaiTaiKhoan"]) == true)
+                    KiemTraConAdminKhac(maTaiKhoan);
             }
 
             DatabaseHelper.ExecuteNonQuery(
@@ -177,12 +218,12 @@ namespace QuanLyQuanCaPhe.Functions
                 new SqlParameter("@tk", maTaiKhoan));
         }
 
-        // ---------- Đặt lại mật khẩu (Admin) ----------
+        // Admin đặt lại mật khẩu
         public static void ResetPassword(string maTaiKhoan, string matKhauMoi)
         {
-            RequireManage();
-            GetAccountRow(maTaiKhoan);
-            CheckPassword(matKhauMoi);
+            KiemTraQuyenQuanLy();
+            LayThongTinTaiKhoan(maTaiKhoan);
+            KiemTraMatKhau(matKhauMoi);
 
             DatabaseHelper.ExecuteNonQuery(
                 "UPDATE dbo.TaiKhoan SET MatKhau = @h WHERE MaTaiKhoan = @tk",
@@ -190,20 +231,22 @@ namespace QuanLyQuanCaPhe.Functions
                 new SqlParameter("@tk", maTaiKhoan));
         }
 
-        // ---------- Tự đổi mật khẩu (nút "Đổi mật khẩu" ở FrmMain gọi hàm này) ----------
+        // Nhân viên tự đổi mật khẩu của mình
         public static void ChangeOwnPassword(string matKhauCu, string matKhauMoi)
         {
-            if (!UserSession.IsLoggedIn)
-                throw new BusinessException("Bạn chưa đăng nhập.");
+            if (UserSession.IsLoggedIn == false)
+                throw new Exception("Bạn chưa đăng nhập.");
 
             object hash = DatabaseHelper.ExecuteScalar(
                 "SELECT MatKhau FROM dbo.TaiKhoan WHERE MaNhanVien = @nv AND TrangThaiTaiKhoan = 1",
                 new SqlParameter("@nv", UserSession.MaNhanVien));
-            if (hash == null || !PasswordHelper.VerifyPassword(matKhauCu, (string)hash))
-                throw new BusinessException("Mật khẩu hiện tại không đúng.");
+
+            if (hash == null || !PasswordHelper.VerifyPassword(matKhauCu, hash.ToString()))
+                throw new Exception("Mật khẩu hiện tại không đúng.");
             if (matKhauCu == matKhauMoi)
-                throw new BusinessException("Mật khẩu mới phải khác mật khẩu hiện tại.");
-            CheckPassword(matKhauMoi);
+                throw new Exception("Mật khẩu mới phải khác mật khẩu hiện tại.");
+
+            KiemTraMatKhau(matKhauMoi);
 
             DatabaseHelper.ExecuteNonQuery(
                 "UPDATE dbo.TaiKhoan SET MatKhau = @h WHERE MaNhanVien = @nv",
@@ -211,69 +254,42 @@ namespace QuanLyQuanCaPhe.Functions
                 new SqlParameter("@nv", UserSession.MaNhanVien));
         }
 
-        // ---------- Hàm nội bộ ----------
-        private static void RequireManage()
+        private static void KiemTraQuyenQuanLy()
         {
-            if (!AuthorizationService.HasPermission(Permission.ManageAccounts))
-                throw new BusinessException("Bạn không có quyền quản lý tài khoản.");
+            if (AuthorizationService.HasPermission(Permission.ManageAccounts) == false)
+                throw new Exception("Bạn không có quyền quản lý tài khoản.");
         }
 
-        private static void CheckPassword(string password)
+        private static void KiemTraMatKhau(string password)
         {
-            string msg;
             if (string.IsNullOrWhiteSpace(password) || password.Length < 6)
-            {
-                throw new BusinessException("Mật khẩu phải có ít nhất 6 ký tự.");
-            }
+                throw new Exception("Mật khẩu phải có ít nhất 6 ký tự.");
         }
 
-        private static DataRow GetAccountRow(string maTaiKhoan)
+        private static DataRow LayThongTinTaiKhoan(string maTaiKhoan)
         {
+            if (maTaiKhoan == null)
+                maTaiKhoan = "";
+
             DataTable dt = DatabaseHelper.GetData(
                 "SELECT MaTaiKhoan, MaNhanVien, MaVaiTro, TrangThaiTaiKhoan FROM dbo.TaiKhoan WHERE MaTaiKhoan = @tk",
-                new SqlParameter("@tk", maTaiKhoan ?? ""));
+                new SqlParameter("@tk", maTaiKhoan));
             if (dt.Rows.Count == 0)
-                throw new BusinessException("Không tìm thấy tài khoản.");
+                throw new Exception("Không tìm thấy tài khoản.");
+
             return dt.Rows[0];
         }
 
-        private static void EnsureAnotherActiveAdmin(string excludeMaTaiKhoan)
+        private static void KiemTraConAdminKhac(string maTaiKhoanLoaiTru)
         {
-            int others = Count(
+            int soAdminKhac = Convert.ToInt32(DatabaseHelper.ExecuteScalar(
                 @"SELECT COUNT(1) FROM dbo.TaiKhoan
                   WHERE MaVaiTro = @admin AND TrangThaiTaiKhoan = 1 AND MaTaiKhoan <> @tk",
                 new SqlParameter("@admin", AdminRoleId),
-                new SqlParameter("@tk", excludeMaTaiKhoan));
-            if (others == 0)
-                throw new BusinessException("Đây là Admin đang hoạt động cuối cùng, không thể khóa hoặc hạ quyền.");
-        }
+                new SqlParameter("@tk", maTaiKhoanLoaiTru)));
 
-        private static int Count(string sql, params SqlParameter[] p)
-        {
-            return Convert.ToInt32(DatabaseHelper.ExecuteScalar(sql, p));
-        }
-
-        private static object Scalar(SqlConnection conn, SqlTransaction tx, string sql, params SqlParameter[] p)
-        {
-            using (SqlCommand cmd = new SqlCommand(sql, conn, tx))
-            {
-                cmd.Parameters.AddRange(p);
-                return cmd.ExecuteScalar();
-            }
-        }
-
-        private static int Count(SqlConnection conn, SqlTransaction tx, string sql, params SqlParameter[] p)
-        {
-            return Convert.ToInt32(Scalar(conn, tx, sql, p));
-        }
-
-        private static void Exec(SqlConnection conn, SqlTransaction tx, string sql, params SqlParameter[] p)
-        {
-            using (SqlCommand cmd = new SqlCommand(sql, conn, tx))
-            {
-                cmd.Parameters.AddRange(p);
-                cmd.ExecuteNonQuery();
-            }
+            if (soAdminKhac == 0)
+                throw new Exception("Đây là Admin đang hoạt động cuối cùng, không thể khóa hoặc hạ quyền.");
         }
     }
 }
