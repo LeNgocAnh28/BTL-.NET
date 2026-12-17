@@ -9,50 +9,37 @@ using QuanLyQuanCaPhe.Data;
 
 namespace QuanLyQuanCaPhe.Functions
 {
-    // Lớp xử lý nghiệp vụ thanh toán và tra cứu hóa đơn (do Quỳnh Anh phụ trách)
+    // Xử lý nghiệp vụ thanh toán và tra cứu hóa đơn
     public static class InvoiceService
     {
-        // Lấy danh sách các bàn / phiếu gọi món đang mở để chọn nhanh trên màn hình thanh toán
+        // Lấy danh sách các bàn/phiếu gọi món đang mở để chọn nhanh trong thanh toán
         public static DataTable LayDanhSachPhieuDangMo()
         {
-            string sql = @"SELECT p.MaPhieu, p.MaBan, b.TenBan,
-                                  (b.TenBan + N' (' + p.MaPhieu + N')') AS HienThi
-                           FROM dbo.PhieuGoiMon p
-                           INNER JOIN dbo.Ban b ON p.MaBan = b.MaBan
-                           WHERE p.TrangThaiPhieu = 'DANG_MO'
-                           ORDER BY b.MaBan, p.MaPhieu";
-
+            string sql = @"SELECT p.MaPhieu, p.MaBan, b.TenBan, (b.TenBan + N' (' + p.MaPhieu + N')') AS HienThi
+                           FROM dbo.PhieuGoiMon p INNER JOIN dbo.Ban b ON p.MaBan = b.MaBan
+                           WHERE p.TrangThaiPhieu = 'DANG_MO' ORDER BY b.MaBan, p.MaPhieu";
             return DatabaseHelper.GetData(sql);
         }
 
-        // Lấy thông tin phiếu gọi món và trạng thái hóa đơn hiện tại (nếu có)
+        // Lấy thông tin phiếu gọi món và trạng thái hóa đơn hiện tại
         public static DataRow LayThongTinThanhToan(string maPhieu)
         {
             string sql = @"SELECT p.MaPhieu, p.ThoiGianLap, p.TrangThaiPhieu, p.MaBan, b.TenBan,
                                   nv.HoTen AS TenNhanVienLap,
                                   hd.MaHoaDon, hd.TrangThaiThanhToan, hd.PhuongThucThanhToan, hd.ThoiGianThanhToan
                            FROM dbo.PhieuGoiMon p
-                           INNER JOIN dbo.Ban b ON p.MaBan = b.MaBan
-                           INNER JOIN dbo.NhanVien nv ON p.MaNhanVien = nv.MaNhanVien
-                           LEFT JOIN dbo.HoaDon hd ON hd.MaPhieu = p.MaPhieu
-                           WHERE p.MaPhieu = @MaPhieu";
-
+                           INNER JOIN dbo.Ban b ON p.MaBan = b.MaBan JOIN dbo.NhanVien nv ON p.MaNhanVien = nv.MaNhanVien
+                           LEFT JOIN dbo.HoaDon hd ON hd.MaPhieu = p.MaPhieu WHERE p.MaPhieu = @MaPhieu";
             DataTable dt = DatabaseHelper.GetData(sql, new SqlParameter("@MaPhieu", maPhieu));
             if (dt.Rows.Count == 0)
                 return null;
-
             return dt.Rows[0];
         }
 
         // Lấy danh sách món trong phiếu để kiểm tra và hiển thị trước khi thanh toán
         public static DataTable LayChiTietThanhToan(string maPhieu)
         {
-            string sql = @"SELECT ct.MaMon,
-                                  m.TenMon,
-                                  ct.LanGoi,
-                                  ct.SoLuong,
-                                  ct.DonGia,
-                                  (ct.SoLuong * ct.DonGia) AS ThanhTien,
+            string sql = @"SELECT ct.MaMon, m.TenMon, ct.LanGoi, ct.SoLuong, ct.DonGia, (ct.SoLuong * ct.DonGia) AS ThanhTien,
                                   CASE ct.TrangThaiCheBien
                                       WHEN 'DA_CHE_BIEN' THEN N'Đã chế biến'
                                       WHEN 'CHO_CHE_BIEN' THEN N'Chờ chế biến'
@@ -60,28 +47,22 @@ namespace QuanLyQuanCaPhe.Functions
                                       ELSE N'Hủy sau CB'
                                   END AS TrangThaiText,
                                   ct.TrangThaiCheBien
-                           FROM dbo.ChiTietMon ct
-                           INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
-                           WHERE ct.MaPhieu = @MaPhieu
-                             AND ct.TrangThaiCheBien IN ('CHO_CHE_BIEN', 'DA_CHE_BIEN')
+                           FROM dbo.ChiTietMon ct INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
+                           WHERE ct.MaPhieu = @MaPhieu AND ct.TrangThaiCheBien IN ('CHO_CHE_BIEN', 'DA_CHE_BIEN')
                            ORDER BY ct.LanGoi, m.TenMon";
-
             return DatabaseHelper.GetData(sql, new SqlParameter("@MaPhieu", maPhieu));
         }
 
-        // Sinh mã hóa đơn mới nối tiếp dạng HD029, HD030...
+        // Sinh mã hóa đơn mới nối tiếp
         private static string TaoMaHoaDonMoi(SqlConnection conn, SqlTransaction trans)
         {
             SqlCommand cmd = new SqlCommand(
-                "SELECT MaHoaDon FROM dbo.HoaDon WITH (HOLDLOCK) WHERE MaHoaDon LIKE 'HD%'",
-                conn, trans);
-
+                "SELECT MaHoaDon FROM dbo.HoaDon WITH (HOLDLOCK) WHERE MaHoaDon LIKE 'HD%'", conn, trans);
             DataTable dt = new DataTable();
             using (SqlDataReader rd = cmd.ExecuteReader())
             {
                 dt.Load(rd);
             }
-
             int max = 0;
             for (int i = 0; i < dt.Rows.Count; i++)
             {
@@ -93,11 +74,10 @@ namespace QuanLyQuanCaPhe.Functions
                         max = so;
                 }
             }
-
             return "HD" + (max + 1).ToString("D3");
         }
 
-        // Xác nhận thanh toán cho phiếu gọi món, lập/cập nhật HoaDon và trả bàn về Trống
+        // Xác nhận thanh toán cho phiếu gọi món, lập/cập nhật HoaDon, trả bàn về Trống
         public static string XacNhanThanhToan(string maPhieu, string phuongThuc, string maNhanVien)
         {
             if (AuthorizationService.HasPermission(Permission.PayInvoices) == false)
@@ -121,8 +101,7 @@ namespace QuanLyQuanCaPhe.Functions
                 {
                     // Kiểm tra phiếu gọi món còn đang mở hay không
                     SqlCommand cmdPhieu = new SqlCommand(
-                        "SELECT TrangThaiPhieu, MaBan FROM dbo.PhieuGoiMon WHERE MaPhieu = @MaPhieu",
-                        conn, trans);
+                        "SELECT TrangThaiPhieu, MaBan FROM dbo.PhieuGoiMon WHERE MaPhieu = @MaPhieu", conn, trans);
                     cmdPhieu.Parameters.AddWithValue("@MaPhieu", maPhieu);
 
                     DataTable dtPhieu = new DataTable();
@@ -141,8 +120,7 @@ namespace QuanLyQuanCaPhe.Functions
 
                     // Kiểm tra xem còn món đang chờ chế biến không
                     SqlCommand cmdCho = new SqlCommand(
-                        "SELECT COUNT(*) FROM dbo.ChiTietMon WHERE MaPhieu = @MaPhieu AND TrangThaiCheBien = 'CHO_CHE_BIEN'",
-                        conn, trans);
+                        "SELECT COUNT(*) FROM dbo.ChiTietMon WHERE MaPhieu = @MaPhieu AND TrangThaiCheBien = 'CHO_CHE_BIEN'", conn, trans);
                     cmdCho.Parameters.AddWithValue("@MaPhieu", maPhieu);
                     int soMonCho = Convert.ToInt32(cmdCho.ExecuteScalar());
                     if (soMonCho > 0)
@@ -150,8 +128,7 @@ namespace QuanLyQuanCaPhe.Functions
 
                     // Tính tổng tiền các món đã chế biến
                     SqlCommand cmdTong = new SqlCommand(
-                        "SELECT ISNULL(SUM(SoLuong * DonGia), 0) FROM dbo.ChiTietMon WHERE MaPhieu = @MaPhieu AND TrangThaiCheBien = 'DA_CHE_BIEN'",
-                        conn, trans);
+                        "SELECT ISNULL(SUM(SoLuong * DonGia), 0) FROM dbo.ChiTietMon WHERE MaPhieu = @MaPhieu AND TrangThaiCheBien = 'DA_CHE_BIEN'", conn, trans);
                     cmdTong.Parameters.AddWithValue("@MaPhieu", maPhieu);
                     decimal tongTien = Convert.ToDecimal(cmdTong.ExecuteScalar());
 
@@ -160,8 +137,7 @@ namespace QuanLyQuanCaPhe.Functions
 
                     // Kiểm tra xem phiếu đã có dòng HoaDon nào chưa
                     SqlCommand cmdTimHD = new SqlCommand(
-                        "SELECT MaHoaDon, TrangThaiThanhToan FROM dbo.HoaDon WHERE MaPhieu = @MaPhieu",
-                        conn, trans);
+                        "SELECT MaHoaDon, TrangThaiThanhToan FROM dbo.HoaDon WHERE MaPhieu = @MaPhieu", conn, trans);
                     cmdTimHD.Parameters.AddWithValue("@MaPhieu", maPhieu);
 
                     DataTable dtHD = new DataTable();
@@ -169,7 +145,6 @@ namespace QuanLyQuanCaPhe.Functions
                     {
                         dtHD.Load(rd);
                     }
-
                     string maHoaDon = "";
                     if (dtHD.Rows.Count > 0)
                     {
@@ -181,16 +156,14 @@ namespace QuanLyQuanCaPhe.Functions
 
                         maHoaDon = dtHD.Rows[0]["MaHoaDon"].ToString();
 
-                        SqlCommand cmdSuaHD = new SqlCommand(
-                            @"UPDATE dbo.HoaDon
+                        SqlCommand cmdSuaHD = new SqlCommand(@"UPDATE dbo.HoaDon
                               SET TongTien = @TongTien,
                                   PhuongThucThanhToan = @PhuongThuc,
                                   TrangThaiThanhToan = 'DA_THANH_TOAN',
                                   ThoiGianThanhToan = CASE WHEN GETDATE() < ThoiGianLap THEN ThoiGianLap ELSE GETDATE() END,
                                   MaNhanVien = @MaNhanVien,
                                   MaPhienCa = @MaPhienCa
-                              WHERE MaHoaDon = @MaHoaDon",
-                            conn, trans);
+                              WHERE MaHoaDon = @MaHoaDon", conn, trans);
                         cmdSuaHD.Parameters.AddWithValue("@TongTien", tongTien);
                         cmdSuaHD.Parameters.AddWithValue("@PhuongThuc", phuongThuc);
                         cmdSuaHD.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
@@ -202,14 +175,12 @@ namespace QuanLyQuanCaPhe.Functions
                     {
                         maHoaDon = TaoMaHoaDonMoi(conn, trans);
 
-                        SqlCommand cmdThemHD = new SqlCommand(
-                            @"INSERT INTO dbo.HoaDon
+                        SqlCommand cmdThemHD = new SqlCommand(@"INSERT INTO dbo.HoaDon
                                   (MaHoaDon, ThoiGianLap, ThoiGianThanhToan, TongTien, PhuongThucThanhToan,
                                    TrangThaiThanhToan, MaPhieu, MaNhanVien, MaPhienCa)
                               VALUES
                                   (@MaHoaDon, GETDATE(), GETDATE(), @TongTien, @PhuongThuc,
-                                   'DA_THANH_TOAN', @MaPhieu, @MaNhanVien, @MaPhienCa)",
-                            conn, trans);
+                                   'DA_THANH_TOAN', @MaPhieu, @MaNhanVien, @MaPhienCa)", conn, trans);
                         cmdThemHD.Parameters.AddWithValue("@MaHoaDon", maHoaDon);
                         cmdThemHD.Parameters.AddWithValue("@TongTien", tongTien);
                         cmdThemHD.Parameters.AddWithValue("@PhuongThuc", phuongThuc);
@@ -219,25 +190,21 @@ namespace QuanLyQuanCaPhe.Functions
                         cmdThemHD.ExecuteNonQuery();
                     }
 
-                    // Cập nhật phiếu gọi món sang đã thanh toán (đúng ràng buộc CK_PhieuGoiMon_TrangThai)
-                    SqlCommand cmdDongPhieu = new SqlCommand(
-                        @"UPDATE dbo.PhieuGoiMon
+                    // Cập nhật phiếu gọi món sang đã thanh toán 
+                    SqlCommand cmdDongPhieu = new SqlCommand(@"UPDATE dbo.PhieuGoiMon
                           SET TrangThaiPhieu = 'DA_THANH_TOAN',
                               ThoiGianKetThuc = CASE WHEN GETDATE() < ThoiGianLap THEN ThoiGianLap ELSE GETDATE() END,
                               MaNhanVienHuy = NULL,
                               LyDoHuy = NULL
-                          WHERE MaPhieu = @MaPhieu",
-                        conn, trans);
+                          WHERE MaPhieu = @MaPhieu", conn, trans);
                     cmdDongPhieu.Parameters.AddWithValue("@MaPhieu", maPhieu);
                     cmdDongPhieu.ExecuteNonQuery();
 
                     // Trả bàn về trạng thái Trống
                     SqlCommand cmdBan = new SqlCommand(
-                        "UPDATE dbo.Ban SET TrangThaiSuDung = 0 WHERE MaBan = @MaBan",
-                        conn, trans);
+                        "UPDATE dbo.Ban SET TrangThaiSuDung = 0 WHERE MaBan = @MaBan", conn, trans);
                     cmdBan.Parameters.AddWithValue("@MaBan", maBan);
                     cmdBan.ExecuteNonQuery();
-
                     trans.Commit();
                     return maHoaDon;
                 }
@@ -266,12 +233,7 @@ namespace QuanLyQuanCaPhe.Functions
             if (trangThai == null)
                 trangThai = "";
 
-            string sql = @"SELECT hd.MaHoaDon,
-                                  hd.MaPhieu,
-                                  b.TenBan,
-                                  hd.ThoiGianLap,
-                                  hd.ThoiGianThanhToan,
-                                  hd.TongTien,
+            string sql = @"SELECT hd.MaHoaDon, hd.MaPhieu, b.TenBan, hd.ThoiGianLap, hd.ThoiGianThanhToan, hd.TongTien,
                                   CASE hd.PhuongThucThanhToan
                                       WHEN 'TIEN_MAT' THEN N'Tiền mặt'
                                       WHEN 'CHUYEN_KHOAN' THEN N'Chuyển khoản'
@@ -284,17 +246,14 @@ namespace QuanLyQuanCaPhe.Functions
                                       ELSE N'Đã hủy'
                                   END AS TrangThaiText,
                                   ISNULL(nv.HoTen, N'') AS ThuNgan
-                           FROM dbo.HoaDon hd
-                           INNER JOIN dbo.PhieuGoiMon p ON hd.MaPhieu = p.MaPhieu
-                           INNER JOIN dbo.Ban b ON p.MaBan = b.MaBan
-                           LEFT JOIN dbo.NhanVien nv ON hd.MaNhanVien = nv.MaNhanVien
+                           FROM dbo.HoaDon hd INNER JOIN dbo.PhieuGoiMon p ON hd.MaPhieu = p.MaPhieu
+                           INNER JOIN dbo.Ban b ON p.MaBan = b.MaBan LEFT JOIN dbo.NhanVien nv ON hd.MaNhanVien = nv.MaNhanVien
                            WHERE (@MaHD = '' OR hd.MaHoaDon LIKE '%' + @MaHD + '%' OR hd.MaPhieu LIKE '%' + @MaHD + '%')
                              AND hd.ThoiGianLap >= @TuNgay
                              AND hd.ThoiGianLap < DATEADD(DAY, 1, @DenNgay)
                              AND (@PhuongThuc = '' OR hd.PhuongThucThanhToan = @PhuongThuc)
                              AND (@TrangThai = '' OR hd.TrangThaiThanhToan = @TrangThai)
                            ORDER BY hd.ThoiGianLap DESC";
-
             return DatabaseHelper.GetData(sql,
                 new SqlParameter("@MaHD", maHD),
                 new SqlParameter("@TuNgay", tuNgay.Date),
@@ -303,13 +262,10 @@ namespace QuanLyQuanCaPhe.Functions
                 new SqlParameter("@TrangThai", trangThai));
         }
 
-        // Lấy toàn bộ chi tiết món của 1 hóa đơn (kể cả lịch sử món đã hủy để đối chiếu khi tra cứu)
+        // Lấy toàn bộ chi tiết món của 1 hóa đơn
         public static DataTable LayChiTietHoaDon(string maPhieu)
         {
-            string sql = @"SELECT m.TenMon,
-                                  ct.LanGoi,
-                                  ct.SoLuong,
-                                  ct.DonGia,
+            string sql = @"SELECT m.TenMon, ct.LanGoi, ct.SoLuong, ct.DonGia,
                                   (ct.SoLuong * ct.DonGia) AS ThanhTien,
                                   CASE ct.TrangThaiCheBien
                                       WHEN 'DA_CHE_BIEN' THEN N'Đã chế biến'
@@ -317,13 +273,9 @@ namespace QuanLyQuanCaPhe.Functions
                                       WHEN 'HUY_TRUOC_CHE_BIEN' THEN N'Hủy trước CB'
                                       ELSE N'Hủy sau CB'
                                   END AS TrangThaiText
-                           FROM dbo.ChiTietMon ct
-                           INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
-                           WHERE ct.MaPhieu = @MaPhieu
-                           ORDER BY ct.LanGoi, m.TenMon";
-
+                           FROM dbo.ChiTietMon ct INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
+                           WHERE ct.MaPhieu = @MaPhieu ORDER BY ct.LanGoi, m.TenMon";
             return DatabaseHelper.GetData(sql, new SqlParameter("@MaPhieu", maPhieu));
         }
     }
 }
-

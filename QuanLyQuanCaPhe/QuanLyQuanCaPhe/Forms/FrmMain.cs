@@ -24,9 +24,6 @@ namespace QuanLyQuanCaPhe.Forms
         {
             InitializeComponent();
             TaoNutDoiMatKhau();
-
-            // Khi Form được mở
-            this.Load += FrmMain_Load;
         }
 
         private void FrmMain_Load(object sender, EventArgs e)
@@ -35,23 +32,18 @@ namespace QuanLyQuanCaPhe.Forms
             picLogo.SizeMode = PictureBoxSizeMode.Zoom;
             picLogo.BackColor = Color.Transparent;
             picLogo.Visible = true;
-            // Hiển thị tên và vai trò nhân viên đăng nhập
             lblTenNhanVien.Text = UserSession.TenNhanVien;
             lblVaiTro.Text = UserSession.TenVaiTro;
 
-            // Áp dụng phân quyền menu
             ApDungQuyenMenu();
 
-            // Hiển thị màn hình đầu tiên mà người dùng được phép truy cập
             HienThiTrangDau();
         }
 
         private void ChonMenu(Button btn)
         {
-            // Màu mặc định của menu
             Color mauMacDinh = Color.FromArgb(99, 58, 36);
 
-            // Màu khi được chọn
             Color mauDuocChon = Color.FromArgb(62, 39, 35);
 
             // Trả nút cũ về màu mặc định
@@ -101,17 +93,17 @@ namespace QuanLyQuanCaPhe.Forms
         }
         private void HienThiNoiDung(string tenUC)
         {
-            // Mỗi lần đổi màn hình, kiểm tra tài khoản còn hợp lệ không (bị khóa, đổi vai trò...)
+            // Mỗi lần đổi màn hình, kiểm tra tài khoản hợp lệ 
             string lyDo;
             if (AccountService.RefreshSession(out lyDo) == false)
             {
                 MessageBox.Show(lyDo, "Phiên đăng nhập không còn hợp lệ",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                this.Close(); // quay về màn hình đăng nhập
+                this.Close(); 
                 return;
             }
 
-            // Màn hình Nhân sự và Ca làm việc luôn tạo mới để dữ liệu và quyền không bị cũ
+            // Nhân sự và Ca làm việc tạo mới để dữ liệu và quyền không bị cũ
             if ((tenUC == "NhanSu" || tenUC == "CaLamViec") && danhSachUC.ContainsKey(tenUC))
             {
                 UserControl cu = danhSachUC[tenUC];
@@ -120,14 +112,11 @@ namespace QuanLyQuanCaPhe.Forms
                 danhSachUC.Remove(tenUC);
             }
 
-            // Kiểm tra UserControl đã được tạo chưa
             if (!danhSachUC.ContainsKey(tenUC))
             {
                 UserControl uc = TaoUserControl(tenUC);
-
                 if (uc == null)
                     return;
-
                 danhSachUC.Add(tenUC, uc);
             }
 
@@ -139,8 +128,6 @@ namespace QuanLyQuanCaPhe.Forms
             {
                 control.Visible = false;
             }
-
-            // Nếu chưa được thêm vào Panel thì thêm vào
             if (!pnlNoidung.Controls.Contains(ucHienTai))
             {
                 pnlNoidung.Controls.Add(ucHienTai);
@@ -152,23 +139,18 @@ namespace QuanLyQuanCaPhe.Forms
             // Hiển thị nội dung
             ucHienTai.Visible = true;
             ucHienTai.BringToFront();
-
             if (tenUC == "BanHang" && ucHienTai is UcBan)
                 ((UcBan)ucHienTai).TaiLaiDuLieu();
         }
 
-        // Mở màn hình Phiếu gọi món cho 1 bàn cụ thể (được gọi từ UcBan)
         public void MoPhieuGoiMon(string maBan, string tenBan, string maPhieu)
         {
             if (!danhSachUC.ContainsKey("PhieuGoiMon"))
                 danhSachUC.Add("PhieuGoiMon", new UcPhieuGoiMon());
-
             UcPhieuGoiMon ucPhieu = (UcPhieuGoiMon)danhSachUC["PhieuGoiMon"];
             ucPhieu.TaiPhieuTheoBan(maBan, tenBan, maPhieu);
-
             foreach (Control control in pnlNoidung.Controls)
                 control.Visible = false;
-
             if (!pnlNoidung.Controls.Contains(ucPhieu))
                 pnlNoidung.Controls.Add(ucPhieu);
 
@@ -184,18 +166,14 @@ namespace QuanLyQuanCaPhe.Forms
             HienThiNoiDung("BanHang");
         }
 
-        // Mở màn hình Thanh toán cho 1 phiếu gọi món (được gọi từ UcBan hoặc UcPhieuGoiMon)
         public void MoThanhToan(string maBan, string tenBan, string maPhieu)
         {
             if (!danhSachUC.ContainsKey("ThanhToan"))
                 danhSachUC.Add("ThanhToan", new UcThanhToan());
-
             UcThanhToan ucThanhToan = (UcThanhToan)danhSachUC["ThanhToan"];
             ucThanhToan.TaiHoaDonTheoPhieu(maBan, tenBan, maPhieu);
-
             foreach (Control control in pnlNoidung.Controls)
                 control.Visible = false;
-
             if (!pnlNoidung.Controls.Contains(ucThanhToan))
                 pnlNoidung.Controls.Add(ucThanhToan);
 
@@ -239,7 +217,7 @@ namespace QuanLyQuanCaPhe.Forms
             HienThiNoiDung("ThongKe");
         }
 
-        // Nút Đổi mật khẩu (dựng bằng code, cùng kiểu với các nút menu, nằm phía trên nút Đăng xuất)
+        // Nút Đổi mật khẩu 
         private void TaoNutDoiMatKhau()
         {
             Button btn = new Button();

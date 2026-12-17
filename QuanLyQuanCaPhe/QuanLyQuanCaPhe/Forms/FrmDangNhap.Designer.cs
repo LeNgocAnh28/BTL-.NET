@@ -92,7 +92,7 @@
             this.lblTenQuan.Name = "lblTenQuan";
             this.lblTenQuan.Size = new System.Drawing.Size(220, 32);
             this.lblTenQuan.TabIndex = 1;
-            this.lblTenQuan.Text = "Aura Coffee Shop";
+            this.lblTenQuan.Text = "Aura Coffee";
             this.lblTenQuan.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // picLogo
@@ -169,7 +169,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(340, 42);
             this.label1.TabIndex = 0;
-            this.label1.Text = "ĐĂNG NHẬP HỆ THỐNG";
+            this.label1.Text = "ĐĂNG NHẬP";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label2
@@ -284,7 +284,7 @@
             this.MaximizeBox = false;
             this.Name = "FrmDangNhap";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Đăng nhập - Aura Coffee Shop";
+            this.Text = "Đăng nhập - Aura Coffee";
             this.pnlThuongHieu.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlNoiDung.ResumeLayout(false);

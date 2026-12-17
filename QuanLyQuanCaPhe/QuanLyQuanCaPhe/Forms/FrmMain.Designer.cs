@@ -144,9 +144,9 @@
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(245)))), ((int)(((byte)(236)))));
             this.label1.Location = new System.Drawing.Point(82, 16);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(191, 25);
+            this.label1.Size = new System.Drawing.Size(134, 25);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Aura Coffee Shop ";
+            this.label1.Text = "Aura Coffee ";
             // 
             // tlpMain
             // 
@@ -197,7 +197,7 @@
             this.pnlDangXuat.BackColor = System.Drawing.Color.Transparent;
             this.pnlDangXuat.Controls.Add(this.btnDangXuat);
             this.pnlDangXuat.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlDangXuat.Location = new System.Drawing.Point(0, 449);
+            this.pnlDangXuat.Location = new System.Drawing.Point(0, 448);
             this.pnlDangXuat.Name = "pnlDangXuat";
             this.pnlDangXuat.Padding = new System.Windows.Forms.Padding(12, 10, 12, 12);
             this.pnlDangXuat.Size = new System.Drawing.Size(168, 60);
@@ -209,7 +209,6 @@
             this.btnDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDangXuat.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnDangXuat.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(34)))), ((int)(((byte)(29)))));
-            this.btnDangXuat.FlatAppearance.BorderSize = 1;
             this.btnDangXuat.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(42)))), ((int)(((byte)(36)))));
             this.btnDangXuat.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(62)))), ((int)(((byte)(54)))));
             this.btnDangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -228,7 +227,7 @@
             // 
             this.pnlVienDangXuat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(78)))), ((int)(((byte)(52)))), ((int)(((byte)(46)))));
             this.pnlVienDangXuat.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlVienDangXuat.Location = new System.Drawing.Point(0, 448);
+            this.pnlVienDangXuat.Location = new System.Drawing.Point(0, 508);
             this.pnlVienDangXuat.Name = "pnlVienDangXuat";
             this.pnlVienDangXuat.Size = new System.Drawing.Size(168, 1);
             this.pnlVienDangXuat.TabIndex = 9;
