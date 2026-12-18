@@ -42,70 +42,63 @@
             // lblCu
             // 
             this.lblCu.AutoSize = true;
-            this.lblCu.Location = new System.Drawing.Point(19, 12);
-            this.lblCu.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCu.Location = new System.Drawing.Point(15, 10);
             this.lblCu.Name = "lblCu";
-            this.lblCu.Size = new System.Drawing.Size(130, 21);
+            this.lblCu.Size = new System.Drawing.Size(119, 17);
             this.lblCu.TabIndex = 0;
             this.lblCu.Text = "Mật khẩu hiện tại";
             // 
             // txtCu
             // 
-            this.txtCu.Location = new System.Drawing.Point(19, 40);
-            this.txtCu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtCu.Location = new System.Drawing.Point(15, 32);
             this.txtCu.MaxLength = 50;
             this.txtCu.Name = "txtCu";
-            this.txtCu.Size = new System.Drawing.Size(386, 29);
+            this.txtCu.Size = new System.Drawing.Size(310, 25);
             this.txtCu.TabIndex = 1;
             this.txtCu.UseSystemPasswordChar = true;
             // 
             // lblMoi
             // 
             this.lblMoi.AutoSize = true;
-            this.lblMoi.Location = new System.Drawing.Point(19, 69);
-            this.lblMoi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblMoi.Location = new System.Drawing.Point(15, 55);
             this.lblMoi.Name = "lblMoi";
-            this.lblMoi.Size = new System.Drawing.Size(229, 21);
+            this.lblMoi.Size = new System.Drawing.Size(212, 17);
             this.lblMoi.TabIndex = 2;
             this.lblMoi.Text = "Mật khẩu mới (tối thiểu 6 ký tự)";
             // 
             // txtMoi
             // 
-            this.txtMoi.Location = new System.Drawing.Point(19, 96);
-            this.txtMoi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtMoi.Location = new System.Drawing.Point(15, 77);
             this.txtMoi.MaxLength = 50;
             this.txtMoi.Name = "txtMoi";
-            this.txtMoi.Size = new System.Drawing.Size(386, 29);
+            this.txtMoi.Size = new System.Drawing.Size(310, 25);
             this.txtMoi.TabIndex = 3;
             this.txtMoi.UseSystemPasswordChar = true;
             // 
             // lblNhapLai
             // 
             this.lblNhapLai.AutoSize = true;
-            this.lblNhapLai.Location = new System.Drawing.Point(19, 125);
-            this.lblNhapLai.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblNhapLai.Location = new System.Drawing.Point(15, 100);
             this.lblNhapLai.Name = "lblNhapLai";
-            this.lblNhapLai.Size = new System.Drawing.Size(169, 21);
+            this.lblNhapLai.Size = new System.Drawing.Size(150, 17);
             this.lblNhapLai.TabIndex = 4;
             this.lblNhapLai.Text = "Nhập lại mật khẩu mới";
             // 
             // txtNhapLai
             // 
-            this.txtNhapLai.Location = new System.Drawing.Point(19, 152);
-            this.txtNhapLai.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtNhapLai.Location = new System.Drawing.Point(15, 122);
             this.txtNhapLai.MaxLength = 50;
             this.txtNhapLai.Name = "txtNhapLai";
-            this.txtNhapLai.Size = new System.Drawing.Size(386, 29);
+            this.txtNhapLai.Size = new System.Drawing.Size(310, 25);
             this.txtNhapLai.TabIndex = 5;
             this.txtNhapLai.UseSystemPasswordChar = true;
             // 
             // chkHien
             // 
             this.chkHien.AutoSize = true;
-            this.chkHien.Location = new System.Drawing.Point(19, 199);
-            this.chkHien.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkHien.Location = new System.Drawing.Point(15, 159);
             this.chkHien.Name = "chkHien";
-            this.chkHien.Size = new System.Drawing.Size(133, 25);
+            this.chkHien.Size = new System.Drawing.Size(116, 21);
             this.chkHien.TabIndex = 6;
             this.chkHien.Text = "Hiện mật khẩu";
             this.chkHien.UseVisualStyleBackColor = true;
@@ -119,10 +112,9 @@
             this.btnLuu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLuu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnLuu.ForeColor = System.Drawing.Color.White;
-            this.btnLuu.Location = new System.Drawing.Point(188, 194);
-            this.btnLuu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLuu.Location = new System.Drawing.Point(150, 155);
             this.btnLuu.Name = "btnLuu";
-            this.btnLuu.Size = new System.Drawing.Size(100, 35);
+            this.btnLuu.Size = new System.Drawing.Size(80, 28);
             this.btnLuu.TabIndex = 7;
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = false;
@@ -137,10 +129,9 @@
             this.btnHuy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHuy.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnHuy.ForeColor = System.Drawing.Color.White;
-            this.btnHuy.Location = new System.Drawing.Point(306, 194);
-            this.btnHuy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnHuy.Location = new System.Drawing.Point(245, 155);
             this.btnHuy.Name = "btnHuy";
-            this.btnHuy.Size = new System.Drawing.Size(100, 35);
+            this.btnHuy.Size = new System.Drawing.Size(80, 28);
             this.btnHuy.TabIndex = 8;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = false;
@@ -148,10 +139,10 @@
             // FrmDoiMatKhau
             // 
             this.AcceptButton = this.btnLuu;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.CancelButton = this.btnHuy;
-            this.ClientSize = new System.Drawing.Size(484, 278);
+            this.ClientSize = new System.Drawing.Size(340, 195);
             this.Controls.Add(this.lblCu);
             this.Controls.Add(this.txtCu);
             this.Controls.Add(this.lblMoi);
@@ -163,7 +154,6 @@
             this.Controls.Add(this.btnHuy);
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FrmDoiMatKhau";

@@ -270,6 +270,7 @@
             this.btnDangXuat.TabStop = false;
             this.btnDangXuat.Text = "Đăng xuất";
             this.btnDangXuat.UseVisualStyleBackColor = false;
+            this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
             // 
             // pnlVienDangXuat
             // 

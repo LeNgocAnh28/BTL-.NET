@@ -312,6 +312,16 @@ namespace QuanLyQuanCaPhe.Forms
             }
         }
 
+        private void btnDangXuat_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+                UserSession.Clear();
+                this.Close();
+            }
+        }
+
         private void ApDungQuyenMenu()
         {
             btnBanHang.Visible = CoQuyenMoManHinh("BanHang");
