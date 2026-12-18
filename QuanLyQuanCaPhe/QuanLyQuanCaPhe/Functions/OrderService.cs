@@ -5,10 +5,8 @@ using QuanLyQuanCaPhe.Data;
 
 namespace QuanLyQuanCaPhe.Functions
 {
-    // Lớp xử lý nghiệp vụ phiếu gọi món (do Ắn phụ trách)
     public static class OrderService
     {
-        // Lấy danh sách nhóm món đang hoạt động để đổ vào ComboBox
         public static DataTable LayNhomMon()
         {
             AccountService.RequireValidSession();
@@ -20,7 +18,6 @@ namespace QuanLyQuanCaPhe.Functions
             return DatabaseHelper.GetData(sql);
         }
 
-        // Lấy danh sách món đang kinh doanh (có thể lọc theo nhóm và tên món)
         public static DataTable LayThucDon(string maNhom, string tuKhoa)
         {
             AccountService.RequireValidSession();
@@ -47,7 +44,6 @@ namespace QuanLyQuanCaPhe.Functions
                 new SqlParameter("@TuKhoa", tuKhoa));
         }
 
-        // Lấy thông tin đầu phiếu của phiếu gọi món
         public static DataRow LayThongTinPhieu(string maPhieu)
         {
             AccountService.RequireValidSession();
@@ -93,7 +89,7 @@ namespace QuanLyQuanCaPhe.Functions
             return DatabaseHelper.GetData(sql, new SqlParameter("@MaPhieu", maPhieu));
         }
 
-        // Sinh mã phiếu mới nối tiếp dạng PG031, PG032...
+        // Sinh mã phiếu mới nối tiếp
         private static string TaoMaPhieuMoi(SqlConnection conn, SqlTransaction trans)
         {
             string sql = "SELECT MaPhieu FROM dbo.PhieuGoiMon WITH (HOLDLOCK) WHERE MaPhieu LIKE 'PG%'";
@@ -175,7 +171,6 @@ namespace QuanLyQuanCaPhe.Functions
             return maPhieuMoi;
         }
 
-        // Thêm món vào phiếu (nếu bàn chưa có phiếu thì tự tạo phiếu mới). Trả về MaPhieu đang dùng.
         public static string AddOrderItem(string maPhieu, string maBan, string maNhanVien, string maMon, int soLuong, string ghiChu)
         {
             if (AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders) == false)
@@ -258,7 +253,6 @@ namespace QuanLyQuanCaPhe.Functions
             }
         }
 
-        // Sửa số lượng của 1 dòng món đang ở trạng thái CHO_CHE_BIEN
         public static void UpdateOrderItemQuantity(string maPhieu, string maMon, int lanGoi, int soLuongMoi)
         {
             if (AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders) == false)
@@ -306,7 +300,7 @@ namespace QuanLyQuanCaPhe.Functions
             }
         }
 
-        // Tìm số thứ tự lớn nhất cho mã biến động kho (BDK00001, BDK00002...)
+        // Tìm số thứ tự lớn nhất cho mã biến động kho
         private static int LaySoBienDongLonNhat(SqlConnection conn, SqlTransaction trans)
         {
             SqlCommand cmd = new SqlCommand(
@@ -344,7 +338,6 @@ namespace QuanLyQuanCaPhe.Functions
                 SqlTransaction trans = conn.BeginTransaction();
                 try
                 {
-                    // [ĐÃ SỬA 1] Join thêm PhieuGoiMon để kiểm tra phiếu vẫn đang mở (DANG_MO)
                     SqlCommand cmdGet = new SqlCommand(
                         @"SELECT ct.SoLuong, ct.TrangThaiCheBien, m.TenMon, p.TrangThaiPhieu
                           FROM dbo.ChiTietMon ct
@@ -376,7 +369,6 @@ namespace QuanLyQuanCaPhe.Functions
                     int soLuongMon = Convert.ToInt32(dtDong.Rows[0]["SoLuong"]);
                     string tenMon = dtDong.Rows[0]["TenMon"].ToString();
 
-                    // Gọi RecipeService của Chi để lấy danh sách nguyên liệu cần dùng theo công thức
                     RecipeService recipeService = new RecipeService();
                     DataTable dtNguyenLieuCan = recipeService.GetRecipeForProcessing(
                         maMon, soLuongMon, UserSession.MaVaiTro, conn, trans);
@@ -403,7 +395,6 @@ namespace QuanLyQuanCaPhe.Functions
                                 tonKho.ToString("0.###") + " " + donVi + ").");
                     }
 
-                    // Đủ kho -> Trừ tồn kho từng nguyên liệu và ghi lịch sử BienDongKho (XUAT)
                     int soBienDong = LaySoBienDongLonNhat(conn, trans);
 
                     for (int i = 0; i < dtNguyenLieuCan.Rows.Count; i++)
@@ -439,7 +430,6 @@ namespace QuanLyQuanCaPhe.Functions
                         cmdGhiBDK.ExecuteNonQuery();
                     }
 
-                    // [ĐÃ SỬA 2] Chỉ cập nhật khi món vẫn đang ở CHO_CHE_BIEN để chặn trừ kho 2 lần nếu bấm đồng thời
                     SqlCommand cmdCapNhat = new SqlCommand(
                         @"UPDATE dbo.ChiTietMon
                           SET TrangThaiCheBien = 'DA_CHE_BIEN', ThoiGianXacNhan = GETDATE()

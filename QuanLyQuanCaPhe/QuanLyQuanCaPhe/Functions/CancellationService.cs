@@ -5,10 +5,8 @@ using QuanLyQuanCaPhe.Data;
 
 namespace QuanLyQuanCaPhe.Functions
 {
-    // Lớp xử lý hủy món và hủy toàn bộ phiếu gọi món (do Ắn phụ trách)
     public static class CancellationService
     {
-        // Tìm số thứ tự lớn nhất của mã lịch sử hủy món (LS001, LS002...)
         private static int LaySoLichSuLonNhat(SqlConnection conn, SqlTransaction trans)
         {
             SqlCommand cmd = new SqlCommand(
@@ -34,7 +32,6 @@ namespace QuanLyQuanCaPhe.Functions
             return max;
         }
 
-        // Hủy 1 dòng món trong phiếu gọi món (tự phân biệt trước hay sau chế biến)
         public static void CancelOrderItem(string maPhieu, string maMon, int lanGoi, string maNhanVien, string lyDoHuy)
         {
             AccountService.RequireValidSession();
@@ -93,7 +90,6 @@ namespace QuanLyQuanCaPhe.Functions
                         throw new Exception("Dòng món này đã được hủy trước đó rồi.");
                     }
 
-                    // Cập nhật trạng thái dòng món (giữ ThoiGianXacNhan đúng ràng buộc CHECK)
                     string sqlCapNhat;
                     if (trangThaiMoi == "HUY_TRUOC_CHE_BIEN")
                     {
@@ -114,7 +110,6 @@ namespace QuanLyQuanCaPhe.Functions
                     cmdUpdate.Parameters.AddWithValue("@LanGoi", lanGoi);
                     cmdUpdate.ExecuteNonQuery();
 
-                    // Ghi vào bảng LichSuHuyMon
                     int soLS = LaySoLichSuLonNhat(conn, trans) + 1;
                     string maLichSu = "LS" + soLS.ToString("D3");
 
@@ -131,7 +126,6 @@ namespace QuanLyQuanCaPhe.Functions
                     cmdGhiLS.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
                     cmdGhiLS.ExecuteNonQuery();
 
-                    // [ĐÃ SỬA 1] Cập nhật lại tổng tiền nếu phiếu đã có hóa đơn ở trạng thái CHUA_THANH_TOAN
                     SqlCommand cmdCapNhatHD = new SqlCommand(
                         @"UPDATE dbo.HoaDon
                           SET TongTien = (
@@ -203,7 +197,6 @@ namespace QuanLyQuanCaPhe.Functions
                         dtMon.Load(rd);
                     }
 
-                    // [ĐÃ SỬA 2] Kiểm tra phiếu đã từng phát sinh chế biến chưa (gồm cả DA_CHE_BIEN và HUY_SAU_CHE_BIEN)
                     SqlCommand cmdCheckDaCB = new SqlCommand(
                         @"SELECT COUNT(*)
                           FROM dbo.ChiTietMon
@@ -226,7 +219,6 @@ namespace QuanLyQuanCaPhe.Functions
 
                     int soLS = LaySoLichSuLonNhat(conn, trans);
 
-                    // Hủy từng dòng món còn hiệu lực và ghi lịch sử hủy
                     for (int i = 0; i < dtMon.Rows.Count; i++)
                     {
                         string maMon = dtMon.Rows[i]["MaMon"].ToString();

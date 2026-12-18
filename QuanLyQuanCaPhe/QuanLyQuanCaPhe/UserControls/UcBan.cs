@@ -27,24 +27,22 @@ namespace QuanLyQuanCaPhe.UserControls
         private void UcBan_Load(object sender, EventArgs e)
         {
             if (this.DesignMode == true)
-                return;
+                return; //hạn chế lỗi khi mở giao diện bằng designer
 
-            dangTaiDuLieu = true;
+            dangTaiDuLieu = true; //khi thay đổi mục được chọn, sự kiện SelectedIndexChanged có thể tự động kích hoạt
             if (cboLoc.Items.Count > 0)
-                cboLoc.SelectedIndex = 0;
+                cboLoc.SelectedIndex = 0; //tất cả
             dangTaiDuLieu = false;
 
             ResetValues();
             LoadSoDoBan();
         }
 
-        // Hàm để FrmMain gọi làm mới sơ đồ bàn khi quay lại từ Phiếu gọi món
         public void TaiLaiDuLieu()
         {
             LoadSoDoBan();
         }
 
-        // Xóa trắng ô nhập và đặt lại trạng thái ban đầu
         private void ResetValues()
         {
             maBanDangChon = "";
@@ -62,7 +60,7 @@ namespace QuanLyQuanCaPhe.UserControls
 
             PhanQuyenNut(false, false);
         }
-        // Tự động sinh mã bàn mới dạng B001, B002, ... B016
+        // Tự động sinh mã bàn mới
         private string TaoMaBanMoi()
         {
             try
@@ -77,19 +75,18 @@ namespace QuanLyQuanCaPhe.UserControls
                     if (ma.Length > 1)
                     {
                         int so;
-                        if (int.TryParse(ma.Substring(1), out so) && so > max)
+                        if (int.TryParse(ma.Substring(1), out so) && so > max) //lấy chuỗi bắt đầu từ vị trí số 1 sau đó tách 001 về 1
                             max = so;
                     }
                 }
 
-                return "B" + (max + 1).ToString("D3");
+                return "B" + (max + 1).ToString("D3"); //định dạng thành chuỗi có tối thiểu 3 chữ số vd 1 thành 001
             }
             catch
             {
                 return "B001";
             }
         }
-        // Bật / tắt nút theo quyền của người đang đăng nhập
         private void PhanQuyenNut(bool dangChonBan, bool dangSuDung)
         {
             bool coQuyenQuanLy = AuthorizationService.HasPermission(Permission.ManageTables);
@@ -132,7 +129,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 btnNhapMoi.Enabled = false;
             }
 
-            // Nút Gọi món: bật khi đã chọn bàn
+            // Nút Gọi món bật khi đã chọn bàn
             btnGoiMon.Enabled = false;
             if (dangChonBan == true)
             {
@@ -148,14 +145,13 @@ namespace QuanLyQuanCaPhe.UserControls
                 }
             }
 
-            // Nút Thanh toán: chỉ bật khi bàn đang sử dụng và người dùng có quyền thanh toán
+            // Nút Thanh toán chỉ bật khi bàn đang sử dụng và người dùng có quyền thanh toán
             if (dangChonBan == true && dangSuDung == true && coQuyenThanhToan == true)
                 btnThanhToan.Enabled = true;
             else
                 btnThanhToan.Enabled = false;
         }
 
-        // Lấy danh sách bàn từ SQL Server và vẽ các nút bàn lên FlowLayoutPanel
         private void LoadSoDoBan()
         {
             if (AuthorizationService.HasPermission(Permission.ViewTableStatus) == false)
@@ -201,7 +197,6 @@ namespace QuanLyQuanCaPhe.UserControls
                     if (row["MaPhieuDangMo"] != DBNull.Value)
                         maPhieu = row["MaPhieuDangMo"].ToString();
 
-                    // Đếm số bàn trống và đang phục vụ trước khi lọc tìm kiếm / trạng thái
                     if (dangSuDung == true)
                         soBanDangPhucVu++;
                     else
@@ -263,7 +258,6 @@ namespace QuanLyQuanCaPhe.UserControls
                     flpSoDoBan.Controls.Add(btn);
                 }
 
-                // Cập nhật thống kê số bàn lên thanh trên cùng (chỉ hiển thị, không bấm)
                 lblTongBan.Text = "Tổng: " + tongBan;
                 lblBanTrong.Text = "Trống: " + soBanTrong;
                 lblBanDangPhucVu.Text = "Đang phục vụ: " + soBanDangPhucVu;
@@ -311,7 +305,6 @@ namespace QuanLyQuanCaPhe.UserControls
             PhanQuyenNut(true, dangSuDungBanChon);
         }
 
-        // Đổ nhanh danh sách món của phiếu đang mở lên tab "Phiếu đang mở"
         private void LoadTomTatPhieu(string maPhieu)
         {
             if (maPhieu == "")
@@ -387,7 +380,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Khi người dùng bấm chọn 1 bàn trên sơ đồ
         private void BtnBan_Click(object sender, EventArgs e)
         {
             Button btn = (Button)sender;
@@ -395,7 +387,7 @@ namespace QuanLyQuanCaPhe.UserControls
             if (row == null)
                 return;
 
-            HienThiThongTinBan(row);
+            maBanDangChon = row["MaBan"].ToString();
             LoadSoDoBan();
         }
 
@@ -451,21 +443,12 @@ namespace QuanLyQuanCaPhe.UserControls
             txtTenBan.Focus();
         }
 
-        // Thêm bàn mới vào CSDL
         private void btnThem_Click(object sender, EventArgs e)
         {
             if (AuthorizationService.HasPermission(Permission.ManageTables) == false)
             {
                 MessageBox.Show("Bạn không có quyền quản lý bàn!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (txtMaBan.Text.Trim() == "")
-            {
-                MessageBox.Show("Bạn phải nhập mã bàn!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtMaBan.Focus();
                 return;
             }
 
@@ -477,34 +460,11 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
-            string maBan = txtMaBan.Text.Trim().ToUpper();
+            string maBan = TaoMaBanMoi();
             string tenBan = txtTenBan.Text.Trim();
-
-            if (maBan.Length > 20 || maBan.Contains(" "))
-            {
-                MessageBox.Show("Mã bàn tối đa 20 ký tự và không chứa dấu cách!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtMaBan.Focus();
-                return;
-            }
 
             try
             {
-                // Kiểm tra trùng khóa chính MaBan
-                string sqlKiemTra = "SELECT COUNT(*) FROM dbo.Ban WHERE MaBan = @MaBan";
-                int tonTai = Convert.ToInt32(DatabaseHelper.ExecuteScalar(
-                    sqlKiemTra,
-                    new SqlParameter("@MaBan", maBan)));
-
-                if (tonTai > 0)
-                {
-                    MessageBox.Show("Mã bàn này đã có, bạn phải nhập mã khác!", "Thông báo",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtMaBan.Text = "";
-                    txtMaBan.Focus();
-                    return;
-                }
-
                 string sqlThem = @"INSERT INTO dbo.Ban (MaBan, TenBan, TrangThaiSuDung)
                                    VALUES (@MaBan, @TenBan, 0)";
 
@@ -512,7 +472,7 @@ namespace QuanLyQuanCaPhe.UserControls
                     new SqlParameter("@MaBan", maBan),
                     new SqlParameter("@TenBan", tenBan));
 
-                MessageBox.Show("Thêm bàn thành công!", "Thông báo",
+                MessageBox.Show("Thêm bàn thành công (" + maBan + ")!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 maBanDangChon = maBan;
@@ -525,7 +485,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Lưu sửa thông tin bàn
         private void btnSua_Click(object sender, EventArgs e)
         {
             if (AuthorizationService.HasPermission(Permission.ManageTables) == false)
@@ -587,7 +546,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Xóa bàn (chỉ cho xóa bàn trống và chưa từng có phiếu gọi món)
         private void btnXoa_Click(object sender, EventArgs e)
         {
             if (AuthorizationService.HasPermission(Permission.ManageTables) == false)

@@ -35,7 +35,6 @@ namespace QuanLyQuanCaPhe.UserControls
             CapNhatTrangThaiNut();
         }
 
-        // Hàm được UcBan / FrmMain gọi khi mở phiếu gọi món cho 1 bàn
         public void TaiPhieuTheoBan(string maBan, string tenBan, string maPhieu)
         {
             if (maBan == null)
@@ -70,7 +69,6 @@ namespace QuanLyQuanCaPhe.UserControls
             CapNhatTrangThaiNut();
         }
 
-        // Cấu hình chung cho DataGridView (khóa sửa, chọn cả dòng, bỏ dòng trống cuối)
         private void CauHinhBang(DataGridView dgv)
         {
             dgv.AllowUserToAddRows = false;
@@ -92,7 +90,6 @@ namespace QuanLyQuanCaPhe.UserControls
             dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         }
 
-        // Đổ danh sách nhóm món vào ComboBox lọc
         private void LoadNhomMon()
         {
             try
@@ -167,7 +164,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Hiển thị thông tin đầu phiếu (mã phiếu, bàn, nhân viên lập, giờ lập)
         private void LoadThongTinPhieu()
         {
             if (_maBan == "")
@@ -210,7 +206,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Tải danh sách chi tiết món đã gọi của phiếu hiện tại
         private void LoadChiTietPhieu()
         {
             if (_maPhieu == "")
@@ -297,7 +292,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Bật / tắt các nút theo quyền và trạng thái phiếu
         private void CapNhatTrangThaiNut()
         {
             bool coPhieu = (_maPhieu != "");
@@ -339,7 +333,7 @@ namespace QuanLyQuanCaPhe.UserControls
             foreach (DataRow row in dt.Rows)
             {
                 string trangThai = Convert.ToString(row["TrangThaiCheBien"]);
-                if (trangThai == "DA_CHE_BIEN")
+                if (trangThai == "DA_CHE_BIEN" || trangThai == "HUY_SAU_CHE_BIEN")
                 {
                     coMonDaCheBien = true;
                     break;
@@ -394,7 +388,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Thêm món được chọn từ thực đơn vào phiếu
         private void btnThemMon_Click(object sender, EventArgs e)
         {
             if (!AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders))
@@ -484,6 +477,7 @@ namespace QuanLyQuanCaPhe.UserControls
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 LoadChiTietPhieu();
+                CapNhatTrangThaiNut();
             }
             catch (Exception ex)
             {
@@ -492,7 +486,6 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // Sửa số lượng của dòng món đang chọn (chỉ khi đang Chờ chế biến)
         private void btnSuaSoLuong_Click(object sender, EventArgs e)
         {
             if (!AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders))
@@ -562,6 +555,7 @@ namespace QuanLyQuanCaPhe.UserControls
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 LoadChiTietPhieu();
+                CapNhatTrangThaiNut();
             }
             catch (Exception ex)
             {
@@ -669,7 +663,6 @@ namespace QuanLyQuanCaPhe.UserControls
                 frm.QuayLaiBan();
         }
 
-        // Hộp thoại nhỏ để nhập lý do hủy bắt buộc
         private string NhapLyDoHuy(string tieuDe)
         {
             Form hopThoai = new Form();
