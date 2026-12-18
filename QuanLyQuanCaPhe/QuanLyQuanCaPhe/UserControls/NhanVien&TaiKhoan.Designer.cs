@@ -463,7 +463,7 @@ namespace QuanLyQuanCaPhe.UserControls
             this.tabTaiKhoan.Padding = new System.Windows.Forms.Padding(8);
             this.tabTaiKhoan.Size = new System.Drawing.Size(892, 468);
             this.tabTaiKhoan.TabIndex = 1;
-            this.tabTaiKhoan.Text = "Tài khoản & Phân quyền";
+            this.tabTaiKhoan.Text = "Tài khoản && Phân quyền";
             // 
             // tlpTaiKhoan
             // 

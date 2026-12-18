@@ -621,19 +621,33 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             }
 
-            // Kiểm tra xem còn món đang chờ chế biến không
+            // Kiểm tra còn món chờ chế biến không và phải có ít nhất 1 món đã chế biến
+            bool coMonDaCheBien = false;
+
             if (dgvChiTietMon.DataSource != null)
             {
                 DataTable dt = (DataTable)dgvChiTietMon.DataSource;
                 for (int i = 0; i < dt.Rows.Count; i++)
                 {
-                    if (dt.Rows[i]["TrangThaiCheBien"].ToString() == "CHO_CHE_BIEN")
+                    string tt = dt.Rows[i]["TrangThaiCheBien"].ToString();
+                    if (tt == "CHO_CHE_BIEN")
                     {
                         MessageBox.Show("Phiếu vẫn còn món 'Chờ chế biến'. Bạn cần xác nhận chế biến hoặc hủy món chờ trước khi thanh toán!",
                             "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
+                    if (tt == "DA_CHE_BIEN")
+                    {
+                        coMonDaCheBien = true;
+                    }
                 }
+            }
+
+            if (!coMonDaCheBien)
+            {
+                MessageBox.Show("Phiếu chưa có món nào 'Đã chế biến' để thanh toán! Vui lòng thêm món hoặc hủy toàn bộ phiếu.",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
 
             FrmMain frm = this.FindForm() as FrmMain;

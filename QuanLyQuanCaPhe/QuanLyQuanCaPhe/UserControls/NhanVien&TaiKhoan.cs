@@ -23,7 +23,6 @@ namespace QuanLyQuanCaPhe.UserControls
         public NhanVien()
         {
             InitializeComponent();
-            tabNhanVienTaiKhoan.DrawMode = TabDrawMode.Normal;
 
             UiTheme.ApplyButtonTheme(this);
 
@@ -32,7 +31,6 @@ namespace QuanLyQuanCaPhe.UserControls
 
         }
 
-        
         private void NhanVien_Load(object sender, EventArgs e)
         {
             if (this.DesignMode == true)

@@ -131,6 +131,21 @@ namespace QuanLyQuanCaPhe.Functions
                     cmdGhiLS.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
                     cmdGhiLS.ExecuteNonQuery();
 
+                    // [ĐÃ SỬA 1] Cập nhật lại tổng tiền nếu phiếu đã có hóa đơn ở trạng thái CHUA_THANH_TOAN
+                    SqlCommand cmdCapNhatHD = new SqlCommand(
+                        @"UPDATE dbo.HoaDon
+                          SET TongTien = (
+                              SELECT ISNULL(SUM(SoLuong * DonGia), 0)
+                              FROM dbo.ChiTietMon
+                              WHERE MaPhieu = @MaPhieu
+                                AND TrangThaiCheBien = 'DA_CHE_BIEN'
+                          )
+                          WHERE MaPhieu = @MaPhieu
+                            AND TrangThaiThanhToan = 'CHUA_THANH_TOAN'",
+                        conn, trans);
+                    cmdCapNhatHD.Parameters.AddWithValue("@MaPhieu", maPhieu);
+                    cmdCapNhatHD.ExecuteNonQuery();
+
                     trans.Commit();
                 }
                 catch
@@ -188,21 +203,20 @@ namespace QuanLyQuanCaPhe.Functions
                         dtMon.Load(rd);
                     }
 
-                    // Kiểm tra có món nào đã chế biến chưa để kiểm tra đúng quyền
-                    bool coMonDaCheBien = false;
-                    for (int i = 0; i < dtMon.Rows.Count; i++)
-                    {
-                        if (dtMon.Rows[i]["TrangThaiCheBien"].ToString() == "DA_CHE_BIEN")
-                        {
-                            coMonDaCheBien = true;
-                            break;
-                        }
-                    }
+                    // [ĐÃ SỬA 2] Kiểm tra phiếu đã từng phát sinh chế biến chưa (gồm cả DA_CHE_BIEN và HUY_SAU_CHE_BIEN)
+                    SqlCommand cmdCheckDaCB = new SqlCommand(
+                        @"SELECT COUNT(*)
+                          FROM dbo.ChiTietMon
+                          WHERE MaPhieu = @MaPhieu
+                            AND TrangThaiCheBien IN ('DA_CHE_BIEN', 'HUY_SAU_CHE_BIEN')",
+                        conn, trans);
+                    cmdCheckDaCB.Parameters.AddWithValue("@MaPhieu", maPhieu);
+                    bool coMonDaCheBien = Convert.ToInt32(cmdCheckDaCB.ExecuteScalar()) > 0;
 
                     if (coMonDaCheBien == true)
                     {
                         if (AuthorizationService.HasPermission(Permission.CancelOrdersWithPreparedItems) == false)
-                            throw new Exception("Phiếu đã có món chế biến xong, chỉ Admin mới có quyền hủy toàn bộ phiếu.");
+                            throw new Exception("Phiếu đã từng phát sinh món chế biến, chỉ Admin mới có quyền hủy toàn bộ phiếu.");
                     }
                     else
                     {

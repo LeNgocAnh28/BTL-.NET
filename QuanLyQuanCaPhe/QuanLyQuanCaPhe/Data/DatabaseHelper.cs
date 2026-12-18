@@ -10,9 +10,7 @@ namespace QuanLyQuanCaPhe.Data
         // Lấy chuỗi kết nối
         private static string GetConnectionString()
         {
-            return ConfigurationManager
-                .ConnectionStrings["QuanLyQuanCaPhe"]
-                .ConnectionString;
+            return ConfigurationManager.ConnectionStrings["QuanLyQuanCaPhe"].ConnectionString;
         }
 
         // Tạo kết nối CSDL
@@ -34,14 +32,12 @@ namespace QuanLyQuanCaPhe.Data
             }
             catch (Exception ex)
             {
-                throw new Exception(
-                    "Không thể kết nối CSDL: " + ex.Message);
+                throw new Exception("Không thể kết nối CSDL: " + ex.Message);
             }
         }
 
         // Lấy dữ liệu dạng DataTable
-        public static DataTable GetData(string sql,
-            params SqlParameter[] parameters)
+        public static DataTable GetData(string sql, params SqlParameter[] parameters)
         {
             using (SqlConnection conn = GetConnection())
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -52,14 +48,12 @@ namespace QuanLyQuanCaPhe.Data
 
                 DataTable dt = new DataTable();
                 adapter.Fill(dt);
-
                 return dt;
             }
         }
 
         // Thực hiện INSERT, UPDATE, DELETE
-        public static int ExecuteNonQuery(string sql,
-            params SqlParameter[] parameters)
+        public static int ExecuteNonQuery(string sql, params SqlParameter[] parameters)
         {
             using (SqlConnection conn = GetConnection())
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -73,8 +67,7 @@ namespace QuanLyQuanCaPhe.Data
         }
 
         // Thực hiện truy vấn trả về một giá trị
-        public static object ExecuteScalar(string sql,
-            params SqlParameter[] parameters)
+        public static object ExecuteScalar(string sql, params SqlParameter[] parameters)
         {
             using (SqlConnection conn = GetConnection())
             using (SqlCommand cmd = new SqlCommand(sql, conn))

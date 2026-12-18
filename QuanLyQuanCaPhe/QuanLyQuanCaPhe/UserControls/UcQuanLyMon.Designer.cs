@@ -81,7 +81,6 @@
             this.btnThemMon = new System.Windows.Forms.Button();
             this.btnSuaMon = new System.Windows.Forms.Button();
             this.btnNgungKinhDoanh = new System.Windows.Forms.Button();
-            this.btnXoamon = new System.Windows.Forms.Button();
             this.pnlBoLoc = new System.Windows.Forms.Panel();
             this.tlpBoLoc = new System.Windows.Forms.TableLayoutPanel();
             this.lblLoc = new System.Windows.Forms.Label();
@@ -750,15 +749,14 @@
             // 
             // tlpNutMon
             // 
-            this.tlpNutMon.ColumnCount = 4;
-            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tlpNutMon.ColumnCount = 3;
+            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tlpNutMon.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tlpNutMon.Controls.Add(this.btnThemMon, 0, 0);
             this.tlpNutMon.Controls.Add(this.btnSuaMon, 1, 0);
             this.tlpNutMon.Controls.Add(this.btnNgungKinhDoanh, 2, 0);
-            this.tlpNutMon.Controls.Add(this.btnXoamon, 3, 0);
             this.tlpNutMon.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpNutMon.Location = new System.Drawing.Point(0, 8);
             this.tlpNutMon.Name = "tlpNutMon";
@@ -773,7 +771,7 @@
             this.btnThemMon.Location = new System.Drawing.Point(0, 0);
             this.btnThemMon.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
             this.btnThemMon.Name = "btnThemMon";
-            this.btnThemMon.Size = new System.Drawing.Size(194, 38);
+            this.btnThemMon.Size = new System.Drawing.Size(259, 38);
             this.btnThemMon.TabIndex = 1;
             this.btnThemMon.Text = "Thêm món";
             this.btnThemMon.UseVisualStyleBackColor = true;
@@ -782,10 +780,10 @@
             // btnSuaMon
             // 
             this.btnSuaMon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnSuaMon.Location = new System.Drawing.Point(200, 0);
+            this.btnSuaMon.Location = new System.Drawing.Point(265, 0);
             this.btnSuaMon.Margin = new System.Windows.Forms.Padding(2, 0, 4, 0);
             this.btnSuaMon.Name = "btnSuaMon";
-            this.btnSuaMon.Size = new System.Drawing.Size(192, 38);
+            this.btnSuaMon.Size = new System.Drawing.Size(257, 38);
             this.btnSuaMon.TabIndex = 2;
             this.btnSuaMon.Text = "Sửa món";
             this.btnSuaMon.UseVisualStyleBackColor = true;
@@ -794,26 +792,14 @@
             // btnNgungKinhDoanh
             // 
             this.btnNgungKinhDoanh.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnNgungKinhDoanh.Location = new System.Drawing.Point(398, 0);
+            this.btnNgungKinhDoanh.Location = new System.Drawing.Point(528, 0);
             this.btnNgungKinhDoanh.Margin = new System.Windows.Forms.Padding(2, 0, 4, 0);
             this.btnNgungKinhDoanh.Name = "btnNgungKinhDoanh";
-            this.btnNgungKinhDoanh.Size = new System.Drawing.Size(192, 38);
+            this.btnNgungKinhDoanh.Size = new System.Drawing.Size(260, 38);
             this.btnNgungKinhDoanh.TabIndex = 3;
             this.btnNgungKinhDoanh.Text = "Ngừng KD";
             this.btnNgungKinhDoanh.UseVisualStyleBackColor = true;
             this.btnNgungKinhDoanh.Click += new System.EventHandler(this.btnNgungKinhDoanh_Click);
-            // 
-            // btnXoamon
-            // 
-            this.btnXoamon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnXoamon.Location = new System.Drawing.Point(596, 0);
-            this.btnXoamon.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
-            this.btnXoamon.Name = "btnXoamon";
-            this.btnXoamon.Size = new System.Drawing.Size(196, 38);
-            this.btnXoamon.TabIndex = 4;
-            this.btnXoamon.Text = "Xóa món";
-            this.btnXoamon.UseVisualStyleBackColor = true;
-            this.btnXoamon.Click += new System.EventHandler(this.btnXoamon_Click);
             // 
             // pnlBoLoc
             // 
@@ -1094,7 +1080,6 @@
         private System.Windows.Forms.Button btnThemMon;
         private System.Windows.Forms.Button btnSuaMon;
         private System.Windows.Forms.Button btnNgungKinhDoanh;
-        private System.Windows.Forms.Button btnXoamon;
         private System.Windows.Forms.Panel pnlBoLoc;
         private System.Windows.Forms.TableLayoutPanel tlpBoLoc;
         private System.Windows.Forms.Label lblLoc;

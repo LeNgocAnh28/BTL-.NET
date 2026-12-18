@@ -73,25 +73,16 @@ namespace QuanLyQuanCaPhe.Forms
 
 
                 // Lấy mật khẩu đã băm trong CSDL
-                string matKhauDaBam =
-                    Convert.ToString(row["MatKhau"]);
+                string matKhauDaBam = Convert.ToString(row["MatKhau"]);
 
                 // Xác minh mật khẩu bằng BCrypt
-                bool matKhauHopLe =
-                    PasswordHelper.VerifyPassword(
-                        matKhau,
-                        matKhauDaBam
-                    );
+                bool matKhauHopLe = PasswordHelper.VerifyPassword(matKhau, matKhauDaBam);
 
                 // Nếu mật khẩu không chính xác
                 if (!matKhauHopLe)
                 {
-                    MessageBox.Show(
-                        "Tên đăng nhập hoặc mật khẩu không chính xác",
-                        "Đăng nhập thất bại",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
+                    MessageBox.Show("Tên đăng nhập hoặc mật khẩu không chính xác", "Đăng nhập thất bại", 
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtMatKhau.Clear();
                     txtMatKhau.Focus();
                     return;
@@ -102,7 +93,8 @@ namespace QuanLyQuanCaPhe.Forms
 
                 if (!trangThaiTaiKhoan)
                 {
-                    MessageBox.Show("Tài khoản đã bị khóa hoặc ngừng hoạt động", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Tài khoản đã bị khóa hoặc ngừng hoạt động", "Thông báo", 
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -120,10 +112,11 @@ namespace QuanLyQuanCaPhe.Forms
                 string maVaiTro = Convert.ToString(row["MaVaiTro"]);
                 string tenVaiTro = Convert.ToString(row["TenVaiTro"]);
 
-                // Kiểm tra vai trò hợp lệ (cùng cách nhận diện với phân quyền)
+                // Kiểm tra vai trò hợp lệ 
                 if (!AuthorizationService.IsKnownRole(tenVaiTro))
                 {
-                    MessageBox.Show("Vai trò tài khoản không hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Vai trò tài khoản không hợp lệ!", "Thông báo", 
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
