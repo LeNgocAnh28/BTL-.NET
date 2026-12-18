@@ -344,10 +344,12 @@ namespace QuanLyQuanCaPhe.Functions
                 SqlTransaction trans = conn.BeginTransaction();
                 try
                 {
+                    // [ĐÃ SỬA 1] Join thêm PhieuGoiMon để kiểm tra phiếu vẫn đang mở (DANG_MO)
                     SqlCommand cmdGet = new SqlCommand(
-                        @"SELECT ct.SoLuong, ct.TrangThaiCheBien, m.TenMon
+                        @"SELECT ct.SoLuong, ct.TrangThaiCheBien, m.TenMon, p.TrangThaiPhieu
                           FROM dbo.ChiTietMon ct
                           INNER JOIN dbo.Mon m ON ct.MaMon = m.MaMon
+                          INNER JOIN dbo.PhieuGoiMon p ON ct.MaPhieu = p.MaPhieu
                           WHERE ct.MaPhieu = @MaPhieu AND ct.MaMon = @MaMon AND ct.LanGoi = @LanGoi",
                         conn, trans);
                     cmdGet.Parameters.AddWithValue("@MaPhieu", maPhieu);
@@ -362,6 +364,10 @@ namespace QuanLyQuanCaPhe.Functions
 
                     if (dtDong.Rows.Count == 0)
                         throw new Exception("Không tìm thấy dòng món cần xác nhận chế biến.");
+
+                    string trangThaiPhieu = dtDong.Rows[0]["TrangThaiPhieu"].ToString();
+                    if (trangThaiPhieu != "DANG_MO")
+                        throw new Exception("Phiếu gọi món không còn ở trạng thái 'Đang mở'.");
 
                     string trangThai = dtDong.Rows[0]["TrangThaiCheBien"].ToString();
                     if (trangThai != "CHO_CHE_BIEN")
@@ -433,16 +439,22 @@ namespace QuanLyQuanCaPhe.Functions
                         cmdGhiBDK.ExecuteNonQuery();
                     }
 
-                    // Cập nhật trạng thái dòng món sang DA_CHE_BIEN
+                    // [ĐÃ SỬA 2] Chỉ cập nhật khi món vẫn đang ở CHO_CHE_BIEN để chặn trừ kho 2 lần nếu bấm đồng thời
                     SqlCommand cmdCapNhat = new SqlCommand(
                         @"UPDATE dbo.ChiTietMon
                           SET TrangThaiCheBien = 'DA_CHE_BIEN', ThoiGianXacNhan = GETDATE()
-                          WHERE MaPhieu = @MaPhieu AND MaMon = @MaMon AND LanGoi = @LanGoi",
+                          WHERE MaPhieu = @MaPhieu
+                            AND MaMon = @MaMon
+                            AND LanGoi = @LanGoi
+                            AND TrangThaiCheBien = 'CHO_CHE_BIEN'",
                         conn, trans);
                     cmdCapNhat.Parameters.AddWithValue("@MaPhieu", maPhieu);
                     cmdCapNhat.Parameters.AddWithValue("@MaMon", maMon);
                     cmdCapNhat.Parameters.AddWithValue("@LanGoi", lanGoi);
-                    cmdCapNhat.ExecuteNonQuery();
+
+                    int affected = cmdCapNhat.ExecuteNonQuery();
+                    if (affected == 0)
+                        throw new Exception("Món này đã được xác nhận chế biến hoặc đã thay đổi trạng thái trước đó.");
 
                     trans.Commit();
                 }
