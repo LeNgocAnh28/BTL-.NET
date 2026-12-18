@@ -161,8 +161,7 @@ namespace QuanLyQuanCaPhe.Functions
                                   PhuongThucThanhToan = @PhuongThuc,
                                   TrangThaiThanhToan = 'DA_THANH_TOAN',
                                   ThoiGianThanhToan = CASE WHEN GETDATE() < ThoiGianLap THEN ThoiGianLap ELSE GETDATE() END,
-                                  MaNhanVien = @MaNhanVien,
-                                  MaPhienCa = @MaPhienCa
+                                  MaNhanVien = @MaNhanVien, MaPhienCa = @MaPhienCa
                               WHERE MaHoaDon = @MaHoaDon", conn, trans);
                         cmdSuaHD.Parameters.AddWithValue("@TongTien", tongTien);
                         cmdSuaHD.Parameters.AddWithValue("@PhuongThuc", phuongThuc);

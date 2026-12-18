@@ -422,7 +422,8 @@ namespace QuanLyQuanCaPhe.UserControls
                 return;
             try
             {
-                string maHoaDon = InvoiceService.XacNhanThanhToan(_maPhieu, phuongThuc, UserSession.MaNhanVien);
+                string maHoaDon = InvoiceService.XacNhanThanhToan
+                    (_maPhieu, phuongThuc, UserSession.MaNhanVien);
                 _maHoaDon = maHoaDon;
                 _daThanhToan = true;
                 lblMaHoaDon.Text = maHoaDon;
@@ -433,11 +434,14 @@ namespace QuanLyQuanCaPhe.UserControls
                 LoadDanhSachBanDangMo();
                 LoadDanhSachHoaDon();
 
-                MessageBox.Show("Thanh toán thành công! Mã hóa đơn: " + maHoaDon + ".\nBàn đã được chuyển về Trống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Thanh toán thành công! Mã hóa đơn: " + maHoaDon + 
+                    ".\nBàn đã được chuyển về Trống.", "Thông báo", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể thanh toán: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không thể thanh toán: " + ex.Message, "Thông báo", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

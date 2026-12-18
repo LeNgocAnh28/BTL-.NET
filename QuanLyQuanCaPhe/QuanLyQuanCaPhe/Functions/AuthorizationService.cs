@@ -123,21 +123,17 @@ namespace QuanLyQuanCaPhe.Functions
             if (string.IsNullOrWhiteSpace(roleName))
                 return "";
 
-            string normalized = roleName.Trim().Normalize(
-                NormalizationForm.FormD);
+            string normalized = roleName.Trim().Normalize(NormalizationForm.FormD);
 
             StringBuilder result = new StringBuilder();
 
             foreach (char c in normalized)
             {
-                if (CharUnicodeInfo.GetUnicodeCategory(c)
-                    != UnicodeCategory.NonSpacingMark
-                    && char.IsLetterOrDigit(c))
+                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark && char.IsLetterOrDigit(c))
                 {
                     result.Append(char.ToLowerInvariant(c));
                 }
             }
-
             return result.ToString();
         }
 
@@ -145,14 +141,12 @@ namespace QuanLyQuanCaPhe.Functions
         private static bool TryGetCurrentRole(out UserRole role)
         {
             role = UserRole.Admin;
-
             if (!UserSession.IsLoggedIn)
                 return false;
-
             return TryParseRole(UserSession.TenVaiTro, out role);
         }
 
-        // Vai trò (theo tên) có được hệ thống hỗ trợ không - dùng cho màn hình đăng nhập
+        // Vai trò có được hệ thống hỗ trợ không - dùng cho màn hình đăng nhập
         public static bool IsKnownRole(string tenVaiTro)
         {
             UserRole role;
@@ -163,9 +157,7 @@ namespace QuanLyQuanCaPhe.Functions
         private static bool TryParseRole(string tenVaiTro, out UserRole role)
         {
             role = UserRole.Admin;
-
             string roleName = NormalizeRoleName(tenVaiTro);
-
             switch (roleName)
             {
                 case "admin":
@@ -232,43 +224,34 @@ namespace QuanLyQuanCaPhe.Functions
         {
             if (!HasPermission(permission))
             {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền thực hiện chức năng này!"
-                );
+                throw new UnauthorizedAccessException("Bạn không có quyền thực hiện chức năng này!");
             }
         }
 
         // Bắt buộc người dùng phải có ít nhất một quyền
-        public static void RequireAnyPermission(
-            params Permission[] permissions)
+        public static void RequireAnyPermission(params Permission[] permissions)
         {
             if (!HasAnyPermission(permissions))
             {
-                throw new UnauthorizedAccessException(
-                    "Bạn không có quyền truy cập chức năng này!"
-                );
+                throw new UnauthorizedAccessException("Bạn không có quyền truy cập chức năng này!");
             }
         }
 
         // Kiểm tra nhiều quyền: Có ít nhất một quyền
-        public static bool HasAnyPermission(
-            params Permission[] permissions)
+        public static bool HasAnyPermission(params Permission[] permissions)
         {
             if (permissions == null || permissions.Length == 0)
                 return false;
-
             foreach (Permission permission in permissions)
             {
                 if (HasPermission(permission))
                     return true;
             }
-
             return false;
         }
 
         // Kiểm tra có tất cả các quyền
-        public static bool HasAllPermissions(
-            params Permission[] permissions)
+        public static bool HasAllPermissions(params Permission[] permissions)
         {
             if (permissions == null || permissions.Length == 0)
                 return false;
@@ -278,7 +261,6 @@ namespace QuanLyQuanCaPhe.Functions
                 if (!HasPermission(permission))
                     return false;
             }
-
             return true;
         }
     }
