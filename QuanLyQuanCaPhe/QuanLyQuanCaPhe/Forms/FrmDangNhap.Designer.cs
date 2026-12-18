@@ -179,10 +179,10 @@
             this.tlpDangNhap.SetColumnSpan(this.lblTenDangNhap, 2);
             this.lblTenDangNhap.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenDangNhap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.lblTenDangNhap.Location = new System.Drawing.Point(0, 51);
+            this.lblTenDangNhap.Location = new System.Drawing.Point(0, 45);
             this.lblTenDangNhap.Margin = new System.Windows.Forms.Padding(0);
             this.lblTenDangNhap.Name = "lblTenDangNhap";
-            this.lblTenDangNhap.Size = new System.Drawing.Size(104, 17);
+            this.lblTenDangNhap.Size = new System.Drawing.Size(133, 23);
             this.lblTenDangNhap.TabIndex = 1;
             this.lblTenDangNhap.Text = "Tên đăng nhập:";
             // 
@@ -195,7 +195,7 @@
             this.txtTenDangNhap.Location = new System.Drawing.Point(0, 72);
             this.txtTenDangNhap.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.txtTenDangNhap.Name = "txtTenDangNhap";
-            this.txtTenDangNhap.Size = new System.Drawing.Size(340, 25);
+            this.txtTenDangNhap.Size = new System.Drawing.Size(340, 30);
             this.txtTenDangNhap.TabIndex = 0;
             // 
             // lblMatKhau
@@ -205,10 +205,10 @@
             this.tlpDangNhap.SetColumnSpan(this.lblMatKhau, 2);
             this.lblMatKhau.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMatKhau.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(64)))), ((int)(((byte)(55)))));
-            this.lblMatKhau.Location = new System.Drawing.Point(0, 113);
+            this.lblMatKhau.Location = new System.Drawing.Point(0, 107);
             this.lblMatKhau.Margin = new System.Windows.Forms.Padding(0);
             this.lblMatKhau.Name = "lblMatKhau";
-            this.lblMatKhau.Size = new System.Drawing.Size(70, 17);
+            this.lblMatKhau.Size = new System.Drawing.Size(91, 23);
             this.lblMatKhau.TabIndex = 2;
             this.lblMatKhau.Text = "Mật khẩu:";
             // 
@@ -221,7 +221,7 @@
             this.txtMatKhau.Location = new System.Drawing.Point(0, 134);
             this.txtMatKhau.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.txtMatKhau.Name = "txtMatKhau";
-            this.txtMatKhau.Size = new System.Drawing.Size(340, 25);
+            this.txtMatKhau.Size = new System.Drawing.Size(340, 30);
             this.txtMatKhau.TabIndex = 1;
             // 
             // chkHienMatKhau
@@ -230,10 +230,10 @@
             this.chkHienMatKhau.AutoSize = true;
             this.tlpDangNhap.SetColumnSpan(this.chkHienMatKhau, 2);
             this.chkHienMatKhau.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkHienMatKhau.Location = new System.Drawing.Point(0, 172);
+            this.chkHienMatKhau.Location = new System.Drawing.Point(0, 170);
             this.chkHienMatKhau.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
             this.chkHienMatKhau.Name = "chkHienMatKhau";
-            this.chkHienMatKhau.Size = new System.Drawing.Size(110, 21);
+            this.chkHienMatKhau.Size = new System.Drawing.Size(133, 25);
             this.chkHienMatKhau.TabIndex = 2;
             this.chkHienMatKhau.Text = "Hiện mật khẩu";
             this.chkHienMatKhau.UseVisualStyleBackColor = true;
@@ -273,7 +273,7 @@
             // 
             // FrmDangNhap
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(246)))));
             this.ClientSize = new System.Drawing.Size(680, 360);

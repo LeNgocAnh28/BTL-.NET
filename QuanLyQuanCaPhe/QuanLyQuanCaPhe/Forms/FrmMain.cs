@@ -23,7 +23,6 @@ namespace QuanLyQuanCaPhe.Forms
         public FrmMain()
         {
             InitializeComponent();
-            TaoNutDoiMatKhau();
             this.Load += FrmMain_Load;
         }
 
@@ -159,7 +158,7 @@ namespace QuanLyQuanCaPhe.Forms
             {
                 MessageBox.Show(lyDo, "Phiên đăng nhập không còn hợp lệ",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                this.Close(); 
+                this.Close();
                 return;
             }
 
@@ -168,7 +167,7 @@ namespace QuanLyQuanCaPhe.Forms
             {
                 MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
-            } 
+            }
 
             // Nhân sự và Ca làm việc tạo mới để dữ liệu và quyền không bị cũ
             if ((tenUC == "NhanSu" || tenUC == "CaLamViec") && danhSachUC.ContainsKey(tenUC))
@@ -305,47 +304,6 @@ namespace QuanLyQuanCaPhe.Forms
             HienThiNoiDung("ThongKe");
         }
 
-        // Nút Đổi mật khẩu 
-        private void TaoNutDoiMatKhau()
-        {
-            // Tạo khung chứa nút
-            Panel pnlDoiMatKhau = new Panel();
-            pnlDoiMatKhau.Name = "pnlDoiMatKhau";
-            pnlDoiMatKhau.Dock = DockStyle.Bottom;
-            pnlDoiMatKhau.Height = 60;
-            pnlDoiMatKhau.Padding = new Padding(12, 10, 12, 12);
-            pnlDoiMatKhau.BackColor = Color.Transparent;
-
-            // Tạo nút Đổi mật khẩu
-            Button btn = new Button();
-            btn.Name = "btnDoiMatKhau";
-            btn.Text = "Đổi mật khẩu";
-            btn.Dock = DockStyle.Fill;
-
-            btn.BackColor = Color.FromArgb(46, 125, 80);
-            btn.ForeColor = Color.White;
-
-            btn.FlatStyle = FlatStyle.Flat;
-            btn.FlatAppearance.BorderSize = 1;
-            btn.FlatAppearance.BorderColor = Color.FromArgb(31, 95, 60);
-            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(56, 145, 93);
-            btn.FlatAppearance.MouseDownBackColor = Color.FromArgb(35, 105, 66);
-
-            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btn.Cursor = Cursors.Hand;
-            btn.TextAlign = ContentAlignment.MiddleCenter;
-            btn.TabStop = false;
-            btn.UseVisualStyleBackColor = false;
-
-            btn.Click += btnDoiMatKhau_Click;
-
-            pnlDoiMatKhau.Controls.Add(btn);
-
-            // Đưa nút lên phía trên khu vực Đăng xuất
-            pnlSidebar.Controls.Add(pnlDoiMatKhau);
-            pnlSidebar.Controls.SetChildIndex(pnlDoiMatKhau, 0);
-        }
-
         private void btnDoiMatKhau_Click(object sender, EventArgs e)
         {
             using (FrmDoiMatKhau f = new FrmDoiMatKhau())
@@ -354,15 +312,6 @@ namespace QuanLyQuanCaPhe.Forms
             }
         }
 
-        private void btnDangXuat_Click(object sender, EventArgs e)
-        {
-            DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (result == DialogResult.Yes)
-            {
-                UserSession.Clear();
-                this.Close();
-            }
-        }
         private void ApDungQuyenMenu()
         {
             btnBanHang.Visible = CoQuyenMoManHinh("BanHang");
@@ -397,5 +346,7 @@ namespace QuanLyQuanCaPhe.Forms
             else
                 pnlNoidung.Controls.Clear();
         }
+
+
     }
 }
