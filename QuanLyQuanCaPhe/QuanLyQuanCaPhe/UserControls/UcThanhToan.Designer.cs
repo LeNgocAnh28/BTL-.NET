@@ -215,7 +215,7 @@
             this.btnMoLaiPhieu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnMoLaiPhieu.Location = new System.Drawing.Point(368, 10);
             this.btnMoLaiPhieu.Name = "btnMoLaiPhieu";
-            this.btnMoLaiPhieu.Size = new System.Drawing.Size(134, 28);
+            this.btnMoLaiPhieu.Size = new System.Drawing.Size(140, 28);
             this.btnMoLaiPhieu.TabIndex = 2;
             this.btnMoLaiPhieu.Text = "Mở phiếu gọi món";
             this.btnMoLaiPhieu.UseVisualStyleBackColor = true;

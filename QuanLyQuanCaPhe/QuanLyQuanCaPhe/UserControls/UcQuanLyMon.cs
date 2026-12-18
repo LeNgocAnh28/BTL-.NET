@@ -96,7 +96,6 @@ namespace QuanLyQuanCaPhe.UserControls
             btnLuuMon.Enabled = false;
             btnHuyMon.Enabled = false;
             btnNgungKinhDoanh.Enabled = false;
-            btnXoamon.Enabled = false;
 
             btnNhapMoiNhom.Enabled = laQuanLyMon;
             btnLuuNhom.Enabled = false;
@@ -323,7 +322,6 @@ namespace QuanLyQuanCaPhe.UserControls
             btnLuuMon.Enabled = false;
             btnHuyMon.Enabled = false;
             btnNgungKinhDoanh.Enabled = laQuanLyMon && chkTrangThaiKinhDoanh.Checked;
-            btnXoamon.Enabled = false;
 
             btnXemCongThuc.Enabled = CoQuyenXemCongThuc();
             btnTaoCongThuc.Enabled = laQuanLyCongThuc;
@@ -338,7 +336,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        // 5. THÊM / SỬA / LƯU / HỦY MÓN
+        // 5. THÊM / SỬA / LƯU MÓN
         private void btnThemMon_Click(object sender, EventArgs e)
         {
             if (!AuthorizationService.HasPermission(Permission.ManageMenuGroups))
@@ -373,7 +371,6 @@ namespace QuanLyQuanCaPhe.UserControls
             btnThemMon.Enabled = false;
             btnSuaMon.Enabled = false;
             btnNgungKinhDoanh.Enabled = false;
-            btnXoamon.Enabled = false;
             btnLuuMon.Enabled = true;
             btnHuyMon.Enabled = true;
             btnXemCongThuc.Enabled = false;
@@ -428,7 +425,6 @@ namespace QuanLyQuanCaPhe.UserControls
             btnThemMon.Enabled = false;
             btnSuaMon.Enabled = false;
             btnNgungKinhDoanh.Enabled = false;
-            btnXoamon.Enabled = false;
             btnLuuMon.Enabled = true;
             btnHuyMon.Enabled = true;
             btnXemCongThuc.Enabled = false;
@@ -644,20 +640,7 @@ namespace QuanLyQuanCaPhe.UserControls
             }
         }
 
-        private void btnXoamon_Click(object sender, EventArgs e)
-        {
-            if (maMonDangChon == "")
-            {
-                MessageBox.Show("Bạn chưa chọn món cần xóa!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            MessageBox.Show(
-                "Cơ sở dữ liệu của nhóm không cho phép xóa hẳn đồ uống để bảo toàn lịch sử giao dịch.\n\n" +
-                "Bạn hãy sử dụng nút 'Ngừng KD' để chuyển món sang trạng thái ngừng kinh doanh.",
-                "Không thể xóa món", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
+       
 
         // 7. XEM / TẠO / SỬA / HỦY CÔNG THỨC
         private void btnXemCongThuc_Click(object sender, EventArgs e)
@@ -1026,7 +1009,6 @@ namespace QuanLyQuanCaPhe.UserControls
             btnLuuMon.Enabled = false;
             btnHuyMon.Enabled = false;
             btnNgungKinhDoanh.Enabled = false;
-            btnXoamon.Enabled = false;
 
             btnXemCongThuc.Enabled = false;
             btnTaoCongThuc.Text = "Tạo mới";

@@ -28,15 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea6 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend6 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.btnDatLaiNL = new System.Windows.Forms.Button();
             this.lblTieuDeHoaDonDaHuy = new System.Windows.Forms.Label();
             this.lblSoHoaDonDaHuy = new System.Windows.Forms.Label();
@@ -352,7 +352,7 @@
             this.cboTrangThaiHD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboTrangThaiHD.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThaiHD.FormattingEnabled = true;
-            this.cboTrangThaiHD.Location = new System.Drawing.Point(567, 3);
+            this.cboTrangThaiHD.Location = new System.Drawing.Point(567, 6);
             this.cboTrangThaiHD.Name = "cboTrangThaiHD";
             this.cboTrangThaiHD.Size = new System.Drawing.Size(155, 33);
             this.cboTrangThaiHD.TabIndex = 2;
@@ -373,7 +373,7 @@
             this.cboCaLamViecHD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboCaLamViecHD.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCaLamViecHD.FormattingEnabled = true;
-            this.cboCaLamViecHD.Location = new System.Drawing.Point(797, 3);
+            this.cboCaLamViecHD.Location = new System.Drawing.Point(797, 6);
             this.cboCaLamViecHD.Name = "cboCaLamViecHD";
             this.cboCaLamViecHD.Size = new System.Drawing.Size(121, 33);
             this.cboCaLamViecHD.TabIndex = 3;
@@ -394,7 +394,7 @@
             this.cboThuNganHD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboThuNganHD.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboThuNganHD.FormattingEnabled = true;
-            this.cboThuNganHD.Location = new System.Drawing.Point(1016, 3);
+            this.cboThuNganHD.Location = new System.Drawing.Point(1016, 6);
             this.cboThuNganHD.Name = "cboThuNganHD";
             this.cboThuNganHD.Size = new System.Drawing.Size(137, 33);
             this.cboThuNganHD.TabIndex = 4;
@@ -555,17 +555,17 @@
             // 
             // chartTrangThaiHoaDon
             // 
-            chartArea4.Name = "ChartArea1";
-            this.chartTrangThaiHoaDon.ChartAreas.Add(chartArea4);
+            chartArea1.Name = "ChartArea1";
+            this.chartTrangThaiHoaDon.ChartAreas.Add(chartArea1);
             this.chartTrangThaiHoaDon.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend4.Name = "Legend1";
-            this.chartTrangThaiHoaDon.Legends.Add(legend4);
+            legend1.Name = "Legend1";
+            this.chartTrangThaiHoaDon.Legends.Add(legend1);
             this.chartTrangThaiHoaDon.Location = new System.Drawing.Point(6, 6);
             this.chartTrangThaiHoaDon.Name = "chartTrangThaiHoaDon";
-            series4.ChartArea = "ChartArea1";
-            series4.Legend = "Legend1";
-            series4.Name = "Series1";
-            this.chartTrangThaiHoaDon.Series.Add(series4);
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            this.chartTrangThaiHoaDon.Series.Add(series1);
             this.chartTrangThaiHoaDon.Size = new System.Drawing.Size(1160, 231);
             this.chartTrangThaiHoaDon.TabIndex = 3;
             // 
@@ -868,7 +868,7 @@
             this.cboTrangThaiNL.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboTrangThaiNL.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThaiNL.FormattingEnabled = true;
-            this.cboTrangThaiNL.Location = new System.Drawing.Point(926, 3);
+            this.cboTrangThaiNL.Location = new System.Drawing.Point(926, 6);
             this.cboTrangThaiNL.Name = "cboTrangThaiNL";
             this.cboTrangThaiNL.Size = new System.Drawing.Size(227, 33);
             this.cboTrangThaiNL.TabIndex = 2;
@@ -890,7 +890,7 @@
             this.cboNguyenLieuBC.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.cboNguyenLieuBC.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.cboNguyenLieuBC.FormattingEnabled = true;
-            this.cboNguyenLieuBC.Location = new System.Drawing.Point(153, 3);
+            this.cboNguyenLieuBC.Location = new System.Drawing.Point(153, 6);
             this.cboNguyenLieuBC.Name = "cboNguyenLieuBC";
             this.cboNguyenLieuBC.Size = new System.Drawing.Size(306, 33);
             this.cboNguyenLieuBC.TabIndex = 0;
@@ -911,7 +911,7 @@
             this.cboMucCanhBao.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboMucCanhBao.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboMucCanhBao.FormattingEnabled = true;
-            this.cboMucCanhBao.Location = new System.Drawing.Point(603, 3);
+            this.cboMucCanhBao.Location = new System.Drawing.Point(603, 6);
             this.cboMucCanhBao.Name = "cboMucCanhBao";
             this.cboMucCanhBao.Size = new System.Drawing.Size(202, 33);
             this.cboMucCanhBao.TabIndex = 1;
@@ -1045,17 +1045,17 @@
             // 
             // chartDoanhThu
             // 
-            chartArea5.Name = "ChartArea1";
-            this.chartDoanhThu.ChartAreas.Add(chartArea5);
+            chartArea2.Name = "ChartArea1";
+            this.chartDoanhThu.ChartAreas.Add(chartArea2);
             this.chartDoanhThu.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend5.Name = "Legend1";
-            this.chartDoanhThu.Legends.Add(legend5);
+            legend2.Name = "Legend1";
+            this.chartDoanhThu.Legends.Add(legend2);
             this.chartDoanhThu.Location = new System.Drawing.Point(6, 6);
             this.chartDoanhThu.Name = "chartDoanhThu";
-            series5.ChartArea = "ChartArea1";
-            series5.Legend = "Legend1";
-            series5.Name = "Series1";
-            this.chartDoanhThu.Series.Add(series5);
+            series2.ChartArea = "ChartArea1";
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            this.chartDoanhThu.Series.Add(series2);
             this.chartDoanhThu.Size = new System.Drawing.Size(1160, 231);
             this.chartDoanhThu.TabIndex = 3;
             // 
@@ -1310,7 +1310,7 @@
             this.cboCaLamViecDT.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboCaLamViecDT.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCaLamViecDT.FormattingEnabled = true;
-            this.cboCaLamViecDT.Location = new System.Drawing.Point(683, 3);
+            this.cboCaLamViecDT.Location = new System.Drawing.Point(683, 6);
             this.cboCaLamViecDT.Name = "cboCaLamViecDT";
             this.cboCaLamViecDT.Size = new System.Drawing.Size(178, 33);
             this.cboCaLamViecDT.TabIndex = 2;
@@ -1390,7 +1390,7 @@
             this.cboThuNganDT.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboThuNganDT.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboThuNganDT.FormattingEnabled = true;
-            this.cboThuNganDT.Location = new System.Drawing.Point(971, 3);
+            this.cboThuNganDT.Location = new System.Drawing.Point(971, 6);
             this.cboThuNganDT.Name = "cboThuNganDT";
             this.cboThuNganDT.Size = new System.Drawing.Size(182, 33);
             this.cboThuNganDT.TabIndex = 3;
@@ -1597,7 +1597,7 @@
             this.cboNhomMonMBC.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboNhomMonMBC.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboNhomMonMBC.FormattingEnabled = true;
-            this.cboNhomMonMBC.Location = new System.Drawing.Point(706, 3);
+            this.cboNhomMonMBC.Location = new System.Drawing.Point(706, 6);
             this.cboNhomMonMBC.Name = "cboNhomMonMBC";
             this.cboNhomMonMBC.Size = new System.Drawing.Size(202, 33);
             this.cboNhomMonMBC.TabIndex = 2;
@@ -1618,7 +1618,7 @@
             this.cboTopMBC.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cboTopMBC.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTopMBC.FormattingEnabled = true;
-            this.cboTopMBC.Location = new System.Drawing.Point(994, 3);
+            this.cboTopMBC.Location = new System.Drawing.Point(994, 6);
             this.cboTopMBC.Name = "cboTopMBC";
             this.cboTopMBC.Size = new System.Drawing.Size(159, 33);
             this.cboTopMBC.TabIndex = 3;
@@ -1818,17 +1818,17 @@
             // 
             // chartTopMonBanChay
             // 
-            chartArea6.Name = "ChartArea1";
-            this.chartTopMonBanChay.ChartAreas.Add(chartArea6);
+            chartArea3.Name = "ChartArea1";
+            this.chartTopMonBanChay.ChartAreas.Add(chartArea3);
             this.chartTopMonBanChay.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend6.Name = "Legend1";
-            this.chartTopMonBanChay.Legends.Add(legend6);
+            legend3.Name = "Legend1";
+            this.chartTopMonBanChay.Legends.Add(legend3);
             this.chartTopMonBanChay.Location = new System.Drawing.Point(6, 6);
             this.chartTopMonBanChay.Name = "chartTopMonBanChay";
-            series6.ChartArea = "ChartArea1";
-            series6.Legend = "Legend1";
-            series6.Name = "Series1";
-            this.chartTopMonBanChay.Series.Add(series6);
+            series3.ChartArea = "ChartArea1";
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            this.chartTopMonBanChay.Series.Add(series3);
             this.chartTopMonBanChay.Size = new System.Drawing.Size(1160, 231);
             this.chartTopMonBanChay.TabIndex = 3;
             // 

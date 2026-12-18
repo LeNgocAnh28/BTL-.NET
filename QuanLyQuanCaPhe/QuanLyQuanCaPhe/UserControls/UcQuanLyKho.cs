@@ -142,7 +142,7 @@ namespace QuanLyQuanCaPhe
                 if (dataGridViewNguyenlieu.Columns.Contains("MucTonToiThieu"))
                 {
                     dataGridViewNguyenlieu.Columns["MucTonToiThieu"].HeaderText = "Mức tối thiểu";
-                    dataGridViewNguyenlieu.Columns["MucTonToiThieu"].DefaultCellStyle.Format = "N3";
+                    dataGridViewNguyenlieu.Columns["MucTonToiThieu"].DefaultCellStyle.Format = "N3"; // n3: số có dấu phân cách hàng nghìn và ba chữ số thập phân.
                     dataGridViewNguyenlieu.Columns["MucTonToiThieu"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                 }
                 if (dataGridViewNguyenlieu.Columns.Contains("TrangThaiSuDung"))
@@ -235,10 +235,10 @@ namespace QuanLyQuanCaPhe
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            if (AuthorizationService.HasPermission(Permission.ManageIngredients) == false)
+            
+
+            if (!KiemTraQuyenKho(Permission.ManageIngredients,"Bạn không có quyền quản lý nguyên liệu!"))
             {
-                MessageBox.Show("Bạn không có quyền quản lý nguyên liệu!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -299,10 +299,9 @@ namespace QuanLyQuanCaPhe
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            if (AuthorizationService.HasPermission(Permission.ManageIngredients) == false)
+            
+            if (!KiemTraQuyenKho(Permission.ManageIngredients,"Bạn không có quyền ngừng sử dụng nguyên liệu!"))
             {
-                MessageBox.Show("Bạn không có quyền ngừng sử dụng nguyên liệu!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -550,10 +549,9 @@ namespace QuanLyQuanCaPhe
 
         private void BtnPhieunhapMoi_Click(object sender, EventArgs e)
         {
-            if (AuthorizationService.HasPermission(Permission.ManageUnconfirmedReceipts) == false)
+
+            if (!KiemTraQuyenKho(Permission.ManageUnconfirmedReceipts,"Bạn không có quyền tạo phiếu nhập kho!"))
             {
-                MessageBox.Show("Bạn không có quyền tạo phiếu nhập kho!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -1308,11 +1306,12 @@ namespace QuanLyQuanCaPhe
 
         private void BtnTracuu_Click(object sender, EventArgs e)
         {
-            if (!AuthorizationService.HasPermission(Permission.ViewStockMovements))
+
+            if (!KiemTraQuyenKho(Permission.ViewStockMovements,"Bạn không có quyền xem biến động kho!"))
             {
-                MessageBox.Show("Bạn không có quyền xem biến động kho!");
                 return;
             }
+
             if (dtpTungay.Value.Date > dtpDenngay.Value.Date)
             {
                 MessageBox.Show("Ngày bắt đầu không được lớn hơn ngày kết thúc!", "Cảnh báo",
