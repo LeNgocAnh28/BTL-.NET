@@ -9,33 +9,33 @@ namespace QuanLyQuanCaPhe.Functions
     {
         public static DataTable LayNhomMon()
         {
-            AccountService.RequireValidSession();
-            AuthorizationService.RequirePermission(Permission.ViewMenu);
+            AccountService.RequireValidSession(); //kiểm tra người dùng đăng nhập hợp lệ hay chưa
+            AuthorizationService.RequirePermission(Permission.ViewMenu); //kiểm tra quyền xem thực đơn, người dùng phải có quyền viewmenu
             string sql = @"SELECT MaNhom, TenNhom
                            FROM dbo.NhomMon
                            WHERE TrangThaiHoatDong = 1
                            ORDER BY TenNhom";
-            return DatabaseHelper.GetData(sql);
+            return DatabaseHelper.GetData(sql); //gửi câu sql đến databasehelper để lấy dữ liệu và trả về dưới dạng DataTable
         }
-
+        //lấy dang sácg thực đơn dựa trên nhóm món và từ khóa tìm kiếm
         public static DataTable LayThucDon(string maNhom, string tuKhoa)
         {
             AccountService.RequireValidSession();
             AuthorizationService.RequirePermission(Permission.ViewMenu);
-            if (maNhom == null)
-                maNhom = "";
+            if (maNhom == null)//nếu mã nhóm đang null thì chuyển thành chuỗi rỗng
+                maNhom = "";//vì chuỗi rỗng được sử dụng để biểu thị không lọc theo nhóm món
 
             if (tuKhoa == null)
                 tuKhoa = "";
             else
-                tuKhoa = tuKhoa.Trim();
+                tuKhoa = tuKhoa.Trim();//có từ khóa thì xóa khoảng trắng đầu và cuối
 
             string sql = @"SELECT m.MaMon, m.TenMon, m.GiaBan, m.MaNhom, nm.TenNhom
                            FROM dbo.Mon m
                            INNER JOIN dbo.NhomMon nm ON m.MaNhom = nm.MaNhom
                            WHERE m.TrangThaiKinhDoanh = 1
                              AND nm.TrangThaiHoatDong = 1
-                             AND (@MaNhom = '' OR m.MaNhom = @MaNhom)
+                             AND (@MaNhom = '' OR m.MaNhom = @MaNhom) 
                              AND (@TuKhoa = N'' OR m.TenMon LIKE N'%' + @TuKhoa + N'%' OR m.MaMon LIKE '%' + @TuKhoa + '%')
                            ORDER BY m.TenMon";
 
@@ -43,7 +43,7 @@ namespace QuanLyQuanCaPhe.Functions
                 new SqlParameter("@MaNhom", maNhom),
                 new SqlParameter("@TuKhoa", tuKhoa));
         }
-
+        //lấy thông tin của một phiếu gọi món cụ thể
         public static DataRow LayThongTinPhieu(string maPhieu)
         {
             AccountService.RequireValidSession();
@@ -55,7 +55,7 @@ namespace QuanLyQuanCaPhe.Functions
                            INNER JOIN dbo.NhanVien nv ON p.MaNhanVien = nv.MaNhanVien
                            WHERE p.MaPhieu = @MaPhieu";
 
-            DataTable dt = DatabaseHelper.GetData(sql, new SqlParameter("@MaPhieu", maPhieu));
+            DataTable dt = DatabaseHelper.GetData(sql, new SqlParameter("@MaPhieu", maPhieu)); // lấy dữ liệu theo mã phiếu
             if (dt.Rows.Count == 0)
                 return null;
 
@@ -67,12 +67,7 @@ namespace QuanLyQuanCaPhe.Functions
         {
             AccountService.RequireValidSession();
             AuthorizationService.RequirePermission(Permission.LookupOrders);
-            string sql = @"SELECT ct.MaMon,
-                                  m.TenMon,
-                                  ct.LanGoi,
-                                  ct.SoLuong,
-                                  ct.DonGia,
-                                  (ct.SoLuong * ct.DonGia) AS ThanhTien,
+            string sql = @"SELECT ct.MaMon, m.TenMon, ct.LanGoi, ct.SoLuong, ct.DonGia, (ct.SoLuong * ct.DonGia) AS ThanhTien,
                                   CASE ct.TrangThaiCheBien
                                       WHEN 'CHO_CHE_BIEN' THEN N'Chờ chế biến'
                                       WHEN 'DA_CHE_BIEN' THEN N'Đã chế biến'
@@ -97,7 +92,7 @@ namespace QuanLyQuanCaPhe.Functions
             DataTable dt = new DataTable();
             using (SqlDataReader rd = cmd.ExecuteReader())
             {
-                dt.Load(rd);
+                dt.Load(rd); // đưa dữ liệu đọc được vào datatable
             }
 
             int max = 0;
@@ -120,12 +115,12 @@ namespace QuanLyQuanCaPhe.Functions
         public static string CreateOrder(string maBan, string maNhanVien)
         {
             if (AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders) == false)
-                throw new Exception("Bạn không có quyền lập phiếu gọi món.");
+                throw new Exception("Bạn không có quyền lập phiếu gọi món.");// k dùng return vì hàm trả về kiểu string
             AccountService.RequireValidSession();
             using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
-                SqlTransaction trans = conn.BeginTransaction();
+                SqlTransaction trans = conn.BeginTransaction(); // transaction là một giao dịch csdl, cho phép gom nhiều thao tác thành 1 dvi xử lý thống nhất
                 try
                 {
                     string maPhieu = TaoPhieuMoiTrongGiaoDich(maBan, maNhanVien, conn, trans);
@@ -147,11 +142,11 @@ namespace QuanLyQuanCaPhe.Functions
                 "SELECT MaPhieu FROM dbo.PhieuGoiMon WHERE MaBan = @MaBan AND TrangThaiPhieu = 'DANG_MO'",
                 conn, trans);
             cmdCheck.Parameters.AddWithValue("@MaBan", maBan);
-            object daCo = cmdCheck.ExecuteScalar();
+            object daCo = cmdCheck.ExecuteScalar(); //executescalar() dùng để lấy giá trị ở ô đầu tiên của dòng đầu tiên trong kết quả truy vấn
             if (daCo != null && daCo != DBNull.Value)
                 return daCo.ToString();
 
-            string maPhieuMoi = TaoMaPhieuMoi(conn, trans);
+            string maPhieuMoi = TaoMaPhieuMoi(conn, trans); //nếu chưa có phiếu đang mở thì gọi hàm sinh mã
 
             SqlCommand cmdThem = new SqlCommand(
                 @"INSERT INTO dbo.PhieuGoiMon (MaPhieu, ThoiGianLap, TrangThaiPhieu, MaBan, MaNhanVien)
@@ -184,9 +179,9 @@ namespace QuanLyQuanCaPhe.Functions
                 conn.Open();
                 SqlTransaction trans = conn.BeginTransaction();
                 try
-                {
+                {   //xác định phiếu cần thêm món
                     string maPhieuThucTe = maPhieu;
-                    if (string.IsNullOrEmpty(maPhieuThucTe))
+                    if (string.IsNullOrEmpty(maPhieuThucTe)) // mã phiếu rỗng thì tạo phiếu mới
                     {
                         maPhieuThucTe = TaoPhieuMoiTrongGiaoDich(maBan, maNhanVien, conn, trans);
                     }
@@ -197,7 +192,7 @@ namespace QuanLyQuanCaPhe.Functions
                             conn, trans);
                         cmdTrangThai.Parameters.AddWithValue("@MaPhieu", maPhieuThucTe);
                         object tt = cmdTrangThai.ExecuteScalar();
-                        if (tt == null || tt.ToString() != "DANG_MO")
+                        if (tt == null || tt.ToString() != "DANG_MO") // chỉ cho phép thêm món khi phiếu đang mở
                             throw new Exception("Phiếu gọi món đã đóng hoặc đã hủy, không thể thêm món.");
                     }
 
@@ -226,7 +221,7 @@ namespace QuanLyQuanCaPhe.Functions
                     cmdLan.Parameters.AddWithValue("@MaPhieu", maPhieuThucTe);
                     cmdLan.Parameters.AddWithValue("@MaMon", maMon);
                     int lanGoi = Convert.ToInt32(cmdLan.ExecuteScalar());
-
+                    // khi vừa gọi món thig món mặc định ở trạng thái chờ chế biến
                     SqlCommand cmdInsert = new SqlCommand(
                         @"INSERT INTO dbo.ChiTietMon (MaPhieu, MaMon, LanGoi, SoLuong, DonGia, TrangThaiCheBien, ThoiGianXacNhan, GhiChu)
                           VALUES (@MaPhieu, @MaMon, @LanGoi, @SoLuong, @DonGia, 'CHO_CHE_BIEN', NULL, @GhiChu)",
@@ -252,7 +247,7 @@ namespace QuanLyQuanCaPhe.Functions
                 }
             }
         }
-
+        // hàm sửa số lượng món
         public static void UpdateOrderItemQuantity(string maPhieu, string maMon, int lanGoi, int soLuongMoi)
         {
             if (AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders) == false)
@@ -300,7 +295,7 @@ namespace QuanLyQuanCaPhe.Functions
             }
         }
 
-        // Tìm số thứ tự lớn nhất cho mã biến động kho
+        // Tìm mã biến động kho lớn nhất
         private static int LaySoBienDongLonNhat(SqlConnection conn, SqlTransaction trans)
         {
             SqlCommand cmd = new SqlCommand(
@@ -319,7 +314,7 @@ namespace QuanLyQuanCaPhe.Functions
                 if (ma.Length > 3)
                 {
                     int so;
-                    if (int.TryParse(ma.Substring(3), out so) && so > max)
+                    if (int.TryParse(ma.Substring(3), out so) && so > max) //bdk0002 -> 0002 ->2
                         max = so;
                 }
             }
@@ -369,6 +364,7 @@ namespace QuanLyQuanCaPhe.Functions
                     int soLuongMon = Convert.ToInt32(dtDong.Rows[0]["SoLuong"]);
                     string tenMon = dtDong.Rows[0]["TenMon"].ToString();
 
+                    //lấy công thức chế biến
                     RecipeService recipeService = new RecipeService();
                     DataTable dtNguyenLieuCan = recipeService.GetRecipeForProcessing(
                         maMon, soLuongMon, UserSession.MaVaiTro, conn, trans);

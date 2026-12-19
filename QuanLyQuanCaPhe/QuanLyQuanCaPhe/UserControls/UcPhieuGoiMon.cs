@@ -23,7 +23,7 @@ namespace QuanLyQuanCaPhe.UserControls
         private void UcPhieuGoiMon_Load(object sender, EventArgs e)
         {
             if (this.DesignMode == true)
-                return;
+                return;//true là cho biết đang thiết kế giao diện thì dừng
 
             CauHinhBang(dgvThucDon);
             CauHinhBang(dgvChiTietMon);
@@ -73,18 +73,18 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             dgv.AllowUserToAddRows = false;
             dgv.AllowUserToDeleteRows = false;
-            dgv.AllowUserToResizeRows = false;
-            dgv.EditMode = DataGridViewEditMode.EditProgrammatically;
-            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgv.MultiSelect = false;
-            dgv.RowHeadersVisible = false;
-            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgv.BackgroundColor = Color.White;
-            dgv.BorderStyle = BorderStyle.FixedSingle;
-            dgv.RowTemplate.Height = 28;
-            dgv.EnableHeadersVisualStyles = false;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(62, 39, 35);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.AllowUserToResizeRows = false;// k cho phép thay đổi chiều cao
+            dgv.EditMode = DataGridViewEditMode.EditProgrammatically; // chỉ cho sửa dữ liệu thông qua chương trình
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect; //chọn toàn bộ dòng khi nhấn
+            dgv.MultiSelect = false; // chỉ chọn một dòng
+            dgv.RowHeadersVisible = false; //ẩn cột tiêu đề dòng bên trái
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill; //các cột tự phân chia chiều rộng
+            dgv.BackgroundColor = Color.White; //nền trắng
+            dgv.BorderStyle = BorderStyle.FixedSingle; //viền đơn
+            dgv.RowTemplate.Height = 28; //chiều cao mặc định là 28
+            dgv.EnableHeadersVisualStyles = false; // cho phép áp dụng kiểu màu tiêu đề tự thiết lập
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(62, 39, 35); //màu nền: nâu đậm
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White; //màu chữ
             dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(62, 39, 35);
             dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -94,13 +94,13 @@ namespace QuanLyQuanCaPhe.UserControls
         {
             try
             {
-                _dangTaiNhom = true;
+                _dangTaiNhom = true; //đang tải nhóm món
                 DataTable dt = OrderService.LayNhomMon();
 
-                DataRow dongTatCa = dt.NewRow();
+                DataRow dongTatCa = dt.NewRow(); // tạo 1 dòng mới có cấu trúc giống bảng dt
                 dongTatCa["MaNhom"] = "";
                 dongTatCa["TenNhom"] = "-- Tất cả nhóm --";
-                dt.Rows.InsertAt(dongTatCa, 0);
+                dt.Rows.InsertAt(dongTatCa, 0); // chèn dòng vào vị trí đầu tiên
 
                 cboNhomMon.DataSource = dt;
                 cboNhomMon.DisplayMember = "TenNhom";
@@ -127,7 +127,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 if (cboNhomMon.SelectedValue != null && !(cboNhomMon.SelectedValue is DataRowView))
                     maNhom = cboNhomMon.SelectedValue.ToString();
 
-                string tuKhoa = "";
+                string tuKhoa = "";//từ gõ vào tìm kiếm
                 if (txtTimMon.ForeColor != Color.Gray)
                     tuKhoa = txtTimMon.Text.Trim();
 
@@ -153,8 +153,8 @@ namespace QuanLyQuanCaPhe.UserControls
                 {
                     dgvThucDon.Columns["GiaBan"].HeaderText = "Giá bán";
                     dgvThucDon.Columns["GiaBan"].FillWeight = 36;
-                    dgvThucDon.Columns["GiaBan"].DefaultCellStyle.Format = "#,##0";
-                    dgvThucDon.Columns["GiaBan"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                    dgvThucDon.Columns["GiaBan"].DefaultCellStyle.Format = "#,##0";//định dạng giá bán có dấu phân cách hàng nghìn vd 25,000
+                    dgvThucDon.Columns["GiaBan"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight; //căn phải giá tiền
                 }
             }
             catch (Exception ex)
@@ -174,16 +174,16 @@ namespace QuanLyQuanCaPhe.UserControls
                 lblThoiGianLap.Text = "Giờ lập: —";
                 return;
             }
-
+            //có bàn nhưng chưa có phiếu
             if (_maPhieu == "")
             {
-                lblMaPhieu.Text = "Mã phiếu: (Tạo khi thêm món)";
+                lblMaPhieu.Text = "Mã phiếu: Chưa tạo";
                 lblBan.Text = "Bàn: " + _tenBan + " (" + _maBan + ")";
-                lblNhanVienLap.Text = "NV lập: " + UserSession.TenNhanVien;
+                lblNhanVienLap.Text = "NV lập: " + UserSession.TenNhanVien;//lấy tên nhân viên đang đăng nhập hiện tại
                 lblThoiGianLap.Text = "Giờ lập: Chưa lập";
                 return;
             }
-
+            //bàn đã có phiếu
             try
             {
                 DataRow row = OrderService.LayThongTinPhieu(_maPhieu);
@@ -294,8 +294,8 @@ namespace QuanLyQuanCaPhe.UserControls
 
         private void CapNhatTrangThaiNut()
         {
-            bool coPhieu = (_maPhieu != "");
-
+            bool coPhieu = (_maPhieu != "");//kiểm tra bàn đã có phiếu hay chưa
+            //muốn bật nút thanh toán phải thỏa mãn phiếu đã tồn tại và nhân viên có quyền thanh toán
             btnThemMon.Enabled = (_maBan != "" && AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders));
             btnXacNhanCheBien.Enabled = (coPhieu && AuthorizationService.HasPermission(Permission.ConfirmPreparation));
             btnSuaSoLuong.Enabled = (coPhieu && AuthorizationService.HasPermission(Permission.CreateOrUpdateOrders));
@@ -330,7 +330,7 @@ namespace QuanLyQuanCaPhe.UserControls
             if (dt == null || dt.Rows.Count == 0)
                 return false;
             bool coMonDaCheBien = false;
-            foreach (DataRow row in dt.Rows)
+            foreach (DataRow row in dt.Rows)//foreach dùng để duyệt lần lượt từng dòng trong DataTable
             {
                 string trangThai = Convert.ToString(row["TrangThaiCheBien"]);
                 if (trangThai == "DA_CHE_BIEN" || trangThai == "HUY_SAU_CHE_BIEN")
@@ -378,7 +378,7 @@ namespace QuanLyQuanCaPhe.UserControls
                 txtTimMon.ForeColor = Color.Black;
             }
         }
-
+        //sự kiện leave xảy ra khi người dùng rời khỏi TextBox
         private void txtTimMon_Leave(object sender, EventArgs e)
         {
             if (txtTimMon.Text.Trim() == "")

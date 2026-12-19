@@ -7,15 +7,16 @@ namespace QuanLyQuanCaPhe.Functions
 {
     public static class CancellationService
     {
+        //tìm số thứ thứ tự lớn nhất của mã lịch sử hủy món để tạo mã mới
         private static int LaySoLichSuLonNhat(SqlConnection conn, SqlTransaction trans)
         {
             SqlCommand cmd = new SqlCommand(
                 "SELECT MaLichSu FROM dbo.LichSuHuyMon WITH (HOLDLOCK) WHERE MaLichSu LIKE 'LS%'",
-                conn, trans);
+                conn, trans);// with (holdlock) giữ khóa dữ liệu đến khi giao dịch kết thúc, nhằm hạn chế tình trạng các giao dịch khác cùng đọc và tạo mã trùng
             DataTable dt = new DataTable();
             using (SqlDataReader rd = cmd.ExecuteReader())
             {
-                dt.Load(rd);
+                dt.Load(rd); // đưa dữ liệu được đọc vào datatable
             }
 
             int max = 0;
@@ -26,12 +27,12 @@ namespace QuanLyQuanCaPhe.Functions
                 {
                     int so;
                     if (int.TryParse(ma.Substring(2), out so) && so > max)
-                        max = so;
+                        max = so;// substring(2) là bỏ 2 ký tự LS ở đầu mã, tryparse() chuyển chuỗi thành số an toàn
                 }
             }
             return max;
         }
-
+        //hủy một món
         public static void CancelOrderItem(string maPhieu, string maMon, int lanGoi, string maNhanVien, string lyDoHuy)
         {
             AccountService.RequireValidSession();
@@ -150,7 +151,7 @@ namespace QuanLyQuanCaPhe.Functions
             }
         }
 
-        // Hủy toàn bộ phiếu gọi món và trả bàn về trạng thái Trống
+        // Hủy toàn bộ phiếu gọi món và trả bàn về trạng thái Trống, lưu lịch sử của từng món bị hủy
         public static void CancelOrder(string maPhieu, string maNhanVien, string lyDoHuy)
         {
             AccountService.RequireValidSession();
